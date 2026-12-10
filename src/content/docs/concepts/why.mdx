@@ -4,6 +4,7 @@ description: "What a coding agent cannot know about a project unless the project
 ---
 
 import Version from '../../../components/Version.astro';
+import WhyDiagram from '../../../components/diagrams/WhyDiagram.astro';
 
 A coding agent reads the code and the instructions it is given. It cannot read what the people on the project decided and never wrote down: that the backend is plain CRUD and needs no aggregates, that every endpoint test uses the shared test fixture, who owns the data schema. So it writes code that works and still departs from the project: an endpoint that builds its response by hand when the project has a pattern for it, a test that sets up its own host. Someone then has to notice, correct it and explain it again next time. This page describes FilierAI <Version />.
 
@@ -14,34 +15,7 @@ The answer is to give the project an **engineering harness**: what an agent read
 - **Before the change**, the project's decisions, each with its reason, its author and where it applies; its patterns, each pointing to a canonical piece of code to imitate and to the test that verifies it; and who owns which area.
 - **After the change**, checks chosen by what the change touches, each with a clear-cut outcome; reviewers that work read-only, in a context of their own, without the author's judgement; and a report of every deviation to a person, who decides what follows.
 
-```mermaid
-flowchart LR
-  accTitle: What surrounds an agent's change, before and after it
-  accDescr: Before the change the agent reads the decisions, the patterns with their canonical code, and the role map. After the change, the checks the map selects and independent reviewers judge it, and a report of every deviation goes to a person.
-  %% ink1: change
-  %% ink2: decisions patterns
-  %% ink3: person
-  subgraph before["Before"]
-    decisions["Decisions<br/>with reason and author"]
-    patterns["Patterns<br/>canonical code, test"]
-    roles["Role map<br/>who owns what"]
-  end
-  change["The agent's change"]
-  subgraph after["After"]
-    checks["Checks<br/>chosen by paths"]
-    reviewers["Independent<br/>reviewers"]
-    report["Report of<br/>every deviation"]
-  end
-  person["Person"]
-  decisions --> change
-  patterns --> change
-  roles --> change
-  change --> checks
-  change --> reviewers
-  checks --> report
-  reviewers --> report
-  report --> person
-```
+<WhyDiagram />
 
 Tests show whether the code works, not whether it follows the decision behind it. An instruction file can tell an agent to follow the project's patterns; it cannot tell which file each pattern is, or whether that file still says what it said when the rule was written. The harness records both, in files a script can check.
 

@@ -1,0 +1,30 @@
+---
+// A node of a site diagram: a square-cornered box with a title and up to three lines of detail, centred.
+interface Props {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  title: string;
+  /** Lines of detail under the title. */
+  detail?: string | readonly string[];
+  ink?: 1 | 2 | 3;
+  /** The diagram's main node, filled with the main diagram colour. */
+  main?: boolean;
+}
+
+const TITLE = 17;
+const LINE = 19;
+const { x, y, w, h, title, ink, main = false } = Astro.props;
+const detail = Astro.props.detail === undefined ? [] : typeof Astro.props.detail === "string" ? [Astro.props.detail] : Astro.props.detail;
+if (detail.length > 3) throw new Error(`diagram box "${title}": three lines of detail at most`);
+const block = TITLE + detail.length * LINE;
+const cx = x + w / 2;
+const first = y + (h - block) / 2 + TITLE - 3;
+const classes = ["fa-dg__node", ink && `fa-dg--ink-${ink}`, main && "fa-dg--main"].filter(Boolean).join(" ");
+---
+<g class={classes}>
+  <rect class="fa-dg__box" x={x} y={y} width={w} height={h} rx="2" />
+  <text class="fa-dg__title" x={cx} y={first} text-anchor="middle">{title}</text>
+  {detail.map((line, i) => <text class="fa-dg__detail" x={cx} y={first + (i + 1) * LINE} text-anchor="middle">{line}</text>)}
+</g>

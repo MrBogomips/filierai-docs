@@ -1,0 +1,68 @@
+---
+// The suite and its one-way dependencies (concepts/suite).
+import Frame from "./Frame.astro";
+import Box from "./Box.astro";
+import Arrow from "./Arrow.astro";
+import { pageLang, pick } from "../../lib/diagram.mjs";
+
+const LABELS = {
+  en: {
+    title: "The suite and its one-way dependencies",
+    description:
+      "FilierAI requires eng-skills and reads the plugins for user interfaces, security and operations when they are installed. Every plugin, FilierAI included, carries copies of what it needs from the hub; FilierAI carries the principles and the taxonomy. No domain plugin depends on FilierAI.",
+    filierai: ["FilierAI", "records, checks"],
+    eng: ["eng-skills", "required"],
+    ui: ["User interfaces", "optional plugin"],
+    sec: ["Security", "optional plugin"],
+    ops: ["Operations", "optional plugin"],
+    hub: ["Hub", "principles, contract,", "taxonomy"],
+    requires: "requires",
+    reads: "reads when installed",
+    copies: "copies from the hub",
+  },
+  it: {
+    title: "La suite e le sue dipendenze a senso unico",
+    description:
+      "FilierAI richiede eng-skills e legge i plugin per interfacce utente, sicurezza ed esercizio quando sono installati. Ogni plugin, FilierAI compreso, porta copie di ciò che gli serve dall'hub; FilierAI porta i principi e la tassonomia. Nessun plugin di dominio dipende da FilierAI.",
+    filierai: ["FilierAI", "registra, controlla"],
+    eng: ["eng-skills", "obbligatorio"],
+    ui: ["Interfacce utente", "plugin facoltativo"],
+    sec: ["Sicurezza", "plugin facoltativo"],
+    ops: ["Esercizio", "plugin facoltativo"],
+    hub: ["Hub", "principi, contratto,", "tassonomia"],
+    requires: "richiede",
+    reads: "legge se installati",
+    copies: "copie dall'hub",
+  },
+};
+
+interface Props {
+  number?: number;
+}
+
+const lang = pageLang(Astro.locals);
+const t = pick(LABELS, lang);
+const split = ([title, ...detail]: readonly string[]) => ({ title, detail });
+const plugins = [
+  { ...split(t.eng), x: 12, ink: 2 as const },
+  { ...split(t.ui), x: 192 },
+  { ...split(t.sec), x: 372 },
+  { ...split(t.ops), x: 552 },
+];
+const W = 168;
+const centre = (x: number) => x + W / 2;
+---
+<Frame id="fa-dg-suite" title={t.title} description={t.description} width={760} height={376} number={Astro.props.number ?? 1} lang={lang}>
+  <Box x={270} y={12} w={180} h={64} title={split(t.filierai).title} detail={split(t.filierai).detail} ink={1} main />
+
+  <Arrow points={[[320, 76], [320, 100], [centre(12), 100], [centre(12), 166]]} hot label={{ x: centre(12) + 10, y: 146, text: t.requires, anchor: "start" }} />
+  <Arrow points={[[400, 76], [400, 126], [centre(192), 126], [centre(192), 166]]} dashed />
+  <Arrow points={[[400, 126], [centre(372), 126], [centre(372), 166]]} dashed />
+  <Arrow points={[[400, 126], [centre(552), 126], [centre(552), 166]]} dashed label={{ x: 470, y: 116, text: t.reads, anchor: "start" }} />
+
+  {plugins.map((p) => <Box x={p.x} y={166} w={W} h={64} title={p.title} detail={p.detail} ink={p.ink} />)}
+
+  {plugins.map((p) => <Arrow points={[[centre(p.x), 230], [centre(p.x), 300]]} />)}
+  <Arrow points={[[450, 44], [744, 44], [744, 332], [708, 332]]} label={{ x: 736, y: 36, text: t.copies, anchor: "end" }} />
+  <Box x={12} y={300} w={696} h={64} title={split(t.hub).title} detail={[split(t.hub).detail.join(" ")]} ink={3} />
+</Frame>

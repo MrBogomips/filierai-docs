@@ -11,7 +11,7 @@ import BlockGrid from '@mrbogomips/components/BlockGrid.astro';
 import Block from '@mrbogomips/components/Block.astro';
 import Quadrant from '@mrbogomips/components/Quadrant.astro';
 import CtaBand from '@mrbogomips/components/CtaBand.astro';
-import CycleDiagram from '@mrbogomips/components/CycleDiagram.astro';
+import QualityCycleDiagram from '../../components/diagrams/QualityCycleDiagram.astro';
 import { pluginVersion } from '../../lib/version.mjs';
 
 export const hero = {
@@ -22,20 +22,6 @@ export const hero = {
     { text: "How it works", href: "/filierai-docs/concepts/quality-cycle/" },
   ],
   note: `A Claude Code plugin · documents FilierAI ${pluginVersion()} · MIT`,
-};
-
-export const cycle = {
-  title: "The quality cycle",
-  description:
-    "Five steps in a loop: decide, recorded in the decisions; point, in the patterns; check, through the checks map; close, with the closure report; learn, through commit trailers. A person decides at every turn, and the loop turns one way.",
-  steps: [
-    { name: "Decide", detail: "decisions/" },
-    { name: "Point", detail: "patterns/" },
-    { name: "Check", detail: "checks.md" },
-    { name: "Close", detail: "closure report" },
-    { name: "Learn", detail: "trailers" },
-  ],
-  centre: ["The person", "decides"],
 };
 
 export const quadrant = {
@@ -83,7 +69,7 @@ export const cta = {
   ],
 };
 
-<LandingHero {...hero}>Agentic coding you can <strong>see</strong>, <strong>steer</strong> and <strong>speed up</strong>.<CycleDiagram slot="visual" {...cycle} /></LandingHero>
+<LandingHero {...hero}>Agentic coding you can <strong>see</strong>, <strong>steer</strong> and <strong>speed up</strong>.<QualityCycleDiagram slot="visual" variant="home" /></LandingHero>
 
 <LandingSection id="changes" title="What changes in your agentic coding" lede="A coding agent reads your code, not what your team decided. FilierAI builds the workflow that tells it, and shows you what it did with it.">
   <BlockGrid>

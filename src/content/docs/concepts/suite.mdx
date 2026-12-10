@@ -4,6 +4,7 @@ description: "Why FilierAI holds no engineering method of its own, where the met
 ---
 
 import Version from '../../../components/Version.astro';
+import SuiteDiagram from '../../../components/diagrams/SuiteDiagram.astro';
 
 Before adopting a tool that shapes how agents write code, you want to know what it will make you adopt: an architecture, a design method, a house style. FilierAI makes you adopt none of them. This page describes FilierAI <Version />.
 
@@ -11,29 +12,7 @@ Before adopting a tool that shapes how agents write code, you want to know what 
 
 FilierAI holds no engineering method of its own. Each method, such as domain-driven design, clean architecture or architecture decision records, comes from a **domain plugin** of the suite, an expert of one technical domain that also works on its own. FilierAI asks the questions those methods need, records the project's answers, and checks changes against them. What the plugins share, their principles, their interface contract and the taxonomy of choices, lives in one place, the **hub**.
 
-```mermaid
-flowchart TB
-  accTitle: The suite and its one-way dependencies
-  accDescr: FilierAI requires eng-skills and reads the plugins for user interfaces, security and operations when they are installed. Every plugin, FilierAI included, carries copies of what it needs from the hub; FilierAI carries the principles and the taxonomy. No domain plugin depends on FilierAI.
-  %% ink1: filierai
-  %% ink2: eng
-  %% ink3: hub
-  filierai["FilierAI<br/>records, checks"]
-  eng["eng-skills<br/>required"]
-  ui["User interface plugin<br/>optional"]
-  sec["Security plugin<br/>optional"]
-  ops["Operations plugin<br/>optional"]
-  hub["Hub<br/>principles, contract, taxonomy"]
-  filierai -- requires --> eng
-  filierai -. reads when installed .-> ui
-  filierai -.-> sec
-  filierai -.-> ops
-  eng --> hub
-  ui --> hub
-  sec --> hub
-  ops --> hub
-  filierai --> hub
-```
+<SuiteDiagram />
 
 ## <a id="plugins" />The domain plugins
 

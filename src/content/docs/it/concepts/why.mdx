@@ -4,6 +4,7 @@ description: "Che cosa un agente di programmazione non può sapere di un progett
 ---
 
 import Version from '../../../../components/Version.astro';
+import WhyDiagram from '../../../../components/diagrams/WhyDiagram.astro';
 
 Un agente di programmazione legge il codice e le istruzioni che riceve. Non può leggere ciò che le persone del progetto hanno deciso senza scriverlo: che il backend è un semplice CRUD e non ha bisogno di aggregati, che ogni test di un endpoint usa la fixture di test condivisa, chi è responsabile dello schema dei dati. Così scrive codice che funziona e che comunque si scosta dal progetto: un endpoint che costruisce la risposta a mano quando il progetto ha un pattern per farlo, un test che si prepara un host tutto suo. Qualcuno poi deve accorgersene, correggere e rispiegare tutto alla volta successiva. Questa pagina descrive FilierAI <Version />.
 
@@ -14,34 +15,7 @@ La risposta è dare al progetto un **harness di ingegneria**: ciò che un agente
 - **Prima della modifica**, le decisioni del progetto, ognuna con la sua ragione, il suo autore e dove si applica; i suoi pattern, ognuno dei quali punta a un pezzo di codice canonico da imitare e al test che lo verifica; e chi è responsabile di quale area.
 - **Dopo la modifica**, controlli scelti in base a ciò che la modifica tocca, ognuno con un esito netto; revisori che lavorano in sola lettura, in un contesto proprio, senza il giudizio dell'autore; e un rapporto di ogni scostamento a una persona, che decide che cosa segue.
 
-```mermaid
-flowchart LR
-  accTitle: Che cosa circonda la modifica di un agente, prima e dopo
-  accDescr: Prima della modifica l'agente legge le decisioni, i pattern con il loro codice canonico e la mappa dei ruoli. Dopo la modifica la giudicano i controlli scelti dalla mappa e revisori indipendenti, e un rapporto di ogni scostamento arriva a una persona.
-  %% ink1: change
-  %% ink2: decisions patterns
-  %% ink3: person
-  subgraph before["Prima"]
-    decisions["Decisioni<br/>con ragione e autore"]
-    patterns["Pattern<br/>codice canonico, test"]
-    roles["Mappa dei ruoli<br/>chi è responsabile"]
-  end
-  change["La modifica dell'agente"]
-  subgraph after["Dopo"]
-    checks["Controlli<br/>scelti per percorso"]
-    reviewers["Revisori<br/>indipendenti"]
-    report["Rapporto di<br/>ogni scostamento"]
-  end
-  person["Persona"]
-  decisions --> change
-  patterns --> change
-  roles --> change
-  change --> checks
-  change --> reviewers
-  checks --> report
-  reviewers --> report
-  report --> person
-```
+<WhyDiagram />
 
 I test dicono se il codice funziona, non se segue la decisione che c'è dietro. Un file di istruzioni può dire a un agente di seguire i pattern del progetto; non può dire quale file è ciascun pattern, né se quel file dice ancora ciò che diceva quando la regola è stata scritta. L'harness registra entrambe le cose, in file che uno script può controllare.
 
