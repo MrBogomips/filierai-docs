@@ -24,7 +24,7 @@ filierai/
 
 The setup writes `line.md` at the end of its first phase, and `filierai project check` validates it with the line's own rules. Its keys are the line's, and this page does not list them.
 
-Outside the folder FilierAI writes only a section of `AGENTS.md`, the code owners lines, the CI configuration and the `pattern_refs` key of the domain plugins' tailoring files.
+Outside the folder the setup writes a section of `AGENTS.md`, the `pattern_refs` key in the front matter of the domain plugins' tailoring files, and `HARNESS_TRACE_DIR` in the project's `.claude/settings.local.json`, set to the absolute path of `.filierai/traces`; that file and folder stay out of Git, through `.git/info/exclude` when needed.
 
 ## <a id="rules" />Rules for every file
 
@@ -66,7 +66,7 @@ Body: the decision and its reason, in at most 15 lines.
 
 ## <a id="patterns" />Patterns
 
-`patterns/<pattern>.md` names the canonical code to imitate for one construct. Its first five fields are the suite's code reference format, so the domain plugin that owns the pattern reads the same file: setup sets the plugin's `pattern_refs` key to `filierai/patterns`. `variant` is left out when the rule has none.
+`patterns/<pattern>.md` names the canonical code to imitate for one construct. Its first five fields are the suite's code reference format, so the domain plugin that owns the pattern reads the same file: setup sets the `pattern_refs` key, in the front matter of the plugin's tailoring file, to `filierai/patterns`. `variant` is left out when the rule has none.
 
 | Field | Values |
 |---|---|

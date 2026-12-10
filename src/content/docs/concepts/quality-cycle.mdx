@@ -47,21 +47,21 @@ Each step has a skill that runs it and a place in the project where its result s
 
 ## <a id="point" />Why every rule starts from code
 
-An agent learns a construct fastest by copying a good example of it. So a pattern does not describe the endpoint or the data access in prose: it points to a file and a line in the project, read at a given commit, and to the test that verifies it. Because the reference is a path, a line and a commit, whether it still holds can be checked mechanically: the project's FilierAI check reports a pattern whose file changed after that commit. The code owners lines that FilierAI generates protect those canonical files, and the line can give a change to one of them more process than an ordinary change.
+An agent learns a construct fastest by copying a good example of it. So a pattern does not describe the endpoint or the data access in prose: it points to a file and a line in the project, read at a given commit, and to the test that verifies it. Because the reference is a path, a line and a commit, whether it still holds can be checked mechanically: the project's FilierAI check reports a pattern whose file changed after that commit. The line can give a change to one of those canonical files more process than an ordinary change.
 
 ## <a id="check" />How checks are chosen
 
 The checks map ties checks to paths, so a change gets the checks for what it touches, not every check the project has. The map also lists the paths that belong to a structural category, such as the data migrations: when a change touches them and no confirmed decision covers that category, closing the change writes a candidate decision for the owner of the area.
 
-The map is read as it is on the base the change is compared with, so a change cannot weaken its own checks. A check the change rewrote or removed still runs in the base's version, and the change is reported as a deviation. A check the change added does not run until a person has read its command and agreed. Every check comes back passed, failed or not run, and a check that did not run is never reported as passed: the closure report lists it apart, with the reason.
+The map is read as it is on the base the change is compared with, so a change cannot weaken its own checks. A check the change rewrote or removed still runs in the base's version, and the change is reported as a deviation. A check the change added does not run until a person has read its command and agreed; once a person has read and approved the changed checks, they run as the change wrote them. Every check comes back passed, failed or not run, and a check that did not run is never reported as passed: the closure report lists it apart, with the reason.
 
 ## <a id="ratchet" />A ratchet, not a drift
 
-The cycle moves the harness one way. Agents may add checks to a change; they never remove one that the map selected. On the line, a task that adds, changes or removes a check of the map does not pass the gate at the end of implementation: such a change is a person's to make, and this release has no step of the line for it: the person makes it outside the line.
+The cycle moves the harness one way. Agents may add checks to a change; they never remove one that the map selected. On the line, a task that adds, changes or removes a check of the map waits at the end of implementation until a person has read those checks and approved them; only then does the gate run them, as the task wrote them. A rejection sends the task back to rework.
 
 Decisions move only by a person's choice. An answer from someone who does not own the area stays proposed until the owner confirms it. A candidate decision written at the close stays open for the owner of the area. A friction never changes a pattern or a decision by itself.
 
-Read as a loop of improvement, the cycle measures, assesses, evaluates and chooses. In this release FilierAI measures the frictions, gathered by entry and cause, and the interview's coverage: which topics are decided, delegated, open, skipped or not reached yet. The close step assesses each change. The friction skill gathers the signals and suggests which entries to review first: the most frequent, and those whose cause says the rule is ambiguous or missing. Then it stops, and a person chooses: revise the pattern, record a new decision, or leave things as they are.
+Read as a loop of improvement, the cycle measures, assesses, evaluates and chooses. In this release FilierAI measures the frictions, gathered by entry and cause; the interview's coverage: which topics are decided, delegated, open, skipped or not reached yet; and the runs of the suite's plugins, which they record as traces. The close step assesses each change. The friction skill gathers the signals and suggests which entries to review first: the most frequent, and those whose cause says the rule is ambiguous or missing. Then it stops, and a person chooses: revise the pattern, record a new decision, or leave things as they are.
 
 ## <a id="example" />One rule through the cycle
 
@@ -71,7 +71,7 @@ The plugin's acceptance run of the line, on the reference project of the [V1 cas
 2. **Learn.** The implementation station followed the request, then went back to the fixture and recorded the friction on the correcting commit, with the cause that names a person's request no entry backs. The squash commit on the integration branch carries it, and the frictions command lists it.
 3. **Decide again.** Nothing changed the pattern by itself. Whether `endpoint-test` needs a clearer rule is the maintainer's call, at the next turn of the cycle.
 
-The run shows a person's review catching the departure; it does not show a person deciding, nor an independent reviewer finding a departure that was not announced. The [acceptance report](https://github.com/MrBogomips/filierai/blob/main/docs/acceptance/line-reference-project.md) says what the run shows and what it does not.
+The run shows a person's review catching the departure; it does not show a person deciding, nor an independent reviewer finding a departure that was not announced. The [acceptance report](https://github.com/MrBogomips/filierai/blob/filierai--v0.2.0/docs/acceptance/line-reference-project.md) says what the run shows and what it does not.
 
 ## <a id="small" />Small project
 

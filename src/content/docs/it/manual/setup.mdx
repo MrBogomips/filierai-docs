@@ -23,7 +23,7 @@ Apri Claude Code nel progetto, su un ramo, e chiedilo con parole tue, per esempi
 
 Le domande seguono la tassonomia della suite: undici rami, come architettura, dominio, codice, frontend e sicurezza, ciascuno con i suoi temi di secondo livello. Un'intervista completa sarebbe lunga, quindi si parte dai rami:
 
-- **Rami.** Per ogni ramo dici una volta se si applica. Un ramo che non si applica, come il frontend di un progetto senza interfaccia utente, si registra come saltato con la tua ragione, e nessuno dei suoi temi viene chiesto. Lo skill mostra prima i temi di ogni ramo: quando solo alcuni non si applicano, come i temi di domain-driven design di un backend CRUD, di cui servono ancora i temi del database e della persistenza, salta solo quelli.
+- **Rami.** Per ogni ramo dici una volta se si applica. Un ramo che non si applica, come il frontend di un progetto senza interfaccia utente, si registra come saltato con la tua ragione, e nessuno dei suoi temi viene chiesto. Lo skill mostra prima i temi di ogni ramo: quando solo alcuni non si applicano, salta solo quelli. Un backend CRUD, per esempio, salta l'intero ramo tattico del domain-driven design e risponde comunque al ramo della persistenza, a cui risponde ogni progetto che conserva dati.
 - **Temi, per costo di una risposta sbagliata.** Prima i temi che cadono in una categoria strutturale, come i confini transazionali o lo schema dei dati. Ogni domanda dà le opzioni del tema, una raccomandazione con pro e contro, e il plugin di dominio il cui metodo la sostiene. Dove nessun plugin copre ancora il tema, la domanda lo dice.
 - **La tua risposta.** Decidi, deleghi il tema a qualcun altro, lo lasci aperto o lo salti. Ogni risposta si registra con il suo autore; i temi aperti e saltati portano la loro ragione. La risposta di chi non è responsabile dell'area resta proposta finché il responsabile non la conferma.
 
@@ -37,16 +37,12 @@ Il setup lavora in due fasi. Ognuna lascia qualcosa di utilizzabile e si chiude 
 
 | Fase | Che cosa scrive |
 |---|---|
-| Avvio del repository | le decisioni, la mappa dei controlli, l'indice della cartella, una breve sezione di `AGENTS.md` e, alla fine, la configurazione della linea, `line.md` |
+| Avvio del repository | le decisioni, la mappa dei controlli, l'indice della cartella, una breve sezione di `AGENTS.md`, il percorso della cartella delle tracce e, alla fine, la configurazione della linea, `line.md` |
 | Riferimento backend | un pattern per ogni costrutto della feature di riferimento del backend, che punta al codice canonico e al test che lo verifica |
 
-Lo skill propone `line.md` dai valori predefiniti del suo formato, con il ramo di integrazione del progetto. Quanti task girano in parallelo, la strategia per i conflitti e i trattamenti li decidi tu, e la strategia per i conflitti è registrata come decisione. La linea parte quando il setup è unito: lanci `filierai line init <ramo di integrazione>`.
+Lo skill propone `line.md` dai valori predefiniti del suo formato, con il ramo di integrazione del progetto. La strategia per i conflitti e i trattamenti li decidi tu (questa versione esegue un task alla volta), e la strategia per i conflitti è registrata come decisione. La linea parte quando il setup è unito: lanci `filierai line init <ramo di integrazione>`.
 
 Prima di chiederti l'approvazione, lo skill esegue `filierai project check` e ti mostra ogni artefatto con la decisione che realizza. Puoi fermarti dopo una fase, o anticipare la successiva.
-
-## <a id="headless" />Esecuzioni senza interfaccia
-
-Gli skill di setup e di chiusura funzionano anche con `claude -p`, un turno alla volta con `--resume`. Consenti il comando `filierai`, git e `python3`, che serve agli script di alcuni plugin di dominio; chiedi un comando alla volta invece di comandi concatenati; e avvia i revisori in primo piano, perché il risultato di un'esecuzione senza interfaccia contiene solo l'ultimo messaggio.
 
 ## <a id="next" />Poi
 

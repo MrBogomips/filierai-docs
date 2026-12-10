@@ -44,7 +44,7 @@ Each domain plugin works on its own, without FilierAI: it does not depend on who
 
 ## <a id="dependency" />Dependencies go one way
 
-FilierAI depends on eng-skills; no domain plugin depends on FilierAI. Where the two need the same information they share one file instead of copying it: the pattern files in the project's `filierai/` folder have the code reference format of the suite's contract, and the setup points each domain plugin to that folder, so the plugin and FilierAI read the same patterns.
+FilierAI depends on eng-skills; no domain plugin depends on FilierAI. Where the two need the same information they share one file instead of copying it: the pattern files in the project's `filierai/` folder have the code reference format of the suite's contract, and the setup points each domain plugin to that folder through the `pattern_refs` key in the front matter of its tailoring file, so the plugin and FilierAI read the same patterns.
 
 ## <a id="hub" />The hub
 
@@ -58,7 +58,7 @@ The hub is not a plugin and is never installed. Each plugin carries copies gener
 
 ## <a id="declarations" />What FilierAI reads from a plugin
 
-Each domain plugin publishes a declaration file: the version of the contract it follows, the versions of the principles and of the taxonomy it carries, and, for each of its skills, which parts of the contract it realizes and which topics of the taxonomy it covers. The setup reads the declarations of the installed plugins and shows them to you. For a topic that a skill covers, the setup follows that skill for its recommendation and records the method with the answer. A declaration with a contract version FilierAI does not read is a warning, and the setup goes on.
+Each domain plugin publishes a declaration file: the version of the contract it follows, the versions of the principles and of the taxonomy it carries, and, for each of its skills, which parts of the contract it realizes and which topics of the taxonomy it covers. The setup reads the declarations of the installed plugins and shows them to you. For a topic that a skill covers, the setup follows that skill for its recommendation and records the method with the answer. This release follows contract 0.4, principles 0.5 and taxonomy 0.6. A plugin that declares contract 0.2 or 0.3 is still read, with a warning, and its topics that the taxonomy retired are read as their replacements. A declaration with a contract version FilierAI does not read is a warning, and the setup goes on.
 
 ## <a id="gaps" />Where no plugin covers a topic
 

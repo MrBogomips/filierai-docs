@@ -44,7 +44,7 @@ Ogni plugin di dominio funziona da solo, senza FilierAI: non dipende da chi cons
 
 ## <a id="dependency" />Le dipendenze vanno in un solo verso
 
-FilierAI dipende da eng-skills; nessun plugin di dominio dipende da FilierAI. Dove i due hanno bisogno della stessa informazione condividono un file invece di copiarlo: i file dei pattern nella cartella `filierai/` del progetto hanno il formato dei riferimenti al codice del contratto della suite, e il setup indica quella cartella a ogni plugin di dominio, così il plugin e FilierAI leggono gli stessi pattern.
+FilierAI dipende da eng-skills; nessun plugin di dominio dipende da FilierAI. Dove i due hanno bisogno della stessa informazione condividono un file invece di copiarlo: i file dei pattern nella cartella `filierai/` del progetto hanno il formato dei riferimenti al codice del contratto della suite, e il setup indica quella cartella a ogni plugin di dominio con la chiave `pattern_refs` nel front matter del suo file di tailoring, così il plugin e FilierAI leggono gli stessi pattern.
 
 ## <a id="hub" />L'hub
 
@@ -58,7 +58,7 @@ L'hub non è un plugin e non si installa mai. Ogni plugin porta copie generate d
 
 ## <a id="declarations" />Che cosa legge FilierAI da un plugin
 
-Ogni plugin di dominio pubblica un file di dichiarazione: la versione del contratto che segue, le versioni dei principi e della tassonomia che porta e, per ciascuno dei suoi skill, quali parti del contratto realizza e quali temi della tassonomia copre. Il setup legge le dichiarazioni dei plugin installati e te le mostra. Per un tema che uno skill copre, il setup segue quello skill per la raccomandazione e registra il metodo con la risposta. Una dichiarazione con una versione del contratto che FilierAI non legge è un avviso, e il setup va avanti.
+Ogni plugin di dominio pubblica un file di dichiarazione: la versione del contratto che segue, le versioni dei principi e della tassonomia che porta e, per ciascuno dei suoi skill, quali parti del contratto realizza e quali temi della tassonomia copre. Il setup legge le dichiarazioni dei plugin installati e te le mostra. Per un tema che uno skill copre, il setup segue quello skill per la raccomandazione e registra il metodo con la risposta. Questa versione segue il contratto 0.4, i principi 0.5 e la tassonomia 0.6. Un plugin che dichiara il contratto 0.2 o 0.3 viene letto comunque, con un avviso, e i suoi temi che la tassonomia ha ritirato si leggono come i temi che li sostituiscono. Una dichiarazione con una versione del contratto che FilierAI non legge è un avviso, e il setup va avanti.
 
 ## <a id="gaps" />Dove nessun plugin copre un tema
 

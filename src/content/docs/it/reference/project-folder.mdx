@@ -24,7 +24,7 @@ filierai/
 
 Il setup scrive `line.md` alla fine della sua prima fase, e `filierai project check` lo valida con le regole della linea. Le sue chiavi sono della linea, e questa pagina non le elenca.
 
-Fuori dalla cartella FilierAI scrive solo una sezione di `AGENTS.md`, le righe dei code owner, la configurazione della CI e la chiave `pattern_refs` dei file di tailoring dei plugin di dominio.
+Fuori dalla cartella il setup scrive una sezione di `AGENTS.md`, la chiave `pattern_refs` nel front matter dei file di tailoring dei plugin di dominio, e `HARNESS_TRACE_DIR` nel file `.claude/settings.local.json` del progetto, con il percorso assoluto di `.filierai/traces`; quel file e quella cartella restano fuori da Git, con `.git/info/exclude` se serve.
 
 ## <a id="rules" />Regole per ogni file
 
@@ -66,7 +66,7 @@ Corpo: la decisione e la sua ragione, in al più 15 righe.
 
 ## <a id="patterns" />Pattern
 
-`patterns/<pattern>.md` indica il codice canonico da imitare per un costrutto. I primi cinque campi sono il formato dei rimandi al codice della suite, così il plugin di dominio a cui appartiene il pattern legge lo stesso file: il setup imposta la sua chiave `pattern_refs` a `filierai/patterns`. `variant` si omette quando la regola non ne ha.
+`patterns/<pattern>.md` indica il codice canonico da imitare per un costrutto. I primi cinque campi sono il formato dei rimandi al codice della suite, così il plugin di dominio a cui appartiene il pattern legge lo stesso file: il setup imposta la chiave `pattern_refs`, nel front matter del file di tailoring del plugin, a `filierai/patterns`. `variant` si omette quando la regola non ne ha.
 
 | Campo | Valori |
 |---|---|
