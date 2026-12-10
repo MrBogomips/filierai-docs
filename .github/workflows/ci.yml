@@ -1,0 +1,59 @@
+name: CI
+
+# On every pull request: the tests, the build with the platform's build checks, and the platform's gates on the
+# built site. Nothing is deployed.
+#
+# This repository has the Read role in each platform package's "Manage Actions access": the workflow's own token
+# installs them.
+on:
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # full history: "last updated" dates and sitemap lastmod come from git
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24.22.2
+          registry-url: https://npm.pkg.github.com
+          scope: "@mrbogomips"
+
+      - name: Enable pnpm (the version pinned in package.json)
+        run: corepack enable
+
+      - name: Install the site and the platform packages
+        run: pnpm install --frozen-lockfile
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Tests of the build helpers
+        run: pnpm test
+
+      - name: The pinned release exists in the plugin's repository
+        run: pnpm check:release
+
+      - name: Build, with the platform's build checks
+        run: pnpm build
+
+      - run: pnpm exec playwright install --with-deps chromium
+
+      - name: Browser checks (parity, keyboard, axe in the four themes)
+        run: pnpm check:browser
+
+      - name: Link-preview checks
+        run: pnpm check:previews

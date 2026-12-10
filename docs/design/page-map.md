@@ -26,9 +26,8 @@ Each row holds for both languages: the Italian twin moves to the same path under
 | | Interview | `manual/setup/` and `concepts/interview/` | The steps stay; the explanation becomes the concept page in wave 2 |
 | `close` | Steps, Verdict, Next | `manual/close/` | Moved |
 | `frictions` | Record, Signals | `manual/frictions/` | Moved |
-| | Divergences from FilierAI | `manual/frictions/` | Moved; the heading gets its anchor and, in Italian, its translation |
 | | the trailers' format | `reference/commit-trailers/` | Extracted in wave 1 |
-| `commands` | Check, Coverage, Checks, Plugins, Frictions | `reference/cli/project/` | Moved, one section per command |
+| `commands` | Check, Coverage, Checks, Plugins, Frictions | `reference/cli/project/` | Moved, one section per command, with the same anchors |
 | | Doctor | `reference/cli/doctor/` | Moved |
 | | the introduction | `reference/cli/` | Becomes the page on the command as a whole |
 | `project-folder` | all eight sections | `reference/project-folder/` | Moved unchanged |
