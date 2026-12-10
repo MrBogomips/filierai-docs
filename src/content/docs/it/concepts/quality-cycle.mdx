@@ -1,0 +1,90 @@
+---
+title: "Il ciclo della qualità di un progetto FilierAI"
+description: "I cinque passi che tengono aggiornato l'harness di un progetto: decidere, puntare, controllare, chiudere e imparare, con ciò che registrano e chi agisce."
+---
+
+import Version from '../../../../components/Version.astro';
+
+Un harness scritto una volta sola si allontana dal progetto. Il codice si sposta dagli esempi a cui una regola punta, una regola si rivela leggibile in due modi, arriva un caso che nessuna regola copre. Correggere a mano ogni scostamento, e ripetere la stessa cosa alla sessione successiva di un agente, non rende l'harness migliore. Questa pagina descrive FilierAI <Version />.
+
+## <a id="idea" />L'idea
+
+FilierAI gestisce l'harness come un ciclo, il **ciclo della qualità**: decidere, puntare, controllare, chiudere, imparare, e di nuovo decidere. Ogni passo lascia una traccia nel progetto, così il passo successivo, e la persona successiva, possono leggere che cosa è successo. A ogni giro una persona decide: che cosa sceglie il progetto, che cosa fare di ogni scostamento, che cosa deve cambiare una frizione che si ripete.
+
+```mermaid
+flowchart LR
+  accTitle: Il ciclo della qualità, con la persona che decide
+  accDescr: Cinque passi in un ciclo. Decidere, con il setup, registra le decisioni. Puntare, con il setup, lega ogni pattern al codice canonico. Controllare esegue i controlli scelti dalla mappa. Chiudere, con lo skill close, riporta ogni scostamento. Imparare, con lo skill friction, trasforma gli scostamenti in segnali. La persona approva le decisioni, si pronuncia sugli scostamenti e sceglie che cosa cambia un segnale.
+  %% ink1: person
+  %% ink2: decide learn
+  decide["Decidere<br/>setup: decisioni"]
+  point["Puntare<br/>setup: pattern"]
+  check["Controllare<br/>mappa dei controlli"]
+  close["Chiudere<br/>close: rapporto"]
+  learn["Imparare<br/>friction: segnali"]
+  person(["Persona"])
+  decide --> point
+  point --> check
+  check --> close
+  close --> learn
+  learn --> decide
+  person -. approva .-> decide
+  close -. scostamenti .-> person
+  learn -. segnali .-> person
+```
+
+## <a id="steps" />I cinque passi
+
+Ogni passo ha uno skill che lo esegue e un posto nel progetto in cui il suo risultato resta.
+
+| Passo | Che cosa succede | Che cosa registra | Chi lo esegue |
+|---|---|---|---|
+| **Decidere** | Un'intervista sulla tassonomia della suite raccoglie le scelte del progetto dalle persone che ne sono responsabili. Ogni risposta ha il suo autore; un tema saltato o aperto ha la sua ragione. Le decisioni sul prodotto diventano architecture decision record, tenuti dal plugin di dominio che tiene il registro del progetto | Le risposte dell'intervista e le decisioni proprie di FilierAI in `filierai/`, approvate fase per fase | Lo skill di setup, con la persona |
+| **Puntare** | Ogni pattern che il progetto adotta indica il codice canonico da imitare e il test che lo verifica | Un file di pattern per costrutto | Lo skill di setup |
+| **Controllare** | La mappa dei controlli dice quali controlli girano quando una modifica tocca quali percorsi: un comando con un esito netto, o un agente revisore | La mappa dei controlli | Lo skill close, e i gate della linea |
+| **Chiudere** | Una modifica finita passa per i controlli che la mappa sceglie e per i revisori scelti, prima del merge | Il rapporto di chiusura, nella pull request; le decisioni candidate | Lo skill close |
+| **Imparare** | La correzione di un agente che si è scostato da un pattern o da una decisione si registra come frizione; le frizioni si raccolgono in segnali | I trailer nel commit che corregge e una sezione della pull request | Lo skill friction |
+
+## <a id="point" />Perché ogni regola parte dal codice
+
+Un agente impara un costrutto più in fretta copiandone un buon esempio. Per questo un pattern non descrive a parole l'endpoint o l'accesso ai dati: punta a un file e a una riga del progetto, letti a un certo commit, e al test che lo verifica. Poiché il riferimento è un percorso, una riga e un commit, si può controllare in modo meccanico se vale ancora: il controllo FilierAI del progetto segnala un pattern il cui file è cambiato dopo quel commit. Le righe dei code owner che FilierAI genera proteggono quei file canonici, e la linea può dare a una modifica di uno di essi più processo che a una modifica qualsiasi.
+
+## <a id="check" />Come si scelgono i controlli
+
+La mappa dei controlli lega i controlli ai percorsi, così una modifica riceve i controlli per ciò che tocca, non tutti i controlli del progetto. La mappa elenca anche i percorsi che appartengono a una categoria strutturale, come le migrazioni dei dati: quando una modifica li tocca e nessuna decisione confermata copre quella categoria, la chiusura della modifica scrive una decisione candidata per il responsabile dell'area.
+
+La mappa si legge com'è sulla base con cui si confronta la modifica, così una modifica non può indebolire i propri controlli. Un controllo che la modifica ha riscritto o tolto gira comunque nella versione della base, e la modifica è riportata come scostamento. Un controllo che la modifica ha aggiunto non gira finché una persona non ne ha letto il comando ed è d'accordo. Ogni controllo torna superato, fallito o non eseguito, e un controllo non eseguito non vale mai come superato: il rapporto di chiusura lo elenca a parte, con la ragione.
+
+## <a id="ratchet" />Un cricchetto, non una deriva
+
+Il ciclo muove l'harness in un solo verso. Gli agenti possono aggiungere controlli a una modifica; non ne tolgono mai uno scelto dalla mappa. Sulla linea, un task che aggiunge, cambia o toglie un controllo della mappa non passa il gate alla fine dell'implementazione: su una modifica del genere si pronuncia una persona.
+
+Le decisioni cambiano solo per scelta di una persona. La risposta di chi non è responsabile dell'area resta proposta finché il responsabile non la conferma. Una decisione candidata scritta alla chiusura resta aperta per il responsabile dell'area. Una frizione non cambia mai da sola un pattern o una decisione.
+
+Il ciclo di miglioramento è misurare, valutare, giudicare, scegliere. In questa versione FilierAI misura le frizioni, raccolte per voce e per causa, e la copertura dell'intervista: quali temi sono decisi, delegati, aperti, saltati o non ancora raggiunti. La chiusura valuta ogni modifica. Lo skill friction giudica i segnali e suggerisce quali voci rivedere per prime: le più frequenti, e quelle la cui causa dice che la regola è ambigua o manca. Poi si ferma, e una persona sceglie: rivedere il pattern, registrare una nuova decisione, o lasciare le cose come stanno.
+
+## <a id="example" />Una regola lungo il ciclo
+
+La prova di accettazione della linea del plugin, sul progetto di riferimento del [caso V1](/filierai-docs/it/cases/v1/), ha seguito un pattern attraverso ogni passo. Il pattern `endpoint-test` del progetto chiede che i nuovi test degli endpoint usino la fixture di test condivisa.
+
+1. **Controllare e chiudere.** Un task ha aggiunto un test sulla lunghezza del produttore di uno strumento. I suoi primi due giri sono stati respinti nella revisione del maintainer, il secondo perché il test si preparava un host tutto suo invece di usare la fixture.
+2. **Imparare.** La stazione di implementazione è tornata alla fixture e ha registrato la frizione sul commit che corregge, con la causa data dal maintainer: la persona si aspettava qualcosa che nessuna voce dice. Il commit squash sul ramo di integrazione la porta, e il comando delle frizioni la elenca.
+3. **Decidere di nuovo.** Niente ha cambiato il pattern da solo. Se `endpoint-test` abbia bisogno di una regola più chiara lo decide il maintainer, al giro successivo del ciclo.
+
+La prova mostra la revisione di una persona che coglie lo scostamento; non mostra un revisore indipendente che ne trova uno non annunciato. Il [rapporto di accettazione](https://github.com/MrBogomips/filierai/blob/main/docs/acceptance/line-reference-project.md), in inglese, dice che cosa la prova mostra e che cosa no.
+
+## <a id="small" />Progetto piccolo
+
+La stessa persona agisce a ogni passo: risponde all'intervista, legge il rapporto di chiusura, decide ogni scostamento e ogni frizione. La maggior parte dei rami dell'intervista viene saltata, così il primo giro del ciclo registra poche decisioni e i pattern che contano. Una modifica a basso rischio può attraversare la linea fino alla sua pull request senza fermarsi per nessuno.
+
+## <a id="enterprise" />Progetto enterprise
+
+Ogni passo va al responsabile dell'area che riguarda. L'intervista registra chi ha risposto per quale area, e una risposta da fuori dell'area aspetta il suo responsabile. La chiusura di una modifica scrive una decisione candidata a nome del responsabile dell'area toccata. I segnali nominano le voci che causano correzioni, e ogni voce ha la sua area e il suo responsabile.
+
+## <a id="next" />Per proseguire
+
+- [Configurare un progetto](/filierai-docs/it/manual/setup/): i passi Decidere e Puntare.
+- [Chiudere una modifica](/filierai-docs/it/manual/close/): i passi Controllare e Chiudere.
+- [Registrare le frizioni](/filierai-docs/it/manual/frictions/): il passo Imparare.
+- [Chi decide](/filierai-docs/it/concepts/who-decides/): che cosa resta alle persone a ogni passo.
+- [La cartella `filierai/`](/filierai-docs/it/reference/project-folder/): i file che ogni passo scrive.

@@ -1,0 +1,90 @@
+---
+title: "The quality cycle of a FilierAI project"
+description: "The five steps that keep a project's engineering harness current: decide, point, check, close and learn, each with what it records and who acts."
+---
+
+import Version from '../../../components/Version.astro';
+
+A harness written once drifts. The code moves away from the examples a rule points to, a rule turns out to be readable two ways, a case comes up that no rule covers. Fixing each departure by hand, and saying the same thing again to the next agent session, does not make the harness any better. This page describes FilierAI <Version />.
+
+## <a id="idea" />The idea
+
+FilierAI runs the harness as a loop, the **quality cycle**: decide, point, check, close, learn, and back to decide. Each step leaves a record in the project, so that the next step, and the next person, can read what happened. A person decides at every turn of the loop: what the project chooses, what to do with each deviation, what a recurring friction should change.
+
+```mermaid
+flowchart LR
+  accTitle: The quality cycle, with the person deciding
+  accDescr: Five steps in a loop. Decide, with the setup, records decisions. Point, with the setup, ties each pattern to canonical code. Check runs the checks the map selects. Close, with the close skill, reports every deviation. Learn, with the friction skill, turns departures into signals. The person approves the decisions, rules on deviations and chooses what a signal changes.
+  %% ink1: person
+  %% ink2: decide learn
+  decide["Decide<br/>setup: decisions"]
+  point["Point<br/>setup: patterns"]
+  check["Check<br/>checks map"]
+  close["Close<br/>close: report"]
+  learn["Learn<br/>friction: signals"]
+  person(["Person"])
+  decide --> point
+  point --> check
+  check --> close
+  close --> learn
+  learn --> decide
+  person -. approves .-> decide
+  close -. deviations .-> person
+  learn -. signals .-> person
+```
+
+## <a id="steps" />The five steps
+
+Each step has a skill that runs it and a place in the project where its result stays.
+
+| Step | What happens | What it records | Who runs it |
+|---|---|---|---|
+| **Decide** | An interview over the suite's taxonomy collects the project's choices from the people who own them. Each answer has its author; a skipped or open topic has its reason. Product decisions become architecture decision records, kept by the domain plugin that holds the project's register | Interview answers and FilierAI's own decisions in `filierai/`, approved phase by phase | The setup skill, with the person |
+| **Point** | Each pattern the project adopts names the canonical code to imitate and the test that verifies it | One pattern file per construct | The setup skill |
+| **Check** | The checks map says which checks run when a change touches which paths: a command with a clear-cut outcome, or a reviewer agent | The checks map | The close skill, and the line's gates |
+| **Close** | A finished change is run against the checks the map selects and the selected reviewers, before it is merged | The closure report, in the pull request; candidate decisions | The close skill |
+| **Learn** | A correction of an agent's departure from a pattern or a decision is recorded as a friction; frictions are gathered into signals | Trailers in the correcting commit and a section of the pull request | The friction skill |
+
+## <a id="point" />Why every rule starts from code
+
+An agent learns a construct fastest by copying a good example of it. So a pattern does not describe the endpoint or the data access in prose: it points to a file and a line in the project, read at a given commit, and to the test that verifies it. Because the reference is a path, a line and a commit, whether it still holds can be checked mechanically: the project's FilierAI check reports a pattern whose file changed after that commit. The code owners lines that FilierAI generates protect those canonical files, and the line can give a change to one of them more process than an ordinary change.
+
+## <a id="check" />How checks are chosen
+
+The checks map ties checks to paths, so a change gets the checks for what it touches, not every check the project has. The map also lists the paths that belong to a structural category, such as the data migrations: when a change touches them and no confirmed decision covers that category, closing the change writes a candidate decision for the owner of the area.
+
+The map is read as it is on the base the change is compared with, so a change cannot weaken its own checks. A check the change rewrote or removed still runs in the base's version, and the change is reported as a deviation. A check the change added does not run until a person has read its command and agreed. Every check comes back passed, failed or not run, and a check that did not run is never reported as passed: the closure report lists it apart, with the reason.
+
+## <a id="ratchet" />A ratchet, not a drift
+
+The cycle moves the harness one way. Agents may add checks to a change; they never remove one that the map selected. On the line, a task that adds, changes or removes a check of the map does not pass the gate at the end of implementation: a person rules on such a change.
+
+Decisions move only by a person's choice. An answer from someone who does not own the area stays proposed until the owner confirms it. A candidate decision written at the close stays open for the owner of the area. A friction never changes a pattern or a decision by itself.
+
+The loop of improvement is measure, assess, evaluate, choose. In this release FilierAI measures the frictions, gathered by entry and cause, and the interview's coverage: which topics are decided, delegated, open, skipped or not reached yet. The close step assesses each change. The friction skill evaluates the signals and suggests which entries to review first: the most frequent, and those whose cause says the rule is ambiguous or missing. Then it stops, and a person chooses: revise the pattern, record a new decision, or leave things as they are.
+
+## <a id="example" />One rule through the cycle
+
+The plugin's acceptance run of the line, on the reference project of the [V1 case](/filierai-docs/cases/v1/), followed one pattern through every step. The project's `endpoint-test` pattern asks new endpoint tests to use the shared test fixture.
+
+1. **Check and close.** A task added a test on the length of an instrument's manufacturer. Its first two rounds were rejected in the maintainer's review, the second because the test built its own host instead of using the fixture.
+2. **Learn.** The implementation station went back to the fixture and recorded the friction on the correcting commit, with the cause the maintainer gave: the person expected something that no entry says. The squash commit on the integration branch carries it, and the frictions command lists it.
+3. **Decide again.** Nothing changed the pattern by itself. Whether `endpoint-test` needs a clearer rule is the maintainer's call, at the next turn of the cycle.
+
+The run shows a person's review catching the departure; it does not show an independent reviewer finding one that was not announced. The [acceptance report](https://github.com/MrBogomips/filierai/blob/main/docs/acceptance/line-reference-project.md) says what the run shows and what it does not.
+
+## <a id="small" />Small project
+
+The same person acts at every step: answers the interview, reads the closure report, decides each deviation and each friction. Most branches of the interview are skipped, so the first turn of the cycle records a few decisions and the patterns that matter. A low-risk change can go through the line to its pull request without stopping for anyone.
+
+## <a id="enterprise" />Enterprise project
+
+Each step goes to the owner of the area it concerns. The interview records who answered for which area, and an answer from outside the area waits for its owner. Closing a change writes a candidate decision in the name of the owner of the area it touched. The signals name the entries that cause corrections, and each entry has its area and its owner.
+
+## <a id="next" />Where to go next
+
+- [Set up a project](/filierai-docs/manual/setup/): the Decide and Point steps.
+- [Close a change](/filierai-docs/manual/close/): the Check and Close steps.
+- [Record frictions](/filierai-docs/manual/frictions/): the Learn step.
+- [Who decides](/filierai-docs/concepts/who-decides/): what stays with people at each step.
+- [The `filierai/` folder](/filierai-docs/reference/project-folder/): the files each step writes.

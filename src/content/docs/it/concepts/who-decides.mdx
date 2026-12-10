@@ -1,0 +1,84 @@
+---
+title: "Chi decide: persone, agenti e revisori"
+description: "Che cosa decide solo una persona in un progetto FilierAI, che cosa fanno gli agenti, quando un revisore è indipendente e come lo strumento separa i ruoli."
+---
+
+import Version from '../../../../components/Version.astro';
+
+Affidare lavoro agli agenti pone una domanda prima di ogni altra: chi decide? Un agente che sceglie l'architettura, toglie un controllo che fallisce o approva il proprio lavoro lascia al progetto scelte che nessuno ha fatto. Questa pagina descrive FilierAI <Version />.
+
+## <a id="idea" />L'idea
+
+FilierAI divide il lavoro per responsabilità. **Una persona decide.** Gli agenti raccomandano, con le loro ragioni, e fanno il lavoro che ricevono. Revisori indipendenti giudicano il lavoro su prove che eseguono loro stessi. Uno strumento a riga di comando, `filierai`, registra che cosa è successo e rifiuta un passo fuori ordine. Nessuno fa la parte di un altro, e i registri dicono chi ha fatto che cosa.
+
+```mermaid
+flowchart TB
+  accTitle: Le responsabilità di ciascun attore
+  accDescr: La persona decide, approva e risponde attraverso lo strumento. Il supervisore muove i task e avvia le stazioni e i revisori. Le stazioni pianificano, specificano e implementano. I revisori giudicano sulle prove, in sola lettura. Lo strumento registra ogni evento, fa rispettare l'ordine e chiede alla persona quando serve una risposta.
+  %% ink1: person
+  %% ink2: tool
+  person(["Persona<br/>decide, approva, risponde"])
+  supervisor["Supervisore<br/>muove i task, non scrive codice"]
+  stations["Stazioni<br/>pianificano, specificano, implementano"]
+  reviewers["Revisori<br/>giudicano sulle prove, sola lettura"]
+  tool["Strumento<br/>registra, fa rispettare l'ordine"]
+  person -- risponde --> tool
+  tool -- chiede --> person
+  supervisor -- avvia --> stations
+  supervisor -- avvia --> reviewers
+  supervisor -- consegna i risultati --> tool
+```
+
+## <a id="person" />Che cosa fa solo una persona
+
+- **Fare le scelte del progetto.** Nell'intervista del setup una persona decide ogni tema, lo delega, lo lascia aperto o lo salta, e approva ogni fase del setup. La risposta di chi non è responsabile dell'area resta proposta finché il responsabile non la conferma.
+- **Accettare un'eccezione.** Un'eccezione a una regola del metodo di un plugin di dominio è una decisione che una persona ha accettato; un revisore la riporta allora come eccezione, non come difetto.
+- **Pronunciarsi su ogni scostamento.** Quando una modifica si chiude, la persona decide, uno scostamento alla volta, se correggerlo o registrare perché resta.
+- **Scegliere che cosa cambia una frizione.** Una frizione è un segnale per la persona; non rivede mai da sola un pattern o una decisione.
+- **Agire sulla linea.** Inserire un task, confermarne la soglia, rispondere a una richiesta (una specifica da approvare, una pull request da accettare, una modifica oltre ciò che il task aveva dichiarato), riavviare o abbandonare un task che si è fermato a un limite, e dare il verdetto del responsabile dell'area sono comandi della persona.
+- **Cambiare i controlli.** Sulla linea, un task che aggiunge, cambia o toglie un controllo della mappa dei controlli non passa il gate alla fine dell'implementazione: su quella modifica si pronuncia una persona.
+
+Un progetto sceglie, nella configurazione della linea, quali soglie lo strumento può confermare senza aspettare una persona. Non può fare in modo che un task abbia la soglia confermata dallo strumento e arrivi al merge senza una persona: la configurazione rifiuta quella coppia.
+
+## <a id="agents" />Che cosa possono fare gli agenti, e che cosa mai
+
+Sulla linea, il **supervisore** muove i task: chiede allo strumento che cosa viene dopo, avvia la stazione che fa il lavoro e consegna il risultato allo strumento. Non scrive codice di prodotto né stato, e non lancia mai un comando che spetta alla persona, per quanto piccolo sembri il passo. Ogni **stazione** fa una fase nel proprio contesto: la presa in carico abbozza il piano e propone una soglia, l'analisi rifinisce il piano, la specifica scrive i criteri di accettazione con le loro prove, l'implementazione scrive prima le prove e poi il codice, nel worktree del task.
+
+Gli agenti possono aggiungere controlli a una modifica. Non possono mai:
+
+- togliere un controllo scelto dalla mappa, o riportare come superato un controllo non eseguito;
+- correggere in silenzio uno scostamento;
+- cambiare un pattern o una decisione a causa di una frizione;
+- piegare un criterio o un test al codice: un criterio che non può reggere torna alla specifica.
+
+## <a id="reviewers" />Revisori indipendenti
+
+Un revisore è indipendente quando lavora in sola lettura, in un contesto proprio, senza il giudizio dell'autore. Sulla linea, il revisore indipendente riceve la specifica e il diff, mai il rapporto dell'implementazione. Esegue o raccoglie da sé la prova di ogni criterio, ne conserva l'output grezzo come evidenza e dà a ogni criterio il suo verdetto. Una prova che non ha potuto eseguire conta come non verificabile, e fa fallire la revisione come un criterio non soddisfatto.
+
+I revisori di dominio vengono dai plugin di dominio, scelti dalla mappa dei controlli per i percorsi che la modifica tocca. Un revisore il cui plugin non è installato non è mai sostituito da un altro agente: il task si ferma e nomina il plugin che manca.
+
+## <a id="tool" />Come lo strumento tiene separati i ruoli
+
+- **Un solo scrittore.** Lo strumento è l'unico che scrive lo stato della linea. Registra ogni evento come un commit su un ramo tutto suo, e rifiuta un evento che il registro non ammette: una fase che non è la successiva della catena, un verdetto fuori dalla revisione, un merge senza il suo gate.
+- **Comandi riservati a una persona.** Per quei comandi la persona indica il ruolo con cui agisce, e lo strumento verifica, attraverso la mappa dei ruoli, che l'account collegato alla piattaforma di hosting abbia quel ruolo.
+- **Gate.** Il gate alla fine dell'implementazione passa solo quando i controlli sono verdi e tutto il lavoro è nei commit; il gate della coda di merge esegue di nuovo i controlli sul codice unito. Un hook porta subito la risposta del gate alla stazione di implementazione e la tiene al lavoro finché il gate trattiene; conta il controllo dello strumento.
+- **Una guardia sullo stato.** Un secondo hook rifiuta la modifica dei file dello stato da parte di un agente e gli dice di chiamare lo strumento. È una cortesia: il controllo dello strumento trova un registro modificato a mano.
+
+:::caution
+Lo strumento non distingue una persona da un agente che lancia un comando nella sessione di quella persona, e registra entrambi con il ruolo della persona. Le istruzioni del supervisore lo vietano; niente lo impedisce. Un ruolo che solo un team possiede non è dato a nessuno: lo strumento non guarda dentro i team. Gli hook possono essere disattivati dalla policy di un'organizzazione; la linea allora funziona allo stesso modo, un passo più lenta.
+:::
+
+## <a id="small" />Progetto piccolo
+
+Una persona tiene tutti i ruoli: responsabile di ogni area, chi conferma le soglie, chi rivede la pull request. La piattaforma di hosting non permette all'autore di una pull request di approvarla, quindi un progetto con un solo maintainer dà quell'approvazione attraverso lo strumento.
+
+## <a id="enterprise" />Progetto enterprise
+
+La mappa dei ruoli assegna ogni area a un solo ruolo responsabile ed elenca gli account che hanno ciascun ruolo; ogni altro file nomina le persone per ruolo, così un cambio di persone è la modifica di un solo file. Le risposte da fuori di un'area aspettano il suo responsabile. La configurazione della linea può chiedere, per le modifiche più rischiose, il verdetto del responsabile dell'area e un merge che aspetta le revisioni dei code owner.
+
+## <a id="next" />Per proseguire
+
+- [Il ciclo della qualità](/filierai-docs/it/concepts/quality-cycle/): dove ogni decisione entra nel ciclo.
+- [Chiudere una modifica](/filierai-docs/it/manual/close/): gli scostamenti su cui si pronuncia una persona.
+- [Configurare un progetto](/filierai-docs/it/manual/setup/): l'intervista e la mappa dei ruoli.
+- [Il comando `filierai`](/filierai-docs/it/reference/cli/): lo strumento e i suoi gruppi di comandi.

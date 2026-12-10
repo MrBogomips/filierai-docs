@@ -1,0 +1,81 @@
+---
+title: "La suite: FilierAI, plugin di dominio e hub"
+description: "Perché FilierAI non ha un metodo di ingegneria proprio, da dove vengono i metodi, e come plugin di dominio, hub e FilierAI dipendono l'uno dall'altro."
+---
+
+import Version from '../../../../components/Version.astro';
+
+Prima di adottare uno strumento che dà forma al modo in cui gli agenti scrivono codice, vuoi sapere che cosa ti farà adottare: un'architettura, un metodo di progettazione, uno stile della casa. FilierAI non ti fa adottare nessuna di queste cose. Questa pagina descrive FilierAI <Version />.
+
+## <a id="idea" />L'idea
+
+FilierAI non ha un metodo di ingegneria proprio. Ogni metodo, come il domain-driven design, la clean architecture o gli architecture decision record, viene da un **plugin di dominio** della suite, esperto di un dominio tecnico e capace di funzionare anche da solo. FilierAI pone le domande che quei metodi richiedono, registra le risposte del progetto e controlla le modifiche rispetto a esse. Ciò che i plugin hanno in comune, i principi, il contratto di interfaccia e la tassonomia delle scelte, sta in un solo posto, l'**hub**.
+
+```mermaid
+flowchart TB
+  accTitle: La suite e le sue dipendenze a senso unico
+  accDescr: FilierAI richiede eng-skills e legge i plugin per interfacce utente, sicurezza ed esercizio quando sono installati. Ogni plugin, FilierAI compreso, porta copie di ciò che gli serve dai principi, dal contratto e dalla tassonomia dell'hub. Nessun plugin di dominio dipende da FilierAI.
+  %% ink1: filierai
+  %% ink2: eng
+  %% ink3: hub
+  filierai["FilierAI<br/>registra, controlla"]
+  eng["eng-skills<br/>obbligatorio"]
+  ui["Plugin interfacce utente<br/>facoltativo"]
+  sec["Plugin sicurezza<br/>facoltativo"]
+  ops["Plugin esercizio<br/>facoltativo"]
+  hub["Hub<br/>principi, contratto, tassonomia"]
+  filierai -- richiede --> eng
+  filierai -. legge se installato .-> ui
+  filierai -.-> sec
+  filierai -.-> ops
+  eng --> hub
+  ui --> hub
+  sec --> hub
+  ops --> hub
+  filierai --> hub
+```
+
+## <a id="plugins" />I plugin di dominio
+
+- **[eng-skills](https://github.com/MrBogomips/eng-skills)**, obbligatorio. Porta i metodi per architettura, progettazione del dominio, organizzazione del codice, pattern tattici, integrazione e test, e può tenere gli architecture decision record del progetto. Claude Code lo installa insieme a FilierAI e non carica FilierAI senza di lui.
+- **Plugin per interfacce utente, sicurezza ed esercizio**, usati quando sono installati. Uno che manca è un avviso, non un errore: riduce solo ciò che il setup può proporre.
+
+Ogni plugin di dominio funziona da solo, senza FilierAI: non dipende da chi consuma i suoi output e non ne conosce il nome. Scrive i suoi output (decisioni, regole, rapporti, riferimenti al codice) in formati documentati, con campi che uno script può leggere, ed è questo che permette a FilierAI di usarli senza un accordo privato.
+
+## <a id="dependency" />Le dipendenze vanno in un solo verso
+
+FilierAI dipende da eng-skills; nessun plugin di dominio dipende da FilierAI. Dove i due hanno bisogno della stessa informazione condividono un file invece di copiarlo: i file dei pattern nella cartella `filierai/` del progetto hanno il formato dei riferimenti al codice del contratto della suite, e il setup indica quella cartella a ogni plugin di dominio, così il plugin e FilierAI leggono gli stessi pattern.
+
+## <a id="hub" />L'hub
+
+[filierai-hub](https://github.com/MrBogomips/filierai-hub) è l'unica fonte di ciò che i plugin condividono:
+
+- i **principi** che ogni plugin segue, tra cui che la persona decide, che un revisore è indipendente, e che un controllo non eseguito non vale mai come superato;
+- il **contratto di interfaccia**: ciò che un plugin di dominio espone a chi consuma i suoi output;
+- la **tassonomia**: la mappa delle scelte di architettura che un progetto fa, in dieci rami con i temi sotto di essi, ciascuno con una domanda guida e il plugin che ne porta il metodo.
+
+L'hub non è un plugin e non si installa mai. Ogni plugin porta copie generate da una versione dell'hub e le verifica nella propria integrazione continua.
+
+## <a id="declarations" />Che cosa legge FilierAI da un plugin
+
+Ogni plugin di dominio pubblica un file di dichiarazione: la versione del contratto che segue, le versioni dei principi e della tassonomia che porta e, per ciascuno dei suoi skill, quali parti del contratto realizza e quali temi della tassonomia copre. Il setup legge le dichiarazioni dei plugin installati e te le mostra. Per un tema che uno skill copre, il setup segue quello skill per la raccomandazione e registra il metodo con la risposta. Una dichiarazione con una versione del contratto che FilierAI non legge è un avviso, e il setup va avanti.
+
+## <a id="gaps" />Dove nessun plugin copre un tema
+
+Alcuni temi non hanno ancora un metodo nella suite, e alcuni appartengono a un plugin che non hai installato. Per questi l'intervista pone solo la domanda guida, registra la tua risposta senza un metodo dietro, e lo dice. Sulla linea, un task il cui diff richiede un revisore di un plugin non installato si ferma in revisione e nomina il plugin; nessun altro agente prende il suo posto.
+
+## <a id="small" />Progetto piccolo
+
+Con il solo eng-skills, il setup offre un metodo per i temi che eng-skills copre. I temi dei plugin che non hai installato conservano la loro domanda guida: il setup registra comunque la tua risposta, o la ragione per cui hai saltato il tema, e dice che nessun metodo la sostiene.
+
+## <a id="enterprise" />Progetto enterprise
+
+Un team ha bisogno che ogni membro, e ogni agente, usi le stesse versioni. Un progetto può fissare i suoi plugin di dominio in un marketplace proprio e abilitarli nelle sue impostazioni; il doctor e il setup avvisano quando l'installazione di un membro non viene da lì, o differisce dalla versione fissata, e danno il comando che la installa.
+
+## <a id="next" />Per proseguire
+
+- [Installare FilierAI](/filierai-docs/it/manual/install/), e [i plugin che un progetto fissa](/filierai-docs/it/manual/install/#project-marketplace).
+- [Verificare l'installazione](/filierai-docs/it/manual/doctor/): che cosa riporta il doctor sui plugin di dominio.
+- [Configurare un progetto](/filierai-docs/it/manual/setup/): l'intervista sulla tassonomia.
+- [`filierai project`](/filierai-docs/it/reference/cli/project/): il comando che legge le dichiarazioni dei plugin.
+- [Il ciclo della qualità](/filierai-docs/it/concepts/quality-cycle/): che cosa fa FilierAI con i metodi dei plugin.

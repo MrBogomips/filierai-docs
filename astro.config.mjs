@@ -17,10 +17,12 @@ export default defineSiteConfig("filierai", {
   // The header's links: a section enters the row with its first page.
   navigation: {
     en: [
+      { label: "Concepts", path: "concepts/why/" },
       { label: "Manual", path: "manual/install/" },
       { label: "Reference", path: "reference/cli/" },
     ],
     it: [
+      { label: "Concetti", path: "concepts/why/" },
       { label: "Manuale", path: "manual/install/" },
       { label: "Riferimento", path: "reference/cli/" },
     ],
@@ -31,6 +33,17 @@ export default defineSiteConfig("filierai", {
     editLink: { baseUrl: `${SITE_REPO_URL}/edit/main/` },
     sidebar: [
       page("Overview", "Panoramica", ""),
+      {
+        label: "Concepts",
+        translations: { it: "Concetti" },
+        items: [
+          page("Why a harness", "Perché un harness", "concepts/why"),
+          page("The quality cycle", "Il ciclo della qualità", "concepts/quality-cycle"),
+          page("Who decides", "Chi decide", "concepts/who-decides"),
+          page("The suite", "La suite", "concepts/suite"),
+          page("Glossary", "Glossario", "concepts/glossary"),
+        ],
+      },
       {
         label: "Reference cases",
         translations: { it: "Casi di riferimento" },

@@ -1,0 +1,81 @@
+---
+title: "The suite: FilierAI, domain plugins and the hub"
+description: "Why FilierAI holds no engineering method of its own, where the methods come from, and how the domain plugins, the hub and FilierAI depend on each other."
+---
+
+import Version from '../../../components/Version.astro';
+
+Before adopting a tool that shapes how agents write code, you want to know what it will make you adopt: an architecture, a design method, a house style. FilierAI makes you adopt none of them. This page describes FilierAI <Version />.
+
+## <a id="idea" />The idea
+
+FilierAI holds no engineering method of its own. Each method, such as domain-driven design, clean architecture or architecture decision records, comes from a **domain plugin** of the suite, an expert of one technical domain that also works on its own. FilierAI asks the questions those methods need, records the project's answers, and checks changes against them. What the plugins share, their principles, their interface contract and the taxonomy of choices, lives in one place, the **hub**.
+
+```mermaid
+flowchart TB
+  accTitle: The suite and its one-way dependencies
+  accDescr: FilierAI requires eng-skills and reads the plugins for user interfaces, security and operations when they are installed. Every plugin, FilierAI included, carries copies of what it needs from the hub's principles, contract and taxonomy. No domain plugin depends on FilierAI.
+  %% ink1: filierai
+  %% ink2: eng
+  %% ink3: hub
+  filierai["FilierAI<br/>records, checks"]
+  eng["eng-skills<br/>required"]
+  ui["User interface plugin<br/>optional"]
+  sec["Security plugin<br/>optional"]
+  ops["Operations plugin<br/>optional"]
+  hub["Hub<br/>principles, contract, taxonomy"]
+  filierai -- requires --> eng
+  filierai -. reads when installed .-> ui
+  filierai -.-> sec
+  filierai -.-> ops
+  eng --> hub
+  ui --> hub
+  sec --> hub
+  ops --> hub
+  filierai --> hub
+```
+
+## <a id="plugins" />The domain plugins
+
+- **[eng-skills](https://github.com/MrBogomips/eng-skills)**, required. It carries the methods for architecture, domain design, code organization, tactical patterns, integration and testing, and can keep the project's architecture decision records. Claude Code installs it with FilierAI and does not load FilierAI without it.
+- **Plugins for user interfaces, security and operations**, used when they are installed. A missing one is a warning, not an error: it only reduces what the setup can propose.
+
+Each domain plugin works on its own, without FilierAI: it does not depend on whoever consumes its outputs and does not know their name. It writes its outputs (decisions, rules, reports, code references) in documented formats with fields a script can read, and that is what lets FilierAI use them without a private agreement.
+
+## <a id="dependency" />Dependencies go one way
+
+FilierAI depends on eng-skills; no domain plugin depends on FilierAI. Where the two need the same information they share one file instead of copying it: the pattern files in the project's `filierai/` folder have the code reference format of the suite's contract, and the setup points each domain plugin to that folder, so the plugin and FilierAI read the same patterns.
+
+## <a id="hub" />The hub
+
+[filierai-hub](https://github.com/MrBogomips/filierai-hub) is the single source of what the plugins share:
+
+- the **principles** every plugin follows, among them that the person decides, that a reviewer is independent, and that a check that did not run is never reported as passed;
+- the **interface contract**: what a domain plugin exposes to whoever consumes its outputs;
+- the **taxonomy**: the map of the architecture choices a project makes, as ten branches with the topics below them, each with a guiding question and the plugin that carries its method.
+
+The hub is not a plugin and is never installed. Each plugin carries copies generated from a hub release and checks them in its own continuous integration.
+
+## <a id="declarations" />What FilierAI reads from a plugin
+
+Each domain plugin publishes a declaration file: the version of the contract it follows, the versions of the principles and of the taxonomy it carries, and, for each of its skills, which parts of the contract it realizes and which topics of the taxonomy it covers. The setup reads the declarations of the installed plugins and shows them to you. For a topic that a skill covers, the setup follows that skill for its recommendation and records the method with the answer. A declaration with a contract version FilierAI does not read is a warning, and the setup goes on.
+
+## <a id="gaps" />Where no plugin covers a topic
+
+Some topics have no method in the suite yet, and some belong to a plugin you have not installed. For those, the interview asks only the guiding question, records your answer with no method behind it, and says so. On the line, a task whose diff calls for a reviewer from a plugin that is not installed stops in review and names the plugin; no other agent takes its place.
+
+## <a id="small" />Small project
+
+With eng-skills alone, the setup offers a method for the topics eng-skills covers. The topics of the plugins you did not install keep their guiding question: the setup still records your answer, or the reason you skipped the topic, and says that no method backs it.
+
+## <a id="enterprise" />Enterprise project
+
+A team needs every member, and every agent, on the same versions. A project can pin its domain plugins in a marketplace of its own and enable them in its settings; the doctor and the setup warn when a member's installation does not come from there, or differs from the pinned version, and give the command that installs it.
+
+## <a id="next" />Where to go next
+
+- [Install FilierAI](/filierai-docs/manual/install/), and [the plugins a project pins](/filierai-docs/manual/install/#project-marketplace).
+- [Check the installation](/filierai-docs/manual/doctor/): what the doctor reports about the domain plugins.
+- [Set up a project](/filierai-docs/manual/setup/): the interview over the taxonomy.
+- [`filierai project`](/filierai-docs/reference/cli/project/): the command that reads the plugins' declarations.
+- [The quality cycle](/filierai-docs/concepts/quality-cycle/): what FilierAI does with the plugins' methods.
