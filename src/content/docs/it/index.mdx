@@ -11,7 +11,7 @@ import BlockGrid from '@mrbogomips/components/BlockGrid.astro';
 import Block from '@mrbogomips/components/Block.astro';
 import Quadrant from '@mrbogomips/components/Quadrant.astro';
 import CtaBand from '@mrbogomips/components/CtaBand.astro';
-import CycleDiagram from '@mrbogomips/components/CycleDiagram.astro';
+import QualityCycleDiagram from '../../../components/diagrams/QualityCycleDiagram.astro';
 import { pluginVersion } from '../../../lib/version.mjs';
 
 export const hero = {
@@ -22,20 +22,6 @@ export const hero = {
     { text: "Come funziona", href: "/filierai-docs/it/concepts/quality-cycle/" },
   ],
   note: `Un plugin per Claude Code · documenta FilierAI ${pluginVersion()} · MIT`,
-};
-
-export const cycle = {
-  title: "Il ciclo della qualità",
-  description:
-    "Cinque passi in un ciclo: decidere, registrato nelle decisioni; puntare, nei pattern; controllare, con la mappa dei controlli; chiudere, con il rapporto di chiusura; imparare, con i trailer dei commit. A ogni giro decide una persona, e il ciclo gira in un solo verso.",
-  steps: [
-    { name: "Decidere", detail: "decisions/" },
-    { name: "Puntare", detail: "patterns/" },
-    { name: "Controllare", detail: "checks.md" },
-    { name: "Chiudere", detail: "rapporto" },
-    { name: "Imparare", detail: "trailer" },
-  ],
-  centre: ["La persona", "decide"],
 };
 
 export const quadrant = {
@@ -83,7 +69,7 @@ export const cta = {
   ],
 };
 
-<LandingHero {...hero}>Coding agentico da <strong>vedere</strong>, <strong>guidare</strong> e <strong>accelerare</strong>.<CycleDiagram slot="visual" {...cycle} /></LandingHero>
+<LandingHero {...hero}>Coding agentico da <strong>vedere</strong>, <strong>guidare</strong> e <strong>accelerare</strong>.<QualityCycleDiagram slot="visual" variant="home" /></LandingHero>
 
 <LandingSection id="changes" title="Che cosa cambia nel tuo coding agentico" lede="Un agente di programmazione legge il tuo codice, non ciò che il tuo team ha deciso. FilierAI costruisce il flusso che glielo dice, e ti mostra che cosa ne ha fatto.">
   <BlockGrid>

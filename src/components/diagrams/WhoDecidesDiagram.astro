@@ -1,0 +1,65 @@
+---
+// Responsibilities by actor (concepts/who-decides).
+import Frame from "./Frame.astro";
+import Box from "./Box.astro";
+import Arrow from "./Arrow.astro";
+import { pageLang, pick } from "../../lib/diagram.mjs";
+
+const LABELS = {
+  en: {
+    title: "Responsibilities by actor",
+    description:
+      "The person decides, approves and answers through the tool. The supervisor moves tasks and starts the stations and the reviewers. The stations plan, specify and implement. The reviewers judge on proofs, read-only. The tool records every event and enforces the order, and asks the person when an answer is needed.",
+    person: ["Person", "decides, approves,", "answers"],
+    tool: ["Tool", "records every event,", "enforces the order"],
+    supervisor: ["Supervisor", "moves tasks,", "writes no code"],
+    stations: ["Stations", "plan, specify,", "implement"],
+    reviewers: ["Reviewers", "judge on proofs,", "read-only"],
+    answers: "answers",
+    asks: "asks",
+    hands: "hands results",
+    starts: "starts",
+  },
+  it: {
+    title: "Le responsabilità di ciascun attore",
+    description:
+      "La persona decide, approva e risponde attraverso lo strumento. Il supervisore muove i task e avvia le stazioni e i revisori. Le stazioni pianificano, specificano e implementano. I revisori giudicano sulle prove, in sola lettura. Lo strumento registra ogni evento, fa rispettare l'ordine e chiede alla persona quando serve una risposta.",
+    person: ["Persona", "decide, approva,", "risponde"],
+    tool: ["Strumento", "registra ogni evento,", "fa rispettare l'ordine"],
+    supervisor: ["Supervisore", "muove i task,", "non scrive codice"],
+    stations: ["Stazioni", "pianificano, specificano,", "implementano"],
+    reviewers: ["Revisori", "giudicano sulle prove,", "sola lettura"],
+    answers: "risponde",
+    asks: "chiede",
+    hands: "consegna i risultati",
+    starts: "avvia",
+  },
+};
+
+interface Props {
+  number?: number;
+}
+
+const lang = pageLang(Astro.locals);
+const t = pick(LABELS, lang);
+const split = ([title, ...detail]: readonly string[]) => ({ title, detail });
+const person = split(t.person);
+const tool = split(t.tool);
+const supervisor = split(t.supervisor);
+const stations = split(t.stations);
+const reviewers = split(t.reviewers);
+---
+<Frame id="fa-dg-who" title={t.title} description={t.description} width={720} height={420} number={Astro.props.number ?? 1} lang={lang}>
+  <Box x={12} y={12} w={240} h={84} title={person.title} detail={person.detail} ink={1} main />
+  <Box x={468} y={12} w={240} h={84} title={tool.title} detail={tool.detail} ink={2} />
+  <Arrow points={[[252, 38], [468, 38]]} hot label={{ x: 360, y: 30, text: t.answers }} />
+  <Arrow points={[[468, 72], [252, 72]]} label={{ x: 360, y: 92, text: t.asks }} />
+
+  <Box x={468} y={176} w={240} h={84} title={supervisor.title} detail={supervisor.detail} />
+  <Arrow points={[[588, 176], [588, 96]]} label={{ x: 576, y: 142, text: t.hands, anchor: "end" }} />
+
+  <Arrow points={[[540, 260], [540, 290], [354, 290], [354, 326]]} label={{ x: 446, y: 284, text: t.starts }} />
+  <Arrow points={[[636, 260], [636, 326]]} label={{ x: 648, y: 300, text: t.starts, anchor: "start" }} />
+  <Box x={234} y={326} w={240} h={84} title={stations.title} detail={stations.detail} />
+  <Box x={496} y={326} w={212} h={84} title={reviewers.title} detail={reviewers.detail} ink={3} />
+</Frame>

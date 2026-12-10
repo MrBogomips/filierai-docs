@@ -4,6 +4,7 @@ description: "Perché FilierAI non ha un metodo di ingegneria proprio, da dove v
 ---
 
 import Version from '../../../../components/Version.astro';
+import SuiteDiagram from '../../../../components/diagrams/SuiteDiagram.astro';
 
 Prima di adottare uno strumento che dà forma al modo in cui gli agenti scrivono codice, vuoi sapere che cosa ti farà adottare: un'architettura, un metodo di progettazione, uno stile della casa. FilierAI non ti fa adottare nessuna di queste cose. Questa pagina descrive FilierAI <Version />.
 
@@ -11,29 +12,7 @@ Prima di adottare uno strumento che dà forma al modo in cui gli agenti scrivono
 
 FilierAI non ha un metodo di ingegneria proprio. Ogni metodo, come il domain-driven design, la clean architecture o gli architecture decision record, viene da un **plugin di dominio** della suite, esperto di un dominio tecnico e capace di funzionare anche da solo. FilierAI pone le domande che quei metodi richiedono, registra le risposte del progetto e controlla le modifiche rispetto a esse. Ciò che i plugin hanno in comune, i principi, il contratto di interfaccia e la tassonomia delle scelte, sta in un solo posto, l'**hub**.
 
-```mermaid
-flowchart TB
-  accTitle: La suite e le sue dipendenze a senso unico
-  accDescr: FilierAI richiede eng-skills e legge i plugin per interfacce utente, sicurezza ed esercizio quando sono installati. Ogni plugin, FilierAI compreso, porta copie di ciò che gli serve dall'hub; FilierAI porta i principi e la tassonomia. Nessun plugin di dominio dipende da FilierAI.
-  %% ink1: filierai
-  %% ink2: eng
-  %% ink3: hub
-  filierai["FilierAI<br/>registra, controlla"]
-  eng["eng-skills<br/>obbligatorio"]
-  ui["Plugin interfacce utente<br/>facoltativo"]
-  sec["Plugin sicurezza<br/>facoltativo"]
-  ops["Plugin esercizio<br/>facoltativo"]
-  hub["Hub<br/>principi, contratto, tassonomia"]
-  filierai -- richiede --> eng
-  filierai -. legge se installato .-> ui
-  filierai -.-> sec
-  filierai -.-> ops
-  eng --> hub
-  ui --> hub
-  sec --> hub
-  ops --> hub
-  filierai --> hub
-```
+<SuiteDiagram />
 
 ## <a id="plugins" />I plugin di dominio
 

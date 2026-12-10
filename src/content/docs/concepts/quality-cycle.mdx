@@ -4,6 +4,7 @@ description: "The five steps that keep a project's engineering harness current: 
 ---
 
 import Version from '../../../components/Version.astro';
+import QualityCycleDiagram from '../../../components/diagrams/QualityCycleDiagram.astro';
 
 A harness written once drifts. The code moves away from the examples a rule points to, a rule turns out to be readable two ways, a case comes up that no rule covers. Fixing each departure by hand, and saying the same thing again to the next agent session, does not make the harness any better. This page describes FilierAI <Version />.
 
@@ -11,27 +12,7 @@ A harness written once drifts. The code moves away from the examples a rule poin
 
 FilierAI runs the harness as a loop, the **quality cycle**: decide, point, check, close, learn, and back to decide. The five names are this site's, for what the plugin's skills and files do. Each step leaves a record in the project, so that the next step, and the next person, can read what happened. A person decides at every turn of the loop: what the project chooses, what to do with each deviation, what a recurring friction should change.
 
-```mermaid
-flowchart LR
-  accTitle: The quality cycle, with the person deciding
-  accDescr: Five steps in a loop. Decide, with the setup, records decisions. Point, with the setup, ties each pattern to canonical code. Check runs the checks the map selects. Close, with the close skill, reports every deviation. Learn, with the friction skill, turns departures into signals. The person approves the decisions, rules on deviations and chooses what a signal changes.
-  %% ink1: person
-  %% ink2: decide learn
-  decide["Decide<br/>setup: decisions"]
-  point["Point<br/>setup: patterns"]
-  check["Check<br/>checks map"]
-  close["Close<br/>close: report"]
-  learn["Learn<br/>friction: signals"]
-  person(["Person"])
-  decide --> point
-  point --> check
-  check --> close
-  close --> learn
-  learn --> decide
-  person -. approves .-> decide
-  close -. deviations .-> person
-  learn -. signals .-> person
-```
+<QualityCycleDiagram />
 
 ## <a id="steps" />The five steps
 

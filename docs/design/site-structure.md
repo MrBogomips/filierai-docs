@@ -32,7 +32,8 @@ one per section:
 5. **Two sizes, one product.** Wherever the answer differs between a small project and an enterprise one, the page
    says so in a section of its own, with the same two labels everywhere: "Small project" and "Enterprise project".
 6. **Everything within the site platform.** Pages use what the platform offers: the splash template with a hero,
-   Starlight's sidebar groups, callouts, numbered figures, code listings and Mermaid diagrams. What the platform
+   Starlight's sidebar groups, callouts, numbered figures and code listings; diagrams are the site's own SVG
+   components, drawn on the theme's diagram tokens (see [Diagrams](#diagrams)). What the platform
    lacks is listed under [Platform limits](#platform-limits); the home page's new components are built in the
    platform, never here.
 
@@ -168,8 +169,24 @@ names in the tables above are working labels: each page's final title is written
 
 ## Diagrams
 
-Diagrams are Mermaid blocks, rendered by the platform at build time, each with an `accTitle` and a caption. The
-outline names fifteen. Their kinds:
+Diagrams are inline SVG components of the site, one per diagram, by the maintainer's decision of 2026-12-10: the
+layout of each is drawn, not computed, so labels stay where they read best. They replace the Mermaid blocks the site
+used before.
+
+- **Colours and type** come only from the theme's diagram tokens (`--diagram-node`, `--diagram-main`,
+  `--diagram-main-label`, `--diagram-edge`, `--diagram-highlight`, `--diagram-label`, `--diagram-stroke-1` to `3`),
+  its inks and its typefaces, so a diagram is legible in the four combinations of theme and mode.
+- **Languages.** A component holds the English and Italian labels in one source and picks them from the page's
+  language; the build fails when a language lacks a label.
+- **Accessibility.** The SVG has `role="img"`, a `<title>` and a `<desc>`; the platform's numbered figure carries the
+  title as its caption.
+- **Size.** The viewBox scales with the column, and no label may fall outside its box or the viewBox.
+- **Shape.** Square corners (radius 0, 2 or 4), no shadow, no gradient, no surface filled with an ink except the main
+  node.
+
+The home page's quality cycle is the same component as the concept page's, with the ratchet under the ring.
+
+The outline names fifteen diagrams. Their kinds:
 
 | Kind | Used for |
 |---|---|
@@ -179,7 +196,7 @@ outline names fifteen. Their kinds:
 | Block or class diagram | The suite and its one-way dependencies; the model of the `filierai/` folder; who holds which responsibility |
 
 `docs/design/line-single-task.md` in the plugin's repository already has a state diagram of the line in Mermaid: the
-site's diagram starts from it and is simplified for the concept page.
+site's diagram starts from it, is simplified for the concept page and is drawn as a component.
 
 ## Version of the documented release
 

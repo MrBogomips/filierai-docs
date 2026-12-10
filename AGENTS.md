@@ -61,7 +61,8 @@ pnpm check:previews
 ## Site rules
 
 - The site takes its look, URL, languages and checks from the site platform's packages: no colours, fonts or themes
-  of its own. Components for the home page are built in the platform, never here.
+  of its own. Components for the home page are built in the platform, never here. The one exception is the site's
+  diagrams, below.
 - English is the default language, at the root; Italian is under `it/`. Every page has an Italian twin with the same
   file name, except `404.md`: do not add `it/404.md`.
 - The structure, the page list and the rules for each kind of page are in `docs/design/site-structure.md`. A new
@@ -83,7 +84,11 @@ apply to `index.mdx`.
 - **Links** between pages are absolute paths with the base and a final slash: `/filierai-docs/<page>/`, and
   `/filierai-docs/it/<page>/` in Italian.
 - **Callouts**: `:::note`, `:::tip`, `:::caution`. Code fences always name a language (`text` for plain output).
-- **Diagrams** are Mermaid blocks with an `accTitle`, as the site platform requires.
+- **Diagrams** are inline SVG components of the site, one per diagram, in `src/components/diagrams/`, by the
+  maintainer's decision of 2026-12-10. They use only the theme's diagram tokens (`--diagram-*`), its inks and its
+  typefaces, so they follow the theme and the reading mode. Each keeps its English and Italian labels in one source
+  and picks them from the page's language, has a title and a description, and scales with its viewBox. A page puts
+  the component where the diagram goes; the component adds the numbered figure and its caption.
 - **Dates.** A page's date comes from git: a new page builds only once it is committed.
 
 ## Working documents

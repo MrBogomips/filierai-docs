@@ -1,0 +1,73 @@
+/* The site's SVG diagrams: only the theme's diagram tokens, its inks and its typefaces, so that every
+   diagram follows the theme (dark, light) and the mode (view, reading). Square corners, no shadow. */
+.fa-dg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+.fa-dg__box {
+  fill: var(--diagram-node);
+  stroke: var(--diagram-edge);
+  stroke-width: var(--stroke-diagram);
+}
+.fa-dg--ink-1 { --_ink: var(--diagram-stroke-1); }
+.fa-dg--ink-2 { --_ink: var(--diagram-stroke-2); }
+.fa-dg--ink-3 { --_ink: var(--diagram-stroke-3); }
+:is(.fa-dg--ink-1, .fa-dg--ink-2, .fa-dg--ink-3) > .fa-dg__box {
+  stroke: var(--_ink);
+  stroke-width: calc(2 * var(--stroke-diagram));
+}
+.fa-dg--main > .fa-dg__box {
+  fill: var(--diagram-main);
+  stroke: var(--diagram-main);
+}
+.fa-dg__title {
+  fill: var(--diagram-label);
+  font: var(--font-weight-bold) 17px var(--font-family-sans);
+}
+.fa-dg__detail {
+  fill: var(--diagram-label);
+  font: var(--font-weight-regular) 14px var(--font-family-mono);
+}
+.fa-dg--main > :is(.fa-dg__title, .fa-dg__detail) {
+  fill: var(--diagram-main-label);
+}
+.fa-dg__edge {
+  fill: none;
+  stroke: var(--diagram-edge);
+  stroke-width: calc(1.5 * var(--stroke-diagram));
+}
+.fa-dg__edge--dashed {
+  stroke-dasharray: 6 5;
+}
+.fa-dg__head {
+  fill: var(--diagram-edge);
+}
+.fa-dg__arrow--hot > .fa-dg__edge {
+  stroke: var(--diagram-highlight);
+  stroke-width: calc(2 * var(--stroke-diagram));
+}
+.fa-dg__arrow--hot > .fa-dg__head {
+  fill: var(--diagram-highlight);
+}
+.fa-dg__edge-label {
+  fill: var(--diagram-label);
+  font: var(--font-weight-regular) 13px var(--font-family-mono);
+  paint-order: stroke;
+  stroke: var(--diagram-node);
+  stroke-width: 5px;
+  stroke-linejoin: miter;
+}
+.fa-dg__group {
+  fill: none;
+  stroke: var(--diagram-edge);
+  stroke-width: var(--stroke-diagram);
+  stroke-dasharray: 2 4;
+}
+.fa-dg__group-label {
+  fill: var(--diagram-label);
+  font: var(--font-weight-bold) 13px var(--font-family-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}

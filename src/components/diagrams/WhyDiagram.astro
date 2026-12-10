@@ -1,0 +1,79 @@
+---
+// What surrounds an agent's change, before and after it (concepts/why).
+import Frame from "./Frame.astro";
+import Box from "./Box.astro";
+import Arrow from "./Arrow.astro";
+import { pageLang, pick } from "../../lib/diagram.mjs";
+
+const LABELS = {
+  en: {
+    title: "What surrounds an agent's change, before and after it",
+    description:
+      "Before the change the agent reads the decisions, the patterns with their canonical code, and the role map. After the change, the checks the map selects and independent reviewers judge it, and a report of every deviation goes to a person.",
+    before: "Before",
+    after: "After",
+    decisions: ["Decisions", "with reason and author"],
+    patterns: ["Patterns", "canonical code, test"],
+    roles: ["Role map", "who owns what"],
+    change: "The agent's change",
+    checks: ["Checks", "chosen by paths"],
+    reviewers: ["Reviewers", "independent"],
+    report: ["Report", "of every deviation"],
+    person: "Person",
+  },
+  it: {
+    title: "Che cosa circonda la modifica di un agente, prima e dopo",
+    description:
+      "Prima della modifica l'agente legge le decisioni, i pattern con il loro codice canonico e la mappa dei ruoli. Dopo la modifica la giudicano i controlli scelti dalla mappa e revisori indipendenti, e un rapporto di ogni scostamento arriva a una persona.",
+    before: "Prima",
+    after: "Dopo",
+    decisions: ["Decisioni", "con ragione e autore"],
+    patterns: ["Pattern", "codice canonico, test"],
+    roles: ["Mappa dei ruoli", "chi è responsabile"],
+    change: "La modifica dell'agente",
+    checks: ["Controlli", "scelti per percorso"],
+    reviewers: ["Revisori", "indipendenti"],
+    report: ["Rapporto", "di ogni scostamento"],
+    person: "Persona",
+  },
+};
+
+interface Props {
+  number?: number;
+}
+
+const lang = pageLang(Astro.locals);
+const t = pick(LABELS, lang);
+const [decisions, ...decisionsDetail] = t.decisions;
+const [patterns, ...patternsDetail] = t.patterns;
+const [roles, ...rolesDetail] = t.roles;
+const [checks, ...checksDetail] = t.checks;
+const [reviewers, ...reviewersDetail] = t.reviewers;
+const [report, ...reportDetail] = t.report;
+---
+<Frame id="fa-dg-why" title={t.title} description={t.description} width={720} height={590} number={Astro.props.number ?? 1} lang={lang}>
+  <rect class="fa-dg__group" x="12" y="12" width="696" height="148" />
+  <text class="fa-dg__group-label" x="26" y="36">{t.before}</text>
+  <Box x={26} y={52} w={210} h={88} title={decisions} detail={decisionsDetail} ink={2} />
+  <Box x={255} y={52} w={210} h={88} title={patterns} detail={patternsDetail} ink={2} />
+  <Box x={484} y={52} w={210} h={88} title={roles} detail={rolesDetail} />
+
+  <Arrow points={[[131, 140], [131, 176], [300, 176], [300, 212]]} />
+  <Arrow points={[[360, 140], [360, 212]]} />
+  <Arrow points={[[589, 140], [589, 176], [420, 176], [420, 212]]} />
+  <Box x={210} y={212} w={300} h={56} title={t.change} ink={1} main />
+
+  <rect class="fa-dg__group" x="12" y="304" width="520" height="274" />
+  <text class="fa-dg__group-label" x="26" y="328">{t.after}</text>
+  <Arrow points={[[310, 268], [310, 290], [146, 290], [146, 344]]} />
+  <Arrow points={[[410, 268], [410, 290], [398, 290], [398, 344]]} />
+  <Box x={36} y={344} w={220} h={70} title={checks} detail={checksDetail} />
+  <Box x={288} y={344} w={220} h={70} title={reviewers} detail={reviewersDetail} />
+
+  <Arrow points={[[146, 414], [146, 450], [232, 450], [232, 484]]} />
+  <Arrow points={[[398, 414], [398, 450], [312, 450], [312, 484]]} />
+  <Box x={162} y={484} w={220} h={70} title={report} detail={reportDetail} />
+
+  <Arrow points={[[382, 519], [560, 519]]} hot />
+  <Box x={560} y={491} w={140} h={56} title={t.person} ink={3} />
+</Frame>

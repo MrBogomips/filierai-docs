@@ -1,0 +1,21 @@
+---
+// An edge of a site diagram: a polyline ending in an arrowhead, plain, dashed or highlighted, with an
+// optional label.
+import { arrow } from "../../lib/diagram.mjs";
+
+interface Props {
+  points: ReadonlyArray<readonly [number, number]>;
+  dashed?: boolean;
+  /** The edge that matters most in the diagram. */
+  hot?: boolean;
+  label?: { x: number; y: number; text: string; anchor?: "start" | "middle" | "end" };
+}
+
+const { points, dashed = false, hot = false, label } = Astro.props;
+const { line, head } = arrow(points);
+---
+<g class:list={["fa-dg__arrow", hot && "fa-dg__arrow--hot"]}>
+  <path class:list={["fa-dg__edge", dashed && "fa-dg__edge--dashed"]} d={line} />
+  <path class="fa-dg__head" d={head} />
+  {label && <text class="fa-dg__edge-label" x={label.x} y={label.y} text-anchor={label.anchor ?? "middle"}>{label.text}</text>}
+</g>

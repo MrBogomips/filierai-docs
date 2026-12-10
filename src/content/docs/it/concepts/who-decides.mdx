@@ -4,6 +4,7 @@ description: "Che cosa decide solo una persona in un progetto FilierAI, che cosa
 ---
 
 import Version from '../../../../components/Version.astro';
+import WhoDecidesDiagram from '../../../../components/diagrams/WhoDecidesDiagram.astro';
 
 Affidare lavoro agli agenti pone una domanda prima di ogni altra: chi decide? Un agente che sceglie l'architettura, toglie un controllo che fallisce o approva il proprio lavoro lascia al progetto scelte che nessuno ha fatto. Questa pagina descrive FilierAI <Version />.
 
@@ -11,23 +12,7 @@ Affidare lavoro agli agenti pone una domanda prima di ogni altra: chi decide? Un
 
 FilierAI divide il lavoro per responsabilità. **Una persona decide.** Gli agenti raccomandano, con le loro ragioni, e fanno il lavoro che ricevono. Revisori indipendenti giudicano il lavoro su prove che eseguono loro stessi. Uno strumento a riga di comando, `filierai`, registra che cosa è successo e rifiuta un passo fuori ordine. Nessuno fa la parte di un altro, e i registri dicono chi ha fatto che cosa.
 
-```mermaid
-flowchart TB
-  accTitle: Le responsabilità di ciascun attore
-  accDescr: La persona decide, approva e risponde attraverso lo strumento. Il supervisore muove i task e avvia le stazioni e i revisori. Le stazioni pianificano, specificano e implementano. I revisori giudicano sulle prove, in sola lettura. Lo strumento registra ogni evento, fa rispettare l'ordine e chiede alla persona quando serve una risposta.
-  %% ink1: person
-  %% ink2: tool
-  person(["Persona<br/>decide, approva, risponde"])
-  supervisor["Supervisore<br/>muove i task, non scrive codice"]
-  stations["Stazioni<br/>pianificano, specificano, implementano"]
-  reviewers["Revisori<br/>giudicano sulle prove, sola lettura"]
-  tool["Strumento<br/>registra, fa rispettare l'ordine"]
-  person -- risponde --> tool
-  tool -- chiede --> person
-  supervisor -- avvia --> stations
-  supervisor -- avvia --> reviewers
-  supervisor -- consegna i risultati --> tool
-```
+<WhoDecidesDiagram />
 
 ## <a id="person" />Che cosa fa solo una persona
 

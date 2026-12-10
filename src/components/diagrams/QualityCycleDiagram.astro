@@ -1,0 +1,190 @@
+---
+// The quality cycle: five steps on a ring of arrows in the site's inks, the person at the centre. On the
+// home page (variant "home") a ratchet under the ring says that the cycle turns one way; on the concept
+// page (variant "page") the centre lists what the person does.
+import Frame from "./Frame.astro";
+import { arc, arcHead, pageLang, pick, ring } from "../../lib/diagram.mjs";
+
+const LABELS = {
+  en: {
+    title: "The quality cycle, with the person deciding",
+    description:
+      "Five steps in a loop. Decide, with the setup, records decisions. Point, with the setup, ties each pattern to canonical code. Check runs the checks the map selects. Close, with the close skill, reports every deviation. Learn, with the friction skill, turns departures into signals. The person approves the decisions, rules on deviations and chooses what a signal changes.",
+    ratchetDescription:
+      "Under the cycle, a ratchet: the cycle turns one way, because agents may add checks and never remove them.",
+    steps: [
+      ["Decide", "setup · decisions/"],
+      ["Point", "setup · patterns/"],
+      ["Check", "checks.md"],
+      ["Close", "close · report"],
+      ["Learn", "friction · trailers"],
+    ],
+    centre: ["The person", "decides"],
+    roles: ["approves decisions", "rules on deviations", "chooses what changes"],
+    ratchet: "turns one way: checks are added, never removed",
+  },
+  it: {
+    title: "Il ciclo della qualità, con la persona che decide",
+    description:
+      "Cinque passi in un ciclo. Decidere, con il setup, registra le decisioni. Puntare, con il setup, lega ogni pattern al codice canonico. Controllare esegue i controlli scelti dalla mappa. Chiudere, con lo skill close, riporta ogni scostamento. Imparare, con lo skill friction, trasforma gli scostamenti in segnali. La persona approva le decisioni, si pronuncia sugli scostamenti e sceglie che cosa cambia un segnale.",
+    ratchetDescription:
+      "Sotto il ciclo, un cricchetto: il ciclo gira in un solo verso, perché gli agenti possono aggiungere controlli e non toglierli mai.",
+    steps: [
+      ["Decidere", "setup · decisions/"],
+      ["Puntare", "setup · patterns/"],
+      ["Controllare", "checks.md"],
+      ["Chiudere", "close · rapporto"],
+      ["Imparare", "friction · trailer"],
+    ],
+    centre: ["La persona", "decide"],
+    roles: ["approva le decisioni", "giudica gli scostamenti", "sceglie che cosa cambia"],
+    ratchet: "gira in un solo verso: controlli aggiunti, mai tolti",
+  },
+};
+
+interface Props {
+  variant?: "home" | "page";
+  number?: number;
+}
+
+const { variant = "page" } = Astro.props;
+const lang = pageLang(Astro.locals);
+const t = pick(LABELS, lang);
+
+const W = 820;
+const CX = 410;
+const CY = 290;
+const R = 190;
+const NODE = 56;
+const INNER = 120;
+const RING_BOTTOM = CY + R + NODE / 2;
+const RATCHET_TOP = RING_BOTTOM + 40;
+const H = variant === "home" ? RATCHET_TOP + 130 : RING_BOTTOM + 24;
+
+const points = ring(t.steps.length, CX, CY, R);
+// The gap the arrows leave around each node, as an angle on the ring.
+const gap = Math.asin((NODE / 2 + 12) / R);
+const step = (2 * Math.PI) / t.steps.length;
+const arcs = points.map((p, i) => {
+  const a = arc(CX, CY, R, p.angle + gap, p.angle + step - gap);
+  return { d: a.d, head: arcHead(a.end[0], a.end[1], a.tangent), ink: (i % 3) + 1 };
+});
+
+// Where each step's name and detail go: above the top node, beside the others.
+const labels = points.map((p, i) => {
+  const [name, detail] = t.steps[i]!;
+  const side = Math.sin(p.angle);
+  if (Math.abs(side) < 0.01) return { name, detail, x: p.x, y: p.y - NODE / 2 - 40, anchor: "middle" };
+  const x = p.x + Math.sign(side) * (NODE / 2 + 14);
+  return { name, detail, x, y: p.y - 2, anchor: side > 0 ? "start" : "end" };
+});
+
+const centreLines = variant === "page" ? [...t.centre, ...t.roles] : t.centre;
+const centreTop = CY - ((variant === "page" ? 30 + 3 * 22 : 30) / 2) + 10;
+
+// The ratchet: a toothed rack, a pawl resting in a tooth, and the one way it turns.
+const TOOTH = 28;
+const RACK_LEFT = 170;
+const RACK_RIGHT = 650;
+const rackY = RATCHET_TOP + 56;
+const teeth = Array.from({ length: Math.floor((RACK_RIGHT - RACK_LEFT) / TOOTH) }, (_, i) => RACK_LEFT + i * TOOTH);
+const rack = `M${RACK_LEFT} ${rackY + 18} ${teeth.map((x) => `L${x + TOOTH} ${rackY} L${x + TOOTH} ${rackY + 18}`).join(" ")} L${teeth[teeth.length - 1]! + TOOTH} ${rackY + 30} L${RACK_LEFT} ${rackY + 30} Z`;
+const pawlTip = { x: teeth[8]! + TOOTH - 2, y: rackY + 4 };
+const pivot = { x: pawlTip.x + 46, y: rackY - 40 };
+const description = variant === "home" ? `${t.description} ${t.ratchetDescription}` : t.description;
+---
+<Frame id={`fa-dg-cycle-${variant}`} title={t.title} description={description} width={W} height={H} number={variant === "page" ? Astro.props.number ?? 1 : undefined} lang={lang}>
+  <circle class="fa-dg__group" cx={CX} cy={CY} r={INNER} />
+  {arcs.map((a) => (
+    <g class={`fa-dg__ring fa-dg--ink-${a.ink}`}>
+      <path class="fa-dg__ring-arc" d={a.d} />
+      <path class="fa-dg__ring-head" d={a.head} />
+    </g>
+  ))}
+  {points.map((p, i) => (
+    <g class={`fa-dg__step fa-dg--ink-${(i % 3) + 1}`}>
+      <rect class="fa-dg__box" x={p.x - NODE / 2} y={p.y - NODE / 2} width={NODE} height={NODE} rx="2" />
+      <text class="fa-dg__number" x={p.x} y={p.y + 9} text-anchor="middle">{i + 1}</text>
+    </g>
+  ))}
+  {labels.map((l) => (
+    <g>
+      <text class="fa-dg__step-name" x={l.x} y={l.y} text-anchor={l.anchor}>{l.name}</text>
+      <text class="fa-dg__step-detail" x={l.x} y={l.y + 24} text-anchor={l.anchor}>{l.detail}</text>
+    </g>
+  ))}
+  {centreLines.map((line, i) => (
+    <text class={i < 2 ? "fa-dg__centre" : "fa-dg__centre-role"} x={CX} y={i < 2 ? centreTop + i * 30 : centreTop + 30 + (i - 1) * 22 + 6} text-anchor="middle">{line}</text>
+  ))}
+  {variant === "home" && (
+    <g class="fa-dg__ratchet">
+      <path class="fa-dg__rack" d={rack} />
+      <path class="fa-dg__pawl" d={`M${pivot.x} ${pivot.y} L${pawlTip.x} ${pawlTip.y}`} />
+      <circle class="fa-dg__pivot" cx={pivot.x} cy={pivot.y} r="6" />
+      <path class="fa-dg__edge fa-dg__way" d={`M${RACK_LEFT} ${RATCHET_TOP + 8} L${RACK_RIGHT - 12} ${RATCHET_TOP + 8}`} />
+      <path class="fa-dg__head fa-dg__way-head" d={`M${RACK_RIGHT} ${RATCHET_TOP + 8} L${RACK_RIGHT - 13} ${RATCHET_TOP + 1} L${RACK_RIGHT - 13} ${RATCHET_TOP + 15} Z`} />
+      <text class="fa-dg__ratchet-label" x={CX} y={rackY + 56} text-anchor="middle">{t.ratchet}</text>
+    </g>
+  )}
+</Frame>
+
+<style is:global>
+  .fa-dg__ring-arc {
+    fill: none;
+    stroke: var(--_ink);
+    stroke-width: calc(4 * var(--stroke-diagram));
+  }
+  .fa-dg__ring-head {
+    fill: var(--_ink);
+  }
+  .fa-dg__step > .fa-dg__box {
+    stroke: var(--_ink);
+    stroke-width: calc(2 * var(--stroke-diagram));
+  }
+  .fa-dg__number {
+    fill: var(--diagram-label);
+    font: var(--font-weight-bold) 26px var(--font-family-mono);
+  }
+  .fa-dg__step-name {
+    fill: var(--diagram-label);
+    font: var(--font-weight-bold) 24px var(--font-family-sans);
+  }
+  .fa-dg__step-detail {
+    fill: var(--diagram-label);
+    font: var(--font-weight-regular) 16px var(--font-family-mono);
+  }
+  .fa-dg__centre {
+    fill: var(--diagram-label);
+    font: var(--font-weight-bold) 26px var(--font-family-sans);
+  }
+  .fa-dg__centre-role {
+    fill: var(--diagram-label);
+    font: var(--font-weight-regular) 14px var(--font-family-mono);
+  }
+  .fa-dg__rack {
+    fill: var(--diagram-node);
+    stroke: var(--diagram-stroke-1);
+    stroke-width: calc(2 * var(--stroke-diagram));
+    stroke-linejoin: miter;
+  }
+  .fa-dg__pawl {
+    stroke: var(--diagram-label);
+    stroke-width: calc(4 * var(--stroke-diagram));
+  }
+  .fa-dg__pivot {
+    fill: var(--diagram-node);
+    stroke: var(--diagram-label);
+    stroke-width: calc(2 * var(--stroke-diagram));
+  }
+  .fa-dg__ratchet > .fa-dg__way {
+    stroke: var(--diagram-highlight);
+    stroke-width: calc(2 * var(--stroke-diagram));
+  }
+  .fa-dg__ratchet > .fa-dg__way-head {
+    fill: var(--diagram-highlight);
+  }
+  .fa-dg__ratchet-label {
+    fill: var(--diagram-label);
+    font: var(--font-weight-regular) 17px var(--font-family-mono);
+  }
+</style>

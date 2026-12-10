@@ -4,6 +4,7 @@ description: "What only a person decides in a FilierAI project, what agents may 
 ---
 
 import Version from '../../../components/Version.astro';
+import WhoDecidesDiagram from '../../../components/diagrams/WhoDecidesDiagram.astro';
 
 Handing work to agents raises one question before any other: who decides? An agent that picks the architecture, drops a check that fails, or approves its own work leaves the project with choices nobody made. This page describes FilierAI <Version />.
 
@@ -11,23 +12,7 @@ Handing work to agents raises one question before any other: who decides? An age
 
 FilierAI divides the work by responsibility. **A person decides.** Agents recommend, with their reasons, and do the work they are given. Independent reviewers judge the work on proofs they run themselves. A command-line tool, `filierai`, records what happened and refuses a step out of order. No actor does another's part, and the records say who did what.
 
-```mermaid
-flowchart TB
-  accTitle: Responsibilities by actor
-  accDescr: The person decides, approves and answers through the tool. The supervisor moves tasks and starts the stations and the reviewers. The stations plan, specify and implement. The reviewers judge on proofs, read-only. The tool records every event and enforces the order, and asks the person when an answer is needed.
-  %% ink1: person
-  %% ink2: tool
-  person(["Person<br/>decides, approves, answers"])
-  supervisor["Supervisor<br/>moves tasks, writes no code"]
-  stations["Stations<br/>plan, specify, implement"]
-  reviewers["Reviewers<br/>judge on proofs, read-only"]
-  tool["Tool<br/>records, enforces order"]
-  person -- answers --> tool
-  tool -- asks --> person
-  supervisor -- starts --> stations
-  supervisor -- starts --> reviewers
-  supervisor -- hands results --> tool
-```
+<WhoDecidesDiagram />
 
 ## <a id="person" />What only a person does
 

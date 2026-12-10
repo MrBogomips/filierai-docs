@@ -1,0 +1,35 @@
+---
+// The frame of a site diagram: the platform's numbered figure with the diagram's title as its caption,
+// and an inline SVG that scales to its column, with a title and a description for assistive technology.
+import Figure from "@mrbogomips/components/Figure.astro";
+import "./diagram.css";
+
+interface Props {
+  /** A prefix for the SVG's ids, unique on the page. */
+  id: string;
+  title: string;
+  description: string;
+  width: number;
+  height: number;
+  /** The figure's number on the page; without one the SVG is not wrapped in a figure. */
+  number?: number;
+  lang: string;
+}
+
+const { id, title, description, width, height, number, lang } = Astro.props;
+---
+{number === undefined ? (
+  <svg class="fa-dg" viewBox={`0 0 ${width} ${height}`} style={`max-width: ${width}px`} role="img" aria-labelledby={`${id}-title`} aria-describedby={`${id}-desc`}>
+    <title id={`${id}-title`}>{title}</title>
+    <desc id={`${id}-desc`}>{description}</desc>
+    <slot />
+  </svg>
+) : (
+  <Figure kind="diagram" number={number} caption={title} lang={lang}>
+    <svg class="fa-dg" viewBox={`0 0 ${width} ${height}`} style={`max-width: ${width}px`} role="img" aria-labelledby={`${id}-title`} aria-describedby={`${id}-desc`}>
+      <title id={`${id}-title`}>{title}</title>
+      <desc id={`${id}-desc`}>{description}</desc>
+      <slot />
+    </svg>
+  </Figure>
+)}

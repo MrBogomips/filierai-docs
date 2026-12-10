@@ -4,6 +4,7 @@ description: "I cinque passi che tengono aggiornato l'harness di un progetto: de
 ---
 
 import Version from '../../../../components/Version.astro';
+import QualityCycleDiagram from '../../../../components/diagrams/QualityCycleDiagram.astro';
 
 Un harness scritto una volta sola si allontana dal progetto. Il codice si sposta dagli esempi a cui una regola punta, una regola si rivela leggibile in due modi, arriva un caso che nessuna regola copre. Correggere a mano ogni scostamento, e ripetere la stessa cosa alla sessione successiva di un agente, non rende l'harness migliore. Questa pagina descrive FilierAI <Version />.
 
@@ -11,27 +12,7 @@ Un harness scritto una volta sola si allontana dal progetto. Il codice si sposta
 
 FilierAI gestisce l'harness come un ciclo, il **ciclo della qualità**: decidere, puntare, controllare, chiudere, imparare, e di nuovo decidere. I cinque nomi sono di questo sito, per ciò che fanno gli skill e i file del plugin. Ogni passo lascia una traccia nel progetto, così il passo successivo, e la persona successiva, possono leggere che cosa è successo. A ogni giro una persona decide: che cosa sceglie il progetto, che cosa fare di ogni scostamento, che cosa deve cambiare una frizione che si ripete.
 
-```mermaid
-flowchart LR
-  accTitle: Il ciclo della qualità, con la persona che decide
-  accDescr: Cinque passi in un ciclo. Decidere, con il setup, registra le decisioni. Puntare, con il setup, lega ogni pattern al codice canonico. Controllare esegue i controlli scelti dalla mappa. Chiudere, con lo skill close, riporta ogni scostamento. Imparare, con lo skill friction, trasforma gli scostamenti in segnali. La persona approva le decisioni, si pronuncia sugli scostamenti e sceglie che cosa cambia un segnale.
-  %% ink1: person
-  %% ink2: decide learn
-  decide["Decidere<br/>setup: decisioni"]
-  point["Puntare<br/>setup: pattern"]
-  check["Controllare<br/>mappa dei controlli"]
-  close["Chiudere<br/>close: rapporto"]
-  learn["Imparare<br/>friction: segnali"]
-  person(["Persona"])
-  decide --> point
-  point --> check
-  check --> close
-  close --> learn
-  learn --> decide
-  person -. approva .-> decide
-  close -. scostamenti .-> person
-  learn -. segnali .-> person
-```
+<QualityCycleDiagram />
 
 ## <a id="steps" />I cinque passi
 
