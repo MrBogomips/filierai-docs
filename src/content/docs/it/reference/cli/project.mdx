@@ -25,7 +25,7 @@ Elenca ogni tema della tassonomia con il suo stato: deciso, delegato, aperto, sa
 
 ## <a id="checks" />`filierai project checks`
 
-Sceglie, dalla mappa dei controlli, i controlli per i percorsi cambiati rispetto a `--base <revisione>` (per default `HEAD`), compresi i file non committati e non tracciati. Con `--run` esegue quelli computazionali dalla radice del progetto, e fallisce se uno è fallito o non è stato eseguito. Elenca i revisori da avviare e le categorie strutturali toccate, con le decisioni che le coprono. Legge la mappa dei controlli alla base della modifica: un controllo che la modifica riscrive o toglie viene eseguito nella versione della base e fa fallire il comando, e un controllo che la modifica aggiunge non viene eseguito finché una persona non lo ha letto.
+Sceglie, dalla mappa dei controlli, i controlli per i percorsi cambiati rispetto a `--base <revisione>` (per default `HEAD`), compresi i file non committati e non tracciati. Con `--run` esegue quelli computazionali dalla radice del progetto, e fallisce se uno è fallito o non è stato eseguito. Elenca i revisori da avviare e le categorie strutturali toccate, con le decisioni che le coprono. Legge la mappa dei controlli alla base della modifica: un controllo che la modifica riscrive o toglie viene eseguito nella versione della base e fa fallire il comando, e un controllo che la modifica aggiunge non viene eseguito finché una persona non lo ha letto. Con `--approved <mappa>`, che indica la mappa dei controlli che una persona ha letto, i controlli girano come la modifica li ha scritti.
 
 ```text
 3 paths changed since main.
@@ -46,7 +46,7 @@ Sotto un plugin, una riga rientrata nomina ogni tema ritirato che uno dei suoi s
 
 ## <a id="traces" />`filierai project traces`
 
-Somma le esecuzioni che i plugin della suite hanno registrato nella cartella di `HARNESS_TRACE_DIR`, un file `<plugin>.jsonl` per plugin: per ogni plugin, skill e script, le esecuzioni, quante sono riuscite, fallite o non eseguite, il loro tempo totale e l'ultima. Una riga che non è un evento del formato viene elencata a parte e non conta mai come esecuzione. Un'ultima riga che non finisce con un a capo è una di queste: viene elencata come malformata e non contata. I campi che il formato non nomina vengono ignorati. Il setup imposta la variabile nel `.claude/settings.local.json` del progetto; `--dir <cartella>` legge un'altra cartella. Rifiuta quando nessuna cartella è indicata.
+Somma le esecuzioni che i plugin della suite hanno registrato nella cartella di `HARNESS_TRACE_DIR`, un file `<plugin>.jsonl` per plugin: per ogni plugin, skill e script, le esecuzioni, quante sono riuscite, fallite o non eseguite, il loro tempo totale e l'ultima. Una riga che non è un evento del formato viene elencata a parte e non conta mai come esecuzione. Un'ultima riga che non finisce con un a capo è una di queste: viene elencata come malformata e non contata. I campi che il formato non nomina vengono ignorati. Il setup imposta la variabile nel `.claude/settings.local.json` del progetto; `--dir <cartella>` legge un'altra cartella. Rifiuta quando nessuna cartella è indicata, quando il percorso è relativo o quando la cartella non si può leggere; una cartella che non esiste vale come nessuna esecuzione.
 
 ```text
 eng-skills adr: 3 runs, 2 ok, 0 failed, 1 not run, 0.8s, last 2026-12-10T09:30:00Z

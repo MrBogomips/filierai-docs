@@ -16,6 +16,7 @@ FilierAI <Version /> is released, with the skills this page describes. It instal
 - Claude Code in a terminal, with plugin dependency support. FilierAI installs only there: the Claude web app refuses a plugin that ships executables in a `bin/` folder, and FilierAI's `filierai` command is one.
 - Node.js 24 or later: FilierAI's `filierai` command runs on it.
 - Git, and a project in a Git repository.
+- eng-skills 0.9.0 or a later 0.x release. Claude Code installs it with FilierAI.
 
 ## <a id="steps" />Install the plugin
 
@@ -31,11 +32,10 @@ FilierAI <Version /> is released, with the skills this page describes. It instal
 2. Restart the session, then ask Claude to run `filierai project plugins`. It lists the domain plugins of the suite with their versions:
 
    ```text
-   eng-skills 0.9.0    no-declaration
+   eng-skills 0.12.0   declared contract 0.4, principles 0.5, taxonomy 0.6
    ui-skills  -        not-installed
    sec-skills -        not-installed
    ops-skills -        not-installed
-   WARNING eng-skills 0.9.0 has no filierai.yml: which nodes it covers is unknown
    WARNING ui-skills is not installed: its nodes keep only their guiding question
    WARNING sec-skills is not installed: its nodes keep only their guiding question
    WARNING ops-skills is not installed: its nodes keep only their guiding question

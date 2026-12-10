@@ -20,7 +20,8 @@ Un backend CRUD a strati, con un'API REST e accesso diretto ai dati.
 | Stile architetturale | monolite |
 | Approccio al dominio | CRUD |
 | Divisione in strati | a strati |
-| Pattern tattici | temi di domain-driven design saltati: dati senza invarianti da proteggere; database e persistenza decisi |
+| Pattern tattici | saltati: dati senza invarianti da proteggere |
+| Persistenza | decisa: accesso diretto ai dati |
 | Messaggistica | nessuna |
 | Frontend | nessuno: altri sistemi chiamano l'API |
 
@@ -34,7 +35,7 @@ Il domain-driven design aggiungerebbe aggregati senza invarianti da proteggere, 
 - Le regole di clean architecture applicate senza un modello del dominio.
 
 :::note
-Il setup di V1 lo fa una persona con FilierAI, e la sua cartella `filierai/` diventa poi parte del progetto. Fino ad allora questa pagina mostra le scelte del caso, non il setup registrato.
+Il progetto di riferimento di V1, [filierai-ref-crud](https://github.com/MrBogomips/filierai-ref-crud), porta la cartella `filierai/` che il suo setup ha registrato, e la prova di accettazione della linea l'ha usata. Questa pagina mostra le scelte del caso.
 :::
 
 ## <a id="sources" />Fonti

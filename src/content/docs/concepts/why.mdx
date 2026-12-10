@@ -49,11 +49,11 @@ Tests show whether the code works, not whether it follows the decision behind it
 
 Most projects already have some of these parts, scattered and drifting as the code changes. FilierAI ties them into one loop, the [quality cycle](/filierai-docs/concepts/quality-cycle/), and keeps them current. Its aim is a better way of working with coding agents: a workflow where you see what happened, the routine steps run on their own, and the amount of process follows the risk of each change.
 
-- **It lives in the project.** Everything sits in one folder of the repository, `filierai/`, that people review in pull requests and agents read before they write code. Outside it, FilierAI writes only a short section of the project's `AGENTS.md`, the code owners lines that protect the canonical files, the CI configuration and one setting of each domain plugin.
+- **It lives in the project.** Everything sits in one folder of the repository, `filierai/`, that people review in pull requests and agents read before they write code. Outside it, the setup writes a short section of the project's `AGENTS.md`, one setting of each domain plugin, and the path of the trace folder in the project's local Claude Code settings, kept out of Git.
 - **It builds on the suite.** FilierAI holds no engineering method of its own: the methods come from the [domain plugins](/filierai-docs/concepts/suite/), and FilierAI records the project's answers and checks them.
 - **Visibility.** Every check comes back passed, failed or not run, and a check that did not run is never reported as passed. Every deviation reaches a person, in the closure report of the change.
 - **Automation, sized to risk.** The line moves a task through intake, specification, implementation, review and merge, with one agent per step, and stops where a person must act. How much process a task gets depends on what it touches: a change to a canonical file, a dependency manifest or the data schema can be given more steps and more reviewers. In the plugin's acceptance run, a small change away from canonical files went from the queue to its pull request without waiting for a person. This release runs one task at a time in implementation or review.
-- **A ratchet.** The harness improves through a loop of measuring, assessing, evaluating and choosing. This release measures two things: the frictions, the cases where an agent departed from a pattern or a decision, gathered by entry and cause; and the interview's coverage. Closing a change assesses it against the project's checks; the signals from the frictions suggest which entries to review first; a person chooses what changes. Agents may add checks to a change and never remove one, and a decision changes only when a person chooses to change it.
+- **A ratchet.** The harness improves through a loop of measuring, assessing, evaluating and choosing. This release measures three things: the frictions, the cases where an agent departed from a pattern or a decision, gathered by entry and cause; the interview's coverage; and the runs of the suite's plugins, recorded as traces. Closing a change assesses it against the project's checks; the signals from the frictions suggest which entries to review first; a person chooses what changes. Agents may add checks to a change and never remove one, and a decision changes only when a person chooses to change it.
 
 ## <a id="not" />What FilierAI is not
 
@@ -67,7 +67,7 @@ One person holds the decisions, often only in their head, and the agent cannot r
 
 ## <a id="enterprise" />Enterprise project
 
-The decisions belong to different owners, and nobody holds them all. The role map assigns each area to the role that owns it. An answer given by someone who does not own the area stays proposed until its owner confirms it, and the code owners lines that protect each area's canonical files are generated from the role map and the patterns.
+The decisions belong to different owners, and nobody holds them all. The role map assigns each area to the role that owns it. An answer given by someone who does not own the area stays proposed until its owner confirms it. On the line, a treatment can require the approval of the code owners on the pull request.
 
 ## <a id="next" />Where to go next
 

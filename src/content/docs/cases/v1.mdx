@@ -20,7 +20,8 @@ A layered CRUD backend with a REST API and direct data access.
 | Architecture style | monolith |
 | Domain approach | CRUD |
 | Code layering | layered |
-| Tactical patterns | domain-driven design topics skipped: records with no invariants to protect; database and persistence decided |
+| Tactical patterns | skipped: records with no invariants to protect |
+| Persistence | decided: direct data access |
 | Messaging | none |
 | Frontend | none: other systems call the API |
 
@@ -34,7 +35,7 @@ Domain-driven design would add aggregates with no invariants to protect, and mod
 - The clean architecture rules applied without a domain model.
 
 :::note
-The setup of V1 is done by a person with FilierAI, and its `filierai/` folder is then part of the project. Until then this page shows the choices of the case, not the recorded setup.
+The reference project of V1, [filierai-ref-crud](https://github.com/MrBogomips/filierai-ref-crud), carries the `filierai/` folder its setup recorded, and the line's acceptance run used it. This page shows the choices of the case.
 :::
 
 ## <a id="sources" />Sources
