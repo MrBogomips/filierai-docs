@@ -1,0 +1,68 @@
+// The FilierAI documentation on the MrBogomips site platform. The URL, base path, languages, mark and inks come
+// from the site's entry ("filierai") in the registry of sites of @mrbogomips/seo; the site adds its title,
+// sidebar and edit link. The sidebar follows docs/design/site-structure.md: a group enters it with its first page.
+import { defineSiteConfig } from "@mrbogomips/theme";
+
+const PLUGIN_URL = "https://github.com/MrBogomips/filierai";
+const SITE_REPO_URL = "https://github.com/MrBogomips/filierai-docs";
+
+/** A sidebar entry: the English label, the Italian one, the page's slug. */
+const page = (label, it, slug) => ({ label, translations: { it }, slug });
+
+export default defineSiteConfig("filierai", {
+  valueProposition: {
+    en: "the engineering harness of your project",
+    it: "l'harness di ingegneria del tuo progetto",
+  },
+  // The header's links: a section enters the row with its first page.
+  navigation: {
+    en: [
+      { label: "Manual", path: "manual/install/" },
+      { label: "Reference", path: "reference/cli/" },
+    ],
+    it: [
+      { label: "Manuale", path: "manual/install/" },
+      { label: "Riferimento", path: "reference/cli/" },
+    ],
+  },
+  starlight: {
+    title: "FilierAI",
+    social: [{ icon: "github", label: "GitHub", href: PLUGIN_URL }],
+    editLink: { baseUrl: `${SITE_REPO_URL}/edit/main/` },
+    sidebar: [
+      page("Overview", "Panoramica", ""),
+      {
+        label: "Reference cases",
+        translations: { it: "Casi di riferimento" },
+        items: [page("V1 · Equipment register", "V1 · Registro strumenti", "cases/v1")],
+      },
+      {
+        label: "Get started",
+        translations: { it: "Per cominciare" },
+        items: [
+          page("Install", "Installazione", "manual/install"),
+          page("Check the installation", "Verificare l'installazione", "manual/doctor"),
+        ],
+      },
+      {
+        label: "How-to guides",
+        translations: { it: "Guide pratiche" },
+        items: [
+          page("Set up a project", "Configurare un progetto", "manual/setup"),
+          page("Close a change", "Chiudere una modifica", "manual/close"),
+          page("Record frictions", "Registrare le frizioni", "manual/frictions"),
+        ],
+      },
+      {
+        label: "Reference",
+        translations: { it: "Riferimento" },
+        items: [
+          page("The filierai command", "Il comando filierai", "reference/cli"),
+          page("filierai project", "filierai project", "reference/cli/project"),
+          page("filierai doctor", "filierai doctor", "reference/cli/doctor"),
+          page("The filierai/ folder", "La cartella filierai/", "reference/project-folder"),
+        ],
+      },
+    ],
+  },
+});

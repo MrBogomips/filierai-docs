@@ -1,6 +1,7 @@
 # Migration plan
 
-Status: draft, under review. Nothing in this plan has been carried out.
+Status: approved. Carried out so far: phase 0, and steps 2 to 6 of phase 2 on the plugin's main branch as of
+2026-12-10. Phase 1 is still to do, so the build here fails on the site's address until its release.
 
 How the FilierAI site moves from the folder `site/` of `MrBogomips/filierai` to this repository: the public URL
 and its redirects, the registration on the site platform, the build and CI here, and the removal of the old site.
@@ -98,8 +99,7 @@ exist yet. Phases 2 and 3 should follow within the day.
    its launch review).
 4. (here) Replace the version source (below) and adapt its tests.
 5. (here) Apply wave 0 of the structure: move the ten pages to their new paths in both languages, set the sidebar
-   groups and the header's navigation, rewrite the internal links to the new base path and paths, fix the
-   untranslated heading of the Italian frictions page, and bring up to date the pages the page map lists.
+   groups and the header's navigation, rewrite the internal links to the new base path and paths, and bring up to date the pages the page map lists.
 6. (here) Add the workflows (below) and get them green on a pull request.
 
 The platform's packages come from GitHub Packages. The package manager's local policy refuses versions published

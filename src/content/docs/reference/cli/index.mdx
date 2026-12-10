@@ -1,0 +1,36 @@
+---
+title: "Reference of the filierai command"
+description: "Reference of the filierai command: its three groups, the options every command accepts, the exit statuses and the version it prints."
+---
+
+import Version from '../../../../components/Version.astro';
+
+The skills call a command-line tool, `filierai`, for everything that must come out the same on every run. Claude Code puts it on the command path while the plugin is enabled. This page describes FilierAI <Version />.
+
+:::note
+FilierAI <Version /> is released, with the skills this page describes. It installs only in Claude Code, from the mrbogomips marketplace: see [Install FilierAI](/filierai-docs/manual/install/).
+:::
+
+## <a id="groups" />Groups
+
+The first argument names a group of commands:
+
+| Group | What it does |
+|---|---|
+| [`filierai project`](/filierai-docs/reference/cli/project/) | Reads the project's `filierai/` folder: check, coverage, checks, plugins, frictions |
+| [`filierai doctor`](/filierai-docs/reference/cli/doctor/) | Checks the installation of FilierAI and what it needs, and proposes the fixes |
+| `filierai line` | Moves tasks along the line; the line's supervisor and stations run it |
+
+`filierai <group> --help` lists the commands of a group.
+
+## <a id="options" />Options and exit status
+
+Every command accepts `--json`, which prints the same result as JSON, and `--root <dir>`, the project's root, by default the current folder. The exit status is 0 when the command succeeded, 1 when it failed or refused, 2 when the call was malformed.
+
+## <a id="version" />`filierai --version`
+
+Prints the plugin's version, as its manifest states it. Like `--help`, it answers before any group is loaded, so it works when the command's dependency is missing.
+
+```text
+filierai --version
+```

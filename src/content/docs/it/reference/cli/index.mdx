@@ -1,0 +1,36 @@
+---
+title: "Riferimento del comando filierai"
+description: "Riferimento del comando filierai: i suoi tre gruppi, le opzioni che ogni comando accetta, i codici di uscita e la versione che stampa."
+---
+
+import Version from '../../../../../components/Version.astro';
+
+Gli skill chiamano uno strumento a riga di comando, `filierai`, per tutto ciò che deve uscire uguale a ogni esecuzione. Claude Code lo mette nel percorso dei comandi mentre il plugin è attivo. Questa pagina descrive FilierAI <Version />.
+
+:::note
+FilierAI <Version /> è rilasciato, con gli skill che questa pagina descrive. Si installa solo in Claude Code, dal marketplace mrbogomips: vedi [Installare FilierAI](/filierai-docs/it/manual/install/).
+:::
+
+## <a id="groups" />Gruppi
+
+Il primo argomento indica un gruppo di comandi:
+
+| Gruppo | Che cosa fa |
+|---|---|
+| [`filierai project`](/filierai-docs/it/reference/cli/project/) | Legge la cartella `filierai/` del progetto: check, coverage, checks, plugins, frictions |
+| [`filierai doctor`](/filierai-docs/it/reference/cli/doctor/) | Verifica l'installazione di FilierAI e ciò che le serve, e propone le correzioni |
+| `filierai line` | Fa avanzare i task sulla linea; lo lanciano il supervisore e le stazioni della linea |
+
+`filierai <gruppo> --help` elenca i comandi di un gruppo.
+
+## <a id="options" />Opzioni e codice di uscita
+
+Ogni comando accetta `--json`, che stampa lo stesso risultato in JSON, e `--root <cartella>`, la radice del progetto, per default la cartella corrente. Il codice di uscita è 0 quando il comando è riuscito, 1 quando è fallito o ha rifiutato, 2 quando la chiamata era malformata.
+
+## <a id="version" />`filierai --version`
+
+Stampa la versione del plugin, come la dichiara il suo manifest. Come `--help`, risponde prima che un gruppo venga caricato, quindi funziona anche quando manca la dipendenza del comando.
+
+```text
+filierai --version
+```
