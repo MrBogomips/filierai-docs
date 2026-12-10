@@ -1,32 +1,171 @@
 ---
-title: "FilierAI: l'harness di ingegneria del tuo progetto"
-description: "FilierAI è un plugin per Claude Code che progetta e mantiene l'harness di ingegneria di un progetto software, con i plugin di dominio della sua suite."
+title: "FilierAI: coding agentico da vedere, guidare e accelerare"
+description: "FilierAI è un plugin per Claude Code che costruisce il flusso di lavoro dei tuoi agenti: ogni task visibile, la routine automatica, il rischio pesato prima."
+template: splash
+landing: true
 ---
 
-import Version from '../../../components/Version.astro';
+import LandingHero from '@mrbogomips/theme/components/LandingHero.astro';
+import LandingSection from '@mrbogomips/components/LandingSection.astro';
+import BlockGrid from '@mrbogomips/components/BlockGrid.astro';
+import Block from '@mrbogomips/components/Block.astro';
+import Quadrant from '@mrbogomips/components/Quadrant.astro';
+import CtaBand from '@mrbogomips/components/CtaBand.astro';
+import CycleDiagram from '@mrbogomips/components/CycleDiagram.astro';
+import { pluginVersion } from '../../../lib/version.mjs';
 
-Gli agenti di programmazione lavorano bene su un progetto quando ne conoscono le decisioni, ne seguono le regole, copiano gli esempi giusti ed eseguono i controlli giusti prima di consegnare. Questa conoscenza è l'**harness di ingegneria** del progetto. Nella maggior parte dei progetti è sparsa, in parte scritta e in parte nella testa delle persone, e si allontana dal codice man mano che il codice cambia.
+export const hero = {
+  tagline:
+    "FilierAI imposta il flusso di lavoro attorno ai tuoi agenti di programmazione: ogni task visibile, la routine automatica, il rischio pesato prima che il lavoro cominci. Si inserisce nel tuo progetto e si appoggia ai plugin di dominio della sua suite.",
+  actions: [
+    { text: "Comincia", href: "/filierai-docs/it/manual/install/" },
+    { text: "Come funziona", href: "/filierai-docs/it/concepts/quality-cycle/" },
+  ],
+  note: `Un plugin per Claude Code · documenta FilierAI ${pluginVersion()} · MIT`,
+};
 
-FilierAI è un plugin per Claude Code, all'inizio dello sviluppo, per progettare l'harness insieme a te e tenerlo aggiornato. È pensato per intervistare i responsabili di ogni area, registrare le loro decisioni con le ragioni, legare ogni regola a un esempio canonico nel codice e a un controllo che la fa rispettare, e tenere tutto in una cartella del tuo repository che gli agenti leggono. La sezione [stato](#status) dice che cosa contiene la versione attuale.
+export const cycle = {
+  title: "Il ciclo della qualità",
+  description:
+    "Cinque passi in un ciclo: decidere, registrato nelle decisioni; puntare, nei pattern; controllare, con la mappa dei controlli; chiudere, con il rapporto di chiusura; imparare, con i trailer dei commit. A ogni giro decide una persona, e il ciclo gira in un solo verso.",
+  steps: [
+    { name: "Decidere", detail: "decisions/" },
+    { name: "Puntare", detail: "patterns/" },
+    { name: "Controllare", detail: "checks.md" },
+    { name: "Chiudere", detail: "rapporto" },
+    { name: "Imparare", detail: "trailer" },
+  ],
+  centre: ["La persona", "decide"],
+};
 
-## <a id="suite" />FilierAI e i plugin di dominio
+export const quadrant = {
+  columnAxis: "Stato",
+  columns: ["Progetto nuovo", "Progetto esistente"],
+  rowAxis: "Dimensione",
+  rows: ["Piccolo", "Enterprise"],
+  cards: [
+    {
+      href: "/filierai-docs/it/manual/install/",
+      tag: "Guida",
+      title: "Installa e imposta",
+      text: "Installa il plugin e la sua dipendenza, verificali con il doctor, poi esegui il setup sul tuo primo ramo.",
+      cta: "Installa FilierAI",
+    },
+    {
+      href: "/filierai-docs/it/cases/v1/",
+      tag: "Caso di riferimento",
+      title: "Un piccolo backend",
+      text: "La maggior parte dei rami dell'intervista si salta, ciascuno con la sua ragione: poche decisioni e i pattern che contano.",
+      cta: "Leggi il caso V1",
+    },
+    {
+      href: "/filierai-docs/it/concepts/who-decides/",
+      tag: "Concetto",
+      title: "Responsabili dal primo giorno",
+      text: "Ruoli e aree legano ogni decisione al suo responsabile, e una risposta da fuori dell'area aspetta quel responsabile.",
+      cta: "Chi decide",
+    },
+    {
+      href: "/filierai-docs/it/manual/setup/",
+      tag: "Guida",
+      title: "Imposta un repository esistente",
+      text: "Il setup legge ciò che il repository dice già, dal README alla CI, e propone quelle risposte invece di chiederle.",
+      cta: "Imposta un progetto",
+    },
+  ],
+};
 
-FilierAI non ha un metodo di ingegneria proprio. Ogni metodo viene da un plugin di dominio della suite:
+export const cta = {
+  note: "Due comandi installano il plugin e la sua dipendenza, eng-skills. Poi il doctor verifica ciò che gli serve.",
+  actions: [
+    { text: "Installa FilierAI", href: "/filierai-docs/it/manual/install/" },
+    { text: "Leggi i concetti", href: "/filierai-docs/it/concepts/why/" },
+  ],
+};
 
-- [eng-skills](https://mrbogomips.github.io/eng-skills/it/), obbligatorio: domain-driven design, clean architecture, architecture decision record, pipeline di CI/CD, scrittura tecnica e impatto sulla documentazione;
-- plugin per interfacce utente, sicurezza ed esercizio, usati quando sono installati.
+<LandingHero {...hero}>Coding agentico da <strong>vedere</strong>, <strong>guidare</strong> e <strong>accelerare</strong>.<CycleDiagram slot="visual" {...cycle} /></LandingHero>
 
-Ogni plugin di dominio funziona da solo, senza FilierAI. FilierAI leggerà ciò che i plugin dichiarano, porrà le domande che i loro metodi richiedono e registrerà le risposte nel progetto. Dove nessun plugin copre ancora un tema, porrà solo la domanda guida e dichiarerà che non c'è un metodo a sostenerla.
+<LandingSection id="changes" title="Che cosa cambia nel tuo coding agentico" lede="Un agente di programmazione legge il tuo codice, non ciò che il tuo team ha deciso. FilierAI costruisce il flusso che glielo dice, e ti mostra che cosa ne ha fatto.">
+  <BlockGrid>
+    <Block label="Visibilità" title="Vedi ogni task e ogni scostamento" ink={1}>
+      A che punto è ogni task sulla linea, che cosa è stato controllato, che cosa non è stato eseguito, e dove un agente si è scostato da una regola.
+    </Block>
+    <Block label="Automazione" title="Lascia girare la routine" ink={2}>
+      Dalla richiesta al merge attraverso un supervisore e cinque stazioni, fermandosi solo dove deve agire una persona.
+    </Block>
+    <Block label="Produttività" title="Rivedi ciò che conta" ink={3}>
+      Controlli scelti da ciò che una modifica tocca, e revisori che eseguono le proprie prove, rendono sostenibile la revisione umana.
+    </Block>
+    <Block label="Rischio sotto controllo" title="Processo in proporzione" ink={1}>
+      Ogni task riceve il trattamento che la sua soglia richiede. Una modifica strutturale che nessuna decisione copre va al responsabile della sua area.
+    </Block>
+  </BlockGrid>
+</LandingSection>
 
-## <a id="status" />Stato
+<LandingSection id="cycle" title="Il ciclo della qualità, passo per passo" lede="Cinque passi, ciascuno con uno skill che lo esegue e file che puoi leggere nel tuo repository.">
+  <BlockGrid variant="steps">
+    <Block title="Decidere" ink={1} code="/filierai:setup">
+      Un'intervista su un albero di scelte. Ogni risposta conserva il suo autore; ogni ramo saltato conserva la sua ragione.
+    </Block>
+    <Block title="Puntare" ink={2} code="filierai/patterns/">
+      Ogni pattern indica il codice canonico da imitare e il test che lo verifica.
+    </Block>
+    <Block title="Controllare" ink={3} code="filierai/checks.md">
+      I controlli seguono da ciò che la modifica tocca. Un controllo non eseguito non vale mai come superato.
+    </Block>
+    <Block title="Chiudere" ink={1} code="/filierai:close">
+      Ogni scostamento arriva a qualcuno che può decidere. Niente si risolve in silenzio.
+    </Block>
+    <Block title="Imparare" ink={2} code="/filierai:friction">
+      Lo scostamento di un agente da una regola si registra, e torna a te come segnale.
+    </Block>
+  </BlockGrid>
+</LandingSection>
 
-Questa documentazione descrive FilierAI <Version />, l'ultima versione. Si installa solo in Claude Code, dal marketplace mrbogomips. I suoi skill configurano un progetto e ne controllano le modifiche:
+<LandingSection id="ratchet" title="Gira in un solo verso, come un cricchetto" lede="Il tuo harness migliora a ogni giro del ciclo, e non torna indietro.">
+  <BlockGrid variant="statement" statement="Gli agenti possono aggiungere controlli e non toglierli mai. Ciò che è stato deciso resta deciso finché una persona non lo cambia.">
+    <Block label="Misurare" title="Raccogli i segnali" ink={1}>
+      Le frizioni per voce e per causa, e quanta parte delle scelte del progetto l'intervista copre.
+    </Block>
+    <Block label="Valutare" title="Chiudi rispetto alle decisioni" ink={2}>
+      Ogni modifica si chiude rispetto a ciò che il progetto ha deciso, con ogni scostamento riportato.
+    </Block>
+    <Block label="Giudicare" title="Verifica con le prove" ink={3}>
+      I revisori lavorano nel proprio contesto, eseguono da sé le prove e riportano ciò che hanno trovato.
+    </Block>
+    <Block label="Scegliere" title="Decidi che cosa cambia" ink={1}>
+      Rivedi un pattern, registri una decisione, o lasci le cose come stanno.
+    </Block>
+  </BlockGrid>
+</LandingSection>
 
-- [installare](/filierai-docs/it/manual/install/) il plugin e la sua dipendenza, e [verificare l'installazione](/filierai-docs/it/manual/doctor/) con il doctor;
-- [configurare un progetto](/filierai-docs/it/manual/setup/): l'intervista sulla tassonomia della suite e la [cartella `filierai/`](/filierai-docs/it/reference/project-folder/) che scrive;
-- [chiudere una modifica](/filierai-docs/it/manual/close/) contro le decisioni del progetto, e [registrare le frizioni](/filierai-docs/it/manual/frictions/);
-- il [comando `filierai`](/filierai-docs/it/reference/cli/) su cui gli skill si appoggiano.
+<LandingSection id="start" title="Parti da dove sei" lede="Trova il tuo progetto per dimensione e per stato, e parti dalla pagina che lo tratta.">
+  <Quadrant {...quadrant} />
+</LandingSection>
 
-[V1, il registro degli strumenti di laboratorio](/filierai-docs/it/cases/v1/) è il primo caso di riferimento. La versione contiene anche la linea, che porta i task attraverso analisi, implementazione, revisione e merge; queste pagine non la descrivono ancora.
+<LandingSection id="suite" title="Dentro il tuo progetto, sui plugin della suite" lede="FilierAI scrive file semplici nel tuo repository e non ha un metodo di ingegneria proprio: ogni metodo viene da un plugin di dominio che funziona anche da solo.">
+  <BlockGrid>
+    <Block label="Nel tuo repository" title="La cartella filierai/" ink={1}>
+      Decisioni, pattern, controlli e ruoli come [file](/filierai-docs/it/reference/project-folder/) che rivedi come il codice, collegati alle istruzioni dei tuoi agenti.
+    </Block>
+    <Block label="Plugin di dominio" title="eng-skills e altri" ink={2}>
+      Architettura, progettazione del dominio e documentazione; interfacce utente, sicurezza ed esercizio quando sono installati. [La suite](/filierai-docs/it/concepts/suite/) spiega come si combinano.
+    </Block>
+    <Block label="Condiviso" title="L'hub" ink={3}>
+      I principi della suite, la sua tassonomia delle scelte e il suo contratto di interfaccia, in [filierai-hub](https://github.com/MrBogomips/filierai-hub).
+    </Block>
+  </BlockGrid>
+</LandingSection>
 
-Il codice e la storia di ogni modifica sono nel [repository su GitHub](https://github.com/MrBogomips/filierai).
+<LandingSection id="status" title="Stato" lede={`FilierAI ${pluginVersion()} è in sviluppo iniziale, e questo sito documenta solo la sua ultima versione.`}>
+  Si installa solo in Claude Code, dal marketplace mrbogomips. I suoi skill impostano un progetto, ne chiudono le modifiche, registrano le frizioni, verificano l'installazione e muovono i task lungo la linea. La linea è in collaudo su [V1, il registro degli strumenti di laboratorio](/filierai-docs/it/cases/v1/), il primo caso di riferimento. Il codice e la storia di ogni modifica sono nel [repository GitHub](https://github.com/MrBogomips/filierai).
+</LandingSection>
+
+<CtaBand id="install" title="Comincia in Claude Code" {...cta}>
+
+```text title="Claude Code"
+/plugin marketplace add MrBogomips/claude-plugins
+/plugin install filierai@mrbogomips
+```
+
+</CtaBand>
