@@ -1,26 +1,31 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-mode="view">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Mock-up B · FilierAI home</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;400;600;800;900&family=Spline+Sans+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="platform.css">
 <link rel="stylesheet" href="mock.css">
 <style>
+/* Rules these mock-ups share beyond the common ones */
+.wordmark svg { width: 1em; height: 1em; }
+.more { display: inline-block; margin-top: var(--space-16); font-weight: var(--font-weight-semibold); }
+.footer .links { margin-bottom: var(--space-24); }
+.footer .signed { padding-top: var(--space-16); border-top: var(--stroke-hairline) solid var(--color-line); color: var(--color-muted); font-family: var(--font-family-mono); text-transform: uppercase; }
+.footer .signed .prompt { color: var(--ink-1-text); text-transform: none; }
+.grid.five { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--space-24); }
 .paths .card { border-top: 3px solid var(--ink-2-fill); }
 .paths .card + .card { border-top-color: var(--ink-3-fill); }
 .paths .card ol { margin: 12px 0 0; padding-inline-start: 1.4em; }
-.skill-name { display: block; margin-bottom: 12px; color: var(--ink-1-text); font: 800 var(--size-100) var(--font-mono); }
+.skill-name { display: block; margin-bottom: 12px; color: var(--ink-1-text); font: 800 var(--type-size-100) var(--font-family-mono); }
 .roles { border-top: 1px solid var(--color-text); }
 .roles > div { padding-block: 24px; }
 .roles ul { margin: 12px 0 0; padding: 0; list-style: none; }
 .roles li { padding-block: 8px; border-top: 1px solid var(--color-line); }
 .band { display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between; padding: 32px; border: 1px solid var(--color-line); border-top: 3px solid var(--ink-1-fill); background: var(--color-surface); }
-.band h2 { font-size: var(--size-300); }
-.band p { margin-top: 8px; color: var(--color-muted); font-size: var(--size-100); }
+.band h2 { font-size: var(--type-size-300); }
+.band p { margin-top: 8px; color: var(--color-muted); font-size: var(--type-size-100); }
 </style>
 </head>
 <body>
@@ -39,6 +44,7 @@
     </ul>
     <div class="tools">
       <span class="lang"><b>English</b> · <a href="#">Italiano</a></span>
+      <button class="toggle" type="button" id="mode" aria-pressed="false">Reading</button>
       <button class="toggle" type="button" id="theme" aria-pressed="false">Light</button>
     </div>
   </div>
@@ -54,7 +60,7 @@
           <a class="button primary" href="#">Try the Hello World</a>
           <a class="button" href="#">Bring it to an existing project</a>
         </div>
-        <p class="version">Documents FilierAI 0.1.0 · MIT · English and Italian</p>
+        <p class="note">Documents FilierAI 0.1.0 · MIT · English and Italian</p>
       </div>
       <div class="term">
         <div class="code-title">Claude Code · your-project</div>
@@ -148,13 +154,23 @@
 </footer>
 
 <script>
-  const button = document.getElementById("theme");
+for (const [id, attr, on, offLabel, onLabel] of [
+  ["theme", "theme", "light", "Light", "Dark"],
+  ["mode", "mode", "reading", "Reading", "View"],
+]) {
+  const button = document.getElementById(id);
+  const sync = () => {
+    const active = document.documentElement.dataset[attr] === on;
+    button.setAttribute("aria-pressed", String(active));
+    button.textContent = active ? onLabel : offLabel;
+  };
   button.addEventListener("click", () => {
-    const light = document.documentElement.dataset.theme !== "light";
-    document.documentElement.dataset.theme = light ? "light" : "dark";
-    button.textContent = light ? "Dark" : "Light";
-    button.setAttribute("aria-pressed", String(light));
+    const html = document.documentElement;
+    html.dataset[attr] = html.dataset[attr] === on ? (attr === "theme" ? "dark" : "view") : on;
+    sync();
   });
+  sync();
+}
 </script>
 </body>
 </html>

@@ -3,16 +3,18 @@
 Status: draft, for evaluation.
 
 Two proposals for the home page of the FilierAI site, as static pages: open them in a browser, no build is needed.
-Each page has a button in its header that switches between the dark and the light theme.
 
 | Mock-up | File | What it leads with |
 |---|---|---|
 | A, second version: the chosen direction | [`home-a.html`](home-a.html) | The value proposition and the quality cycle, then what changes, the five steps, the ratchet, the quadrant of starting points |
 | B: the product first, kept for comparison | [`home-b.html`](home-b.html) | A session in Claude Code, then the two quickstarts, the five skills and who decides |
 
-`mock.css` is shared by both. It reproduces the look of the site platform's published sites: its colours in the
-two view themes, its type scale, its spacing, square shapes, hairlines and the one offset shadow on buttons. The
-fonts come from a public font service here; the real site serves its own files.
+`platform.css` holds the look of the site platform: its colours in the four combinations of theme (dark, light)
+and mode (view, reading), the site's inks, its type scale, its spacing and its typefaces. It is generated from the
+platform's packages installed in this repository and is not edited by hand; the typefaces load from
+`node_modules`, so without an install the pages fall back to the system's. `mock.css` is the structure shared by
+both pages, and uses only the properties of `platform.css`. Each page has two buttons in its header, for the
+theme and for the mode.
 
 ## What the mock-ups are not
 
@@ -20,7 +22,7 @@ fonts come from a public font service here; the real site serves its own files.
   text follows the content outline and the release the site documents.
 - **Not the platform's code.** The pages are hand-written for evaluation. The real home is built from components
   of the site platform.
-- **Not complete.** The search, the reading mode, the Italian page and the platform's full footer are left out.
+- **Not complete.** The search, the Italian page and the platform's full footer are left out.
 
 ## The first review
 
