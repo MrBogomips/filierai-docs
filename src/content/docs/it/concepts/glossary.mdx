@@ -1,0 +1,134 @@
+---
+title: "Glossario dei termini di FilierAI"
+description: "Una definizione per ogni termine di FilierAI, da harness e decisione a gate, verdetto e hub, con il termine inglese e un rimando alla pagina che lo spiega."
+---
+
+import Version from '../../../../components/Version.astro';
+
+I termini che FilierAI usa in queste pagine, ciascuno con una definizione. Accanto al termine italiano c'è quello inglese, che compare nelle pagine in inglese e nei file del progetto. Questa pagina descrive FilierAI <Version />.
+
+## <a id="harness-terms" />L'harness
+
+### <a id="harness" />Harness (harness)
+
+L'harness di ingegneria di un progetto: le decisioni, le regole, i riferimenti canonici e i controlli che permettono agli agenti di programmazione di lavorare sul progetto in sicurezza, e il ciclo che li migliora man mano che il progetto cambia. Vedi [Perché un progetto ha bisogno di un harness](/filierai-docs/it/concepts/why/).
+
+### <a id="decision" />Decisione (decision)
+
+In queste pagine, una delle decisioni proprie di FilierAI sull'harness: quali controlli girano, quali percorsi sono marcati, chi è responsabile di che cosa, quali strumenti e quale modello meno capace può scrivere codice. Ognuna ha uno stato, il ruolo che ha deciso e le sue fonti; le decisioni sul prodotto, come lo stile architetturale, sono invece architecture decision record tenuti da un plugin di dominio. Vedi [Decisioni](/filierai-docs/it/reference/project-folder/#decisions).
+
+### <a id="structural-decision" />Decisione strutturale (structural decision)
+
+Una decisione il cui cambiamento ridisegna il progetto. Nomina una delle cinque categorie strutturali della suite: confini transazionali, consistenza e ordinamento, contratti pubblici, schema dei dati e migrazioni, sicurezza e autorizzazione. Vedi [Decisioni](/filierai-docs/it/reference/project-folder/#decisions).
+
+### <a id="pattern" />Pattern (pattern)
+
+Una voce che indica il codice canonico da imitare per un costrutto del progetto, come un endpoint, e il test che lo verifica, con dove si applica e dove no. Il plugin di dominio a cui appartiene il pattern legge lo stesso file. Vedi [Pattern](/filierai-docs/it/reference/project-folder/#patterns).
+
+### <a id="canonical-reference" />Riferimento canonico (canonical reference)
+
+Il punto del codice a cui un pattern rimanda come esempio da imitare: un percorso e una riga, letti a un certo commit, così che si possa controllare in modo meccanico se vale ancora. Un file che un pattern nomina, come riferimento o come test, è un file canonico. Vedi [Il ciclo della qualità](/filierai-docs/it/concepts/quality-cycle/#point).
+
+### <a id="check" />Controllo (check)
+
+Una verifica che gira su una modifica. Un controllo computazionale è un comando il cui codice di uscita è l'esito; un controllo inferenziale è un agente revisore. Il suo esito è superato, fallito o non eseguito, e un controllo non eseguito non vale mai come superato. Vedi [Come si scelgono i controlli](/filierai-docs/it/concepts/quality-cycle/#check).
+
+### <a id="checks-map" />Mappa dei controlli (checks map)
+
+Il file che dice quali controlli girano quando una modifica tocca quali percorsi, e quali percorsi appartengono a una categoria strutturale. Un agente può aggiungere controlli a una modifica, mai toglierli. Vedi [Mappa dei controlli](/filierai-docs/it/reference/project-folder/#checks).
+
+### <a id="role" />Ruolo (role)
+
+Il nome con cui una persona agisce, come `orders-owner`. Ogni file nomina le persone per ruolo; la mappa dei ruoli è l'unico file che dice quali account della piattaforma di hosting hanno ciascun ruolo. Vedi [Mappa dei ruoli](/filierai-docs/it/reference/project-folder/#roles).
+
+### <a id="area" />Area (area)
+
+Una parte del progetto con un solo ruolo responsabile, come `orders`. Decisioni e pattern nominano la loro area, e la risposta di chi non è responsabile dell'area resta proposta finché il responsabile non la conferma. Vedi [Chi decide](/filierai-docs/it/concepts/who-decides/).
+
+## <a id="setup-terms" />Il setup
+
+### <a id="interview" />Intervista (interview)
+
+Le domande che il setup pone sulla tassonomia della suite. Ogni risposta si registra con il suo autore e il suo esito: deciso, delegato, lasciato aperto o saltato, con la ragione per gli ultimi due. Vedi [Configurare un progetto](/filierai-docs/it/manual/setup/#interview).
+
+### <a id="taxonomy" />Tassonomia (taxonomy)
+
+La mappa condivisa della suite delle scelte di architettura che un progetto fa: dieci rami, ciascuno con i temi sotto di sé. Sta nell'hub, e ogni plugin di dominio dichiara i temi che copre. Vedi [La suite](/filierai-docs/it/concepts/suite/#hub).
+
+### <a id="node" />Tema (node)
+
+Una scelta della tassonomia, con la sua domanda guida, le sue opzioni e il plugin che ne porta il metodo. Un tema di primo livello si chiama ramo; la pagina della cartella `filierai/` chiama un tema anche nodo. Vedi [Configurare un progetto](/filierai-docs/it/manual/setup/#interview).
+
+### <a id="phase" />Fase (phase)
+
+Nel setup, una tappa che lascia qualcosa di utilizzabile e si chiude con l'approvazione di una persona, registrata con il ruolo e la data: l'avvio del repository, poi la feature di riferimento del backend. Sulla linea, una fase è un passo della catena di un task, come la specifica o la revisione. Vedi [Fasi e approvazione](/filierai-docs/it/manual/setup/#phases).
+
+### <a id="coverage" />Copertura (coverage)
+
+Quali temi della tassonomia sono decisi, delegati, aperti, saltati o non ancora raggiunti in un progetto. Insieme alle frizioni, è ciò che questa versione misura. Vedi [`filierai project`](/filierai-docs/it/reference/cli/project/).
+
+## <a id="cycle-terms" />Chiusura e apprendimento
+
+### <a id="close" />Chiusura (close)
+
+Il passo che controlla una modifica finita contro le decisioni del progetto prima del merge: i controlli che la mappa sceglie, i revisori scelti nel loro contesto, e un rapporto di ogni scostamento a una persona, che decide ciascuno. Vedi [Chiudere una modifica](/filierai-docs/it/manual/close/).
+
+### <a id="closure-report" />Rapporto di chiusura (closure report)
+
+Il rapporto che lo skill close scrive nella descrizione della pull request: ogni controllo con il suo esito, i rilievi dei revisori, le decisioni candidate e ciò che non è stato eseguito. Il suo esito è superato solo quando ogni controllo è superato e nessun rilievo di severità alta resta senza una decisione di una persona. Anche la linea scrive un resoconto di chiusura per ogni task che chiude. Vedi [Chiudere una modifica](/filierai-docs/it/manual/close/#verdict).
+
+### <a id="friction" />Frizione (friction)
+
+Un caso in cui un agente si scosta da un pattern o da una decisione del progetto. Si registra nel commit che la corregge, con la voce e la causa, e in una sezione della pull request. Vedi [Registrare le frizioni](/filierai-docs/it/manual/frictions/).
+
+### <a id="signal" />Segnale (signal)
+
+Le frizioni di un periodo, raccolte per voce e per causa e mostrate a una persona, con le voci da rivedere per prime. Un segnale informa la scelta di una persona; non cambia mai da solo un pattern o una decisione. Vedi [Registrare le frizioni](/filierai-docs/it/manual/frictions/#signals).
+
+## <a id="line-terms" />La linea
+
+### <a id="line" />Linea (line)
+
+La parte di FilierAI che porta i task da una richiesta al merge: la presa in carico, poi la catena di fasi che il trattamento del task stabilisce, tra analisi, specifica, implementazione, revisione, revisione di una persona e merge. In questa versione un solo task alla volta è in implementazione o in revisione. Vedi [Chi decide](/filierai-docs/it/concepts/who-decides/#agents).
+
+### <a id="supervisor" />Supervisore (supervisor)
+
+L'agente che muove i task lungo la linea: chiede allo strumento che cosa viene dopo, avvia la stazione che fa il lavoro e consegna il risultato allo strumento. Non scrive codice di prodotto né stato. Vedi [Chi decide](/filierai-docs/it/concepts/who-decides/#agents).
+
+### <a id="station" />Stazione (station)
+
+Un posto della linea dove si fa una fase di lavoro, con un subagent nel proprio contesto: presa in carico, analisi, specifica, implementazione, revisore. La avvia il supervisore; non si usa da sola. Vedi [Chi decide](/filierai-docs/it/concepts/who-decides/#agents).
+
+### <a id="treatment" />Trattamento (treatment)
+
+Ciò che la linea fa con un task di una certa soglia: chi conferma la soglia, la catena di fasi, quante rilavorazioni sono ammesse, chi rivede, quali fasi chiedono l'approvazione di una persona e come si fa il merge del task. Il progetto ne stabilisce uno per soglia nella configurazione della linea.
+
+### <a id="threshold" />Soglia (threshold)
+
+Il livello di rischio che un task riceve alla presa in carico, tra i nomi che la configurazione del progetto elenca, come low, medium e high. La stazione di presa in carico la propone, una persona o lo strumento la conferma come dice il trattamento, e non è mai sotto il minimo che le regole calcolano da ciò che il task tocca.
+
+### <a id="gate" />Gate (gate)
+
+Un controllo dello strumento che un task deve passare per andare avanti: alla fine dell'implementazione, i controlli verdi e tutto il lavoro nei commit; prima del merge, i controlli verdi sul codice unito. Un hook può portare prima all'agente la risposta del gate, ma conta il controllo dello strumento. Vedi [Come lo strumento tiene separati i ruoli](/filierai-docs/it/concepts/who-decides/#tool).
+
+### <a id="proof" />Prova (proof)
+
+Il modo in cui si mostra un criterio di accettazione della specifica di un task: un test automatico, un test della struttura del codice, una story di un componente, o una schermata dell'applicazione in esecuzione. Il revisore indipendente esegue o raccoglie da sé ogni prova. Vedi [Revisori indipendenti](/filierai-docs/it/concepts/who-decides/#reviewers).
+
+### <a id="verdict" />Verdetto (verdict)
+
+Il giudizio di un revisore su un giro di un task: superato o fallito. Il revisore indipendente dà un verdetto a ogni criterio, soddisfatto, non soddisfatto o non verificabile, con la sua evidenza, e fa passare il giro solo quando ogni criterio è soddisfatto. Il rapporto di chiusura ha un esito suo. Vedi [Revisori indipendenti](/filierai-docs/it/concepts/who-decides/#reviewers).
+
+### <a id="state-branch" />Ramo di stato (state branch)
+
+Il ramo che contiene solo lo stato della linea: il piano, la specifica, gli eventi, le evidenze e i verdetti di ogni task. Non ha storia in comune con il codice, non si unisce mai, e lo scrive solo lo strumento. Vedi [Come lo strumento tiene separati i ruoli](/filierai-docs/it/concepts/who-decides/#tool).
+
+## <a id="suite-terms" />La suite
+
+### <a id="domain-plugin" />Plugin di dominio (domain plugin)
+
+Un plugin della suite esperto di un dominio tecnico, che ne porta il metodo, come eng-skills per architettura e progettazione. Funziona da solo e dichiara quali temi della tassonomia coprono i suoi skill. Vedi [La suite](/filierai-docs/it/concepts/suite/#plugins).
+
+### <a id="hub" />Hub (hub)
+
+[filierai-hub](https://github.com/MrBogomips/filierai-hub), l'unica fonte dei principi, del contratto di interfaccia e della tassonomia della suite. Non è un plugin e non si installa mai: ogni plugin porta copie generate da una delle sue versioni. Vedi [La suite](/filierai-docs/it/concepts/suite/#hub).

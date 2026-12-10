@@ -1,0 +1,77 @@
+---
+title: "Perché un progetto ha bisogno di un harness"
+description: "Che cosa un agente di programmazione non può sapere di un progetto se il progetto non lo registra, e come un harness circonda ogni modifica, prima e dopo."
+---
+
+import Version from '../../../../components/Version.astro';
+
+Un agente di programmazione legge il codice e le istruzioni che riceve. Non può leggere ciò che le persone del progetto hanno deciso senza scriverlo: che il backend è un semplice CRUD e non ha bisogno di aggregati, che ogni test di un endpoint usa la fixture di test condivisa, chi è responsabile dello schema dei dati. Così scrive codice che funziona e che comunque si scosta dal progetto: un endpoint che costruisce la risposta a mano quando il progetto ha un pattern per farlo, un test che si prepara un host tutto suo. Qualcuno poi deve accorgersene, correggere e rispiegare tutto alla volta successiva. Questa pagina descrive FilierAI <Version />.
+
+## <a id="idea" />L'idea: un harness intorno a ogni modifica
+
+La risposta è dare al progetto un **harness di ingegneria**: ciò che un agente legge prima di cambiare il codice, e ciò che controlla la modifica dopo.
+
+- **Prima della modifica**, le decisioni del progetto, ognuna con la sua ragione, il suo autore e dove si applica; i suoi pattern, ognuno dei quali punta a un pezzo di codice canonico da imitare e al test che lo verifica; e chi è responsabile di quale area.
+- **Dopo la modifica**, controlli scelti in base a ciò che la modifica tocca, ognuno con un esito netto; revisori che lavorano in sola lettura, in un contesto proprio, senza il giudizio dell'autore; e un rapporto di ogni scostamento a una persona, che decide che cosa segue.
+
+```mermaid
+flowchart LR
+  accTitle: Che cosa circonda la modifica di un agente, prima e dopo
+  accDescr: Prima della modifica l'agente legge le decisioni, i pattern con il loro codice canonico e la mappa dei ruoli. Dopo la modifica la giudicano i controlli scelti dalla mappa e revisori indipendenti, e un rapporto di ogni scostamento arriva a una persona.
+  %% ink1: change
+  %% ink2: decisions patterns
+  %% ink3: person
+  subgraph before["Prima"]
+    decisions["Decisioni<br/>con ragione e autore"]
+    patterns["Pattern<br/>codice canonico, test"]
+    roles["Mappa dei ruoli<br/>chi è responsabile"]
+  end
+  change["La modifica dell'agente"]
+  subgraph after["Dopo"]
+    checks["Controlli<br/>scelti per percorso"]
+    reviewers["Revisori<br/>indipendenti"]
+    report["Rapporto di<br/>ogni scostamento"]
+  end
+  person["Persona"]
+  decisions --> change
+  patterns --> change
+  roles --> change
+  change --> checks
+  change --> reviewers
+  checks --> report
+  reviewers --> report
+  report --> person
+```
+
+I test dicono se il codice funziona, non se segue la decisione che c'è dietro. Un file di istruzioni può dire a un agente di seguire i pattern del progetto; non può dire quale file è ciascun pattern, né se quel file dice ancora ciò che diceva quando la regola è stata scritta. L'harness registra entrambe le cose, in file che uno script può controllare.
+
+## <a id="filierai" />Che cosa aggiunge FilierAI
+
+La maggior parte dei progetti ha già alcune di queste parti, sparse e sempre più lontane dal codice man mano che cambia. FilierAI le lega in un solo ciclo, il [ciclo della qualità](/filierai-docs/it/concepts/quality-cycle/), e le tiene aggiornate. Il suo scopo è un modo migliore di lavorare con gli agenti di programmazione: un flusso di lavoro in cui vedi che cosa è successo, i passi di routine vanno avanti da soli e la quantità di processo segue il rischio di ogni modifica.
+
+- **Vive nel progetto.** Tutto sta in una cartella del repository, `filierai/`, che le persone rivedono nelle pull request e che gli agenti leggono prima di scrivere codice. Fuori da lì FilierAI scrive solo una breve sezione di `AGENTS.md`, le righe dei code owner che proteggono i file canonici, la configurazione della CI e un'impostazione di ciascun plugin di dominio.
+- **Si appoggia alla suite.** FilierAI non ha un metodo di ingegneria proprio: i metodi vengono dai [plugin di dominio](/filierai-docs/it/concepts/suite/), e FilierAI registra le risposte del progetto e le controlla.
+- **Visibilità.** Ogni controllo torna superato, fallito o non eseguito, e un controllo non eseguito non vale mai come superato. Ogni scostamento arriva a una persona, nel rapporto di chiusura della modifica.
+- **Automazione, commisurata al rischio.** La linea porta un task attraverso presa in carico, specifica, implementazione, revisione e merge, con un agente per ogni passo, e si ferma dove deve intervenire una persona. Quanto processo riceve un task dipende da ciò che tocca: una modifica a un file canonico, a un manifesto delle dipendenze o allo schema dei dati può ricevere più passi e più revisori. Nella prova di accettazione del plugin, una piccola modifica lontana dai file canonici è andata dalla coda alla sua pull request senza aspettare nessuno. Questa versione tiene un solo task alla volta in implementazione o in revisione.
+- **Un cricchetto.** L'harness migliora con un ciclo di misura, valutazione, giudizio e scelta. Questa versione misura due cose: le frizioni, i casi in cui un agente si è scostato da un pattern o da una decisione, raccolte per voce e per causa; e la copertura dell'intervista. La chiusura di una modifica la valuta contro i controlli del progetto; i segnali delle frizioni indicano quali voci rivedere per prime; una persona sceglie che cosa cambia. Gli agenti possono aggiungere controlli a una modifica e non toglierne mai uno, e una decisione cambia solo quando una persona sceglie di cambiarla.
+
+## <a id="not" />Che cosa FilierAI non è
+
+- **Non è un metodo.** Non ti dice di usare il domain-driven design né altri approcci. Nel [caso di riferimento V1](/filierai-docs/it/cases/v1/) il setup salta i temi di domain-driven design e registra perché.
+- **Non è un linter.** I controlli che esegue sono i comandi del progetto e i revisori dei plugin di dominio, scelti dalla mappa dei controlli.
+- **Non sostituisce la revisione delle persone.** Riporta gli scostamenti e chiede; non corregge in silenzio uno scostamento, e una persona decide ciascuno.
+
+## <a id="small" />Progetto piccolo
+
+Una persona tiene le decisioni, spesso solo nella propria testa, e l'agente non può leggerle lì. Il setup chiede a quella persona, registra ogni risposta con lei come autore, e salta i rami dell'intervista che non si applicano, ciascuno con la sua ragione. Il risultato è una manciata di decisioni e di pattern che la sessione successiva di un agente legge invece di indovinare.
+
+## <a id="enterprise" />Progetto enterprise
+
+Le decisioni appartengono a responsabili diversi, e nessuno le tiene tutte. La mappa dei ruoli assegna ogni area al ruolo che ne è responsabile. La risposta di chi non è responsabile dell'area resta proposta finché il responsabile non la conferma, e le righe dei code owner che proteggono i file canonici di ogni area sono generate dalla mappa dei ruoli e dai pattern.
+
+## <a id="next" />Per proseguire
+
+- [Il ciclo della qualità](/filierai-docs/it/concepts/quality-cycle/): come le parti dell'harness formano un solo ciclo.
+- [Chi decide](/filierai-docs/it/concepts/who-decides/): che cosa resta alle persone e che cosa possono fare gli agenti.
+- [Installare FilierAI](/filierai-docs/it/manual/install/), poi [configurare un progetto](/filierai-docs/it/manual/setup/).
+- [La cartella `filierai/`](/filierai-docs/it/reference/project-folder/): i file di cui è fatto l'harness.

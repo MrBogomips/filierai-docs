@@ -1,0 +1,84 @@
+---
+title: "Who decides: people, agents and reviewers"
+description: "What only a person decides in a FilierAI project, what agents may and may not do, what makes a reviewer independent, and how the tool keeps the roles apart."
+---
+
+import Version from '../../../components/Version.astro';
+
+Handing work to agents raises one question before any other: who decides? An agent that picks the architecture, drops a check that fails, or approves its own work leaves the project with choices nobody made. This page describes FilierAI <Version />.
+
+## <a id="idea" />The idea
+
+FilierAI divides the work by responsibility. **A person decides.** Agents recommend, with their reasons, and do the work they are given. Independent reviewers judge the work on proofs they run themselves. A command-line tool, `filierai`, records what happened and refuses a step out of order. No actor does another's part, and the records say who did what.
+
+```mermaid
+flowchart TB
+  accTitle: Responsibilities by actor
+  accDescr: The person decides, approves and answers through the tool. The supervisor moves tasks and starts the stations and the reviewers. The stations plan, specify and implement. The reviewers judge on proofs, read-only. The tool records every event and enforces the order, and asks the person when an answer is needed.
+  %% ink1: person
+  %% ink2: tool
+  person(["Person<br/>decides, approves, answers"])
+  supervisor["Supervisor<br/>moves tasks, writes no code"]
+  stations["Stations<br/>plan, specify, implement"]
+  reviewers["Reviewers<br/>judge on proofs, read-only"]
+  tool["Tool<br/>records, enforces order"]
+  person -- answers --> tool
+  tool -- asks --> person
+  supervisor -- starts --> stations
+  supervisor -- starts --> reviewers
+  supervisor -- hands results --> tool
+```
+
+## <a id="person" />What only a person does
+
+- **Make the project's choices.** In the setup interview a person decides each topic, delegates it, leaves it open or skips it, and approves each phase of the setup. An answer from someone who does not own the area stays proposed until the owner confirms it.
+- **Accept an exception.** An exception to a rule of a domain plugin's method is a decision a person accepted; a reviewer then reports it as an exception, not as a defect.
+- **Rule on every deviation.** When a change is closed, the person decides, one deviation at a time, whether to fix it or to record why it stays.
+- **Choose what a friction changes.** A friction is a signal for the person; it never revises a pattern or a decision by itself.
+- **Act on the line.** Entering a task, confirming its threshold, answering a request (a specification to approve, a pull request to accept, a change beyond what the task declared), restarting or abandoning a task that was escalated, and giving the verdict of the area's owner are the person's commands.
+- **Change the checks.** On the line, a task that adds, changes or removes a check of the checks map does not pass the gate at the end of implementation: that change is a person's, made outside the line in this release.
+
+A project chooses, in the line's configuration, which thresholds the tool may confirm without waiting for a person. It cannot let a task both have its threshold confirmed by the tool and merge without a person: the configuration refuses that pair.
+
+## <a id="agents" />What agents may do, and never do
+
+On the line, the **supervisor** moves tasks: it asks the tool what comes next, starts the station that does the work, and hands the result to the tool. It writes no product code and no state, and it never runs a command that is the person's, however small the step looks. Each **station** does one phase in its own context: intake drafts the plan and proposes a threshold, analysis refines the plan, specification writes the acceptance criteria with their proofs, implementation writes the proofs first and then the code, in the task's own worktree.
+
+Agents may add checks to a change. They never:
+
+- remove a check the map selected, or report a check that did not run as passed;
+- fix a deviation silently;
+- change a pattern or a decision because of a friction;
+- bend a criterion or a test to fit the code: a criterion that cannot stand goes back to the specification.
+
+## <a id="reviewers" />Independent reviewers
+
+A reviewer is independent when it works read-only, in a context of its own, without the author's judgement. On the line, the independent reviewer gets the specification and the diff, never the implementation's report. It runs or collects the proof of each criterion itself, keeps the raw output as evidence, and gives each criterion its verdict. A proof it could not run counts as not verifiable, and fails the review like an unmet criterion.
+
+The domain reviewers come from the domain plugins, chosen by the checks map for the paths the change touches. A reviewer whose plugin is not installed is never replaced by another agent: the task stops and names the missing plugin.
+
+## <a id="tool" />How the tool keeps the roles apart
+
+- **One writer.** The tool is the only writer of the line's state. It records every event as a commit on a branch of its own, and refuses an event the log does not allow: a phase that is not next in the chain, a verdict outside the review, a merge without its gate.
+- **Commands reserved to a person.** For those commands the person names the role they act under, and the tool checks, through the role map, that the account signed in to the hosting platform holds that role.
+- **Gates.** The gate at the end of implementation passes only when the checks are green and all the work is committed; the merge queue's gate runs the checks again on the merged code. A hook brings the gate's answer to the implementation station at once and keeps it at work while the gate holds; the tool's own check is the one that counts.
+- **A guard on the state.** A second hook refuses an agent's edit of the state's files and tells it to call the tool. It is a courtesy: the tool's check finds a log edited by hand.
+
+:::caution
+The tool cannot tell a person from an agent that runs a command in that person's session, and records both under the person's role. The supervisor's instructions forbid it; nothing enforces it. A role that only a team holds is given to nobody: the tool does not look into teams. Hooks can be switched off by an organization's policy; the line then works the same, one step slower.
+:::
+
+## <a id="small" />Small project
+
+One person holds every role: owner of every area, confirmer of thresholds, reviewer of the pull request. The hosting platform does not let the author of a pull request approve it, so a project with one maintainer gives that approval through the tool instead.
+
+## <a id="enterprise" />Enterprise project
+
+The role map assigns each area to one owner role and lists the accounts that hold each role; every other file names people by role, so a change of people is a change to one file. Answers from outside an area wait for its owner. The line's configuration can ask, for the riskiest changes, for the verdict of the area's owner and for a merge that waits for the code owners' reviews.
+
+## <a id="next" />Where to go next
+
+- [The quality cycle](/filierai-docs/concepts/quality-cycle/): where each decision enters the loop.
+- [Close a change](/filierai-docs/manual/close/): the deviations a person rules on.
+- [Set up a project](/filierai-docs/manual/setup/): the interview and the role map.
+- [The `filierai` command](/filierai-docs/reference/cli/): the tool and its groups of commands.

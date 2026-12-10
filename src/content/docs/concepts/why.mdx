@@ -1,0 +1,77 @@
+---
+title: "Why a project needs an engineering harness"
+description: "What a coding agent cannot know about a project unless the project records it, and how an engineering harness surrounds each change, before and after."
+---
+
+import Version from '../../../components/Version.astro';
+
+A coding agent reads the code and the instructions it is given. It cannot read what the people on the project decided and never wrote down: that the backend is plain CRUD and needs no aggregates, that every endpoint test uses the shared test fixture, who owns the data schema. So it writes code that works and still departs from the project: an endpoint that builds its response by hand when the project has a pattern for it, a test that sets up its own host. Someone then has to notice, correct it and explain it again next time. This page describes FilierAI <Version />.
+
+## <a id="idea" />The idea: a harness around every change
+
+The answer is to give the project an **engineering harness**: what an agent reads before it changes the code, and what checks the change after it.
+
+- **Before the change**, the project's decisions, each with its reason, its author and where it applies; its patterns, each pointing to a canonical piece of code to imitate and to the test that verifies it; and who owns which area.
+- **After the change**, checks chosen by what the change touches, each with a clear-cut outcome; reviewers that work read-only, in a context of their own, without the author's judgement; and a report of every deviation to a person, who decides what follows.
+
+```mermaid
+flowchart LR
+  accTitle: What surrounds an agent's change, before and after it
+  accDescr: Before the change the agent reads the decisions, the patterns with their canonical code, and the role map. After the change, the checks the map selects and independent reviewers judge it, and a report of every deviation goes to a person.
+  %% ink1: change
+  %% ink2: decisions patterns
+  %% ink3: person
+  subgraph before["Before"]
+    decisions["Decisions<br/>with reason and author"]
+    patterns["Patterns<br/>canonical code, test"]
+    roles["Role map<br/>who owns what"]
+  end
+  change["The agent's change"]
+  subgraph after["After"]
+    checks["Checks<br/>chosen by paths"]
+    reviewers["Independent<br/>reviewers"]
+    report["Report of<br/>every deviation"]
+  end
+  person["Person"]
+  decisions --> change
+  patterns --> change
+  roles --> change
+  change --> checks
+  change --> reviewers
+  checks --> report
+  reviewers --> report
+  report --> person
+```
+
+Tests show whether the code works, not whether it follows the decision behind it. An instruction file can tell an agent to follow the project's patterns; it cannot tell which file each pattern is, or whether that file still says what it said when the rule was written. The harness records both, in files a script can check.
+
+## <a id="filierai" />What FilierAI adds
+
+Most projects already have some of these parts, scattered and drifting as the code changes. FilierAI ties them into one loop, the [quality cycle](/filierai-docs/concepts/quality-cycle/), and keeps them current. Its aim is a better way of working with coding agents: a workflow where you see what happened, the routine steps run on their own, and the amount of process follows the risk of each change.
+
+- **It lives in the project.** Everything sits in one folder of the repository, `filierai/`, that people review in pull requests and agents read before they write code. Outside it, FilierAI writes only a short section of the project's `AGENTS.md`, the code owners lines that protect the canonical files, the CI configuration and one setting of each domain plugin.
+- **It builds on the suite.** FilierAI holds no engineering method of its own: the methods come from the [domain plugins](/filierai-docs/concepts/suite/), and FilierAI records the project's answers and checks them.
+- **Visibility.** Every check comes back passed, failed or not run, and a check that did not run is never reported as passed. Every deviation reaches a person, in the closure report of the change.
+- **Automation, sized to risk.** The line moves a task through intake, specification, implementation, review and merge, with one agent per step, and stops where a person must act. How much process a task gets depends on what it touches: a change to a canonical file, a dependency manifest or the data schema can be given more steps and more reviewers. In the plugin's acceptance run, a small change away from canonical files went from the queue to its pull request without waiting for a person. This release runs one task at a time in implementation or review.
+- **A ratchet.** The harness improves through a loop of measuring, assessing, evaluating and choosing. This release measures two things: the frictions, the cases where an agent departed from a pattern or a decision, gathered by entry and cause; and the interview's coverage. Closing a change assesses it against the project's checks; the signals from the frictions suggest which entries to review first; a person chooses what changes. Agents may add checks to a change and never remove one, and a decision changes only when a person chooses to change it.
+
+## <a id="not" />What FilierAI is not
+
+- **Not a method.** It does not tell you to use domain-driven design or any other approach. On the [V1 reference case](/filierai-docs/cases/v1/), the setup skips the domain-driven design topics and records why.
+- **Not a linter.** The checks it runs are the project's own commands and the domain plugins' reviewers, chosen from the checks map.
+- **Not a replacement for review by people.** It reports deviations and asks; it does not fix a deviation silently, and a person decides each one.
+
+## <a id="small" />Small project
+
+One person holds the decisions, often only in their head, and the agent cannot read them there. The setup asks that person, records each answer with them as its author, and skips the branches of the interview that do not apply, each with its reason. The result is a handful of decisions and patterns that the next agent session reads instead of guessing.
+
+## <a id="enterprise" />Enterprise project
+
+The decisions belong to different owners, and nobody holds them all. The role map assigns each area to the role that owns it. An answer given by someone who does not own the area stays proposed until its owner confirms it, and the code owners lines that protect each area's canonical files are generated from the role map and the patterns.
+
+## <a id="next" />Where to go next
+
+- [The quality cycle](/filierai-docs/concepts/quality-cycle/): how the parts of the harness form one loop.
+- [Who decides](/filierai-docs/concepts/who-decides/): what stays with people and what agents may do.
+- [Install FilierAI](/filierai-docs/manual/install/), then [set up a project](/filierai-docs/manual/setup/).
+- [The `filierai/` folder](/filierai-docs/reference/project-folder/): the files the harness is made of.

@@ -1,0 +1,134 @@
+---
+title: "Glossary of FilierAI terms"
+description: "One definition for each term of FilierAI, from harness and decision to gate, verdict and hub, with a link to the page that explains it or lists its format."
+---
+
+import Version from '../../../components/Version.astro';
+
+The terms FilierAI uses on these pages, each with one definition. The Italian pages use the Italian term given in the [Italian glossary](/filierai-docs/it/concepts/glossary/). This page describes FilierAI <Version />.
+
+## <a id="harness-terms" />The harness
+
+### <a id="harness" />Harness
+
+The engineering harness of a project: the decisions, rules, canonical references and checks that let coding agents work on the project safely, and the loop that improves them as the project changes. See [Why a project needs an engineering harness](/filierai-docs/concepts/why/).
+
+### <a id="decision" />Decision
+
+On these pages, one of FilierAI's own decisions about the harness: which checks run, which paths are marked, who owns what, which tools and which least capable model may write code. Each has a status, the role that decided and its sources; product decisions, such as the architecture style, are architecture decision records kept by a domain plugin instead. See [Decisions](/filierai-docs/reference/project-folder/#decisions).
+
+### <a id="structural-decision" />Structural decision
+
+A decision whose change reshapes the project. It names one of the five structural categories of the suite: transactional boundaries, consistency and ordering, public contracts, data schema and migrations, security and authorization. See [Decisions](/filierai-docs/reference/project-folder/#decisions).
+
+### <a id="pattern" />Pattern
+
+An entry that names the canonical code to imitate for one construct of the project, such as an endpoint, and the test that verifies it, with where it applies and where it does not. The domain plugin that owns the pattern reads the same file. See [Patterns](/filierai-docs/reference/project-folder/#patterns).
+
+### <a id="canonical-reference" />Canonical reference
+
+The place in the code that a pattern points to as the example to imitate: a path and a line, read at a given commit, so that whether it still holds can be checked mechanically. A file a pattern names, as its reference or as its test, is a canonical file. See [The quality cycle](/filierai-docs/concepts/quality-cycle/#point).
+
+### <a id="check" />Check
+
+A verification that runs on a change. A computational check is a command whose exit status is its outcome; an inferential check is a reviewer agent. Its outcome is passed, failed or not run, and a check that did not run never counts as passed. See [How checks are chosen](/filierai-docs/concepts/quality-cycle/#check).
+
+### <a id="checks-map" />Checks map
+
+The file that says which checks run when a change touches which paths, and which paths belong to a structural category. An agent may add checks to a change, never remove them. See [Checks map](/filierai-docs/reference/project-folder/#checks).
+
+### <a id="role" />Role
+
+The name a person acts under, such as `orders-owner`. Every file names people by role; the role map is the only file that says which accounts of the hosting platform hold each role. See [Role map](/filierai-docs/reference/project-folder/#roles).
+
+### <a id="area" />Area
+
+A part of the project with one owner role, such as `orders`. Decisions and patterns name their area, and an answer from someone who does not own the area stays proposed until its owner confirms it. See [Who decides](/filierai-docs/concepts/who-decides/).
+
+## <a id="setup-terms" />The setup
+
+### <a id="interview" />Interview
+
+The questions the setup asks over the suite's taxonomy. Each answer is recorded with its author and its outcome: decided, delegated, left open or skipped, with the reason for the last two. See [Set up a project](/filierai-docs/manual/setup/#interview).
+
+### <a id="taxonomy" />Taxonomy
+
+The suite's shared map of the architecture choices a project makes: ten branches, each with the topics below it. It is kept in the hub, and each domain plugin declares the topics it covers. See [The suite](/filierai-docs/concepts/suite/#hub).
+
+### <a id="node" />Node
+
+One choice of the taxonomy, with its guiding question, its options and the plugin that carries its method. The manual's pages call a first-level node a branch and a second-level node a topic. See [Set up a project](/filierai-docs/manual/setup/#interview).
+
+### <a id="phase" />Phase
+
+In the setup, a stage that leaves something usable and ends with a person's approval, recorded with the role and the date: the repository start, then the backend's reference feature. On the line, a phase is one step of a task's chain, such as specification or review. See [Phases and approval](/filierai-docs/manual/setup/#phases).
+
+### <a id="coverage" />Coverage
+
+Which topics of the taxonomy are decided, delegated, open, skipped or not reached yet in a project. Together with the frictions, it is what this release measures. See [`filierai project`](/filierai-docs/reference/cli/project/).
+
+## <a id="cycle-terms" />Closing and learning
+
+### <a id="close" />Close
+
+The step that checks a finished change against the project's decisions before it is merged: the checks the map selects, the selected reviewers in their own context, and a report of every deviation to a person, who decides each one. See [Close a change](/filierai-docs/manual/close/).
+
+### <a id="closure-report" />Closure report
+
+The report the close skill writes in the pull request's description: each check with its outcome, the reviewers' findings, the candidate decisions and what did not run. Its verdict is passed only when every check passed and no high-severity finding is left without a person's decision. The line also writes a closing record for each task it closes. See [Close a change](/filierai-docs/manual/close/#verdict).
+
+### <a id="friction" />Friction
+
+A case of an agent departing from a pattern or a decision of the project. It is recorded in the commit that corrects it, with the entry and the cause, and in a section of the pull request. See [Record frictions](/filierai-docs/manual/frictions/).
+
+### <a id="signal" />Signal
+
+The frictions of a period, gathered by entry and cause and shown to a person, with the entries to review first. A signal informs a person's choice; it never changes a pattern or a decision by itself. See [Record frictions](/filierai-docs/manual/frictions/#signals).
+
+## <a id="line-terms" />The line
+
+### <a id="line" />Line
+
+The part of FilierAI that moves tasks from a request to a merge: intake, then the chain of phases the task's treatment sets, among analysis, specification, implementation, review, review by a person and merge. In this release one task at a time is in implementation or review. See [Who decides](/filierai-docs/concepts/who-decides/#agents).
+
+### <a id="supervisor" />Supervisor
+
+The agent that moves tasks along the line: it asks the tool what comes next, starts the station that does the work and hands the result to the tool. It writes no product code and no state. See [Who decides](/filierai-docs/concepts/who-decides/#agents).
+
+### <a id="station" />Station
+
+A place on the line where one phase of work is done, by a subagent in its own context: intake, analysis, specification, implementation, reviewer. The supervisor starts it; it is not used on its own. See [Who decides](/filierai-docs/concepts/who-decides/#agents).
+
+### <a id="treatment" />Treatment
+
+What the line does with a task of a given threshold: who confirms the threshold, the chain of phases, how many reworks are allowed, who reviews, which phases need a person's approval and how the task is merged. The project sets one per threshold in the line's configuration.
+
+### <a id="threshold" />Threshold
+
+The level of risk a task gets at intake, from the names the project's configuration lists, such as low, medium and high. The intake station proposes it, a person or the tool confirms it as the treatment says, and it is never below the floor that rules compute from what the task touches.
+
+### <a id="gate" />Gate
+
+A check of the tool that a task must pass to go on: at the end of implementation, the checks green and all the work committed; before the merge, the checks green on the merged code. A hook can bring the gate's answer to the agent sooner, but the tool's check is the one that counts. See [How the tool keeps the roles apart](/filierai-docs/concepts/who-decides/#tool).
+
+### <a id="proof" />Proof
+
+How an acceptance criterion of a task's specification is shown: an automated test, a test of the code's structure, a component story, or a screenshot of the running application. The independent reviewer runs or collects each proof itself. See [Independent reviewers](/filierai-docs/concepts/who-decides/#reviewers).
+
+### <a id="verdict" />Verdict
+
+A reviewer's judgement of one round of a task: passed or failed. The independent reviewer gives each criterion a verdict, satisfied, not satisfied or not verifiable, with its evidence, and passes the round only when every criterion is satisfied. The closure report has a verdict of its own. See [Independent reviewers](/filierai-docs/concepts/who-decides/#reviewers).
+
+### <a id="state-branch" />State branch
+
+The branch that holds only the line's state: each task's plan, specification, events, evidence and verdicts. It shares no history with the code, is never merged, and only the tool writes it. See [How the tool keeps the roles apart](/filierai-docs/concepts/who-decides/#tool).
+
+## <a id="suite-terms" />The suite
+
+### <a id="domain-plugin" />Domain plugin
+
+A plugin of the suite that is the expert of one technical domain and carries its method, such as eng-skills for architecture and design. It works on its own and declares which topics of the taxonomy its skills cover. See [The suite](/filierai-docs/concepts/suite/#plugins).
+
+### <a id="hub" />Hub
+
+[filierai-hub](https://github.com/MrBogomips/filierai-hub), the single source of the suite's principles, interface contract and taxonomy. It is not a plugin and is never installed: each plugin carries copies generated from one of its releases. See [The suite](/filierai-docs/concepts/suite/#hub).
