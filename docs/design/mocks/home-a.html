@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mock-up A · FilierAI home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;400;600;800;900&family=Spline+Sans+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="mock.css">
+<style>
+.cycle { width: 100%; max-width: 460px; justify-self: center; color: var(--color-text); }
+.cycle text { fill: var(--color-text); font: 600 14.4px var(--font-sans); }
+.cycle .what { fill: var(--color-muted); font: 400 12px var(--font-mono); }
+.cycle .ring { fill: none; stroke: var(--color-line); stroke-width: 1.5; }
+.cycle .arrow { fill: var(--color-muted); }
+.cycle .centre { fill: var(--color-muted); font: 400 12px var(--font-mono); text-transform: uppercase; }
+.numeral { display: block; margin-bottom: 8px; color: var(--ink-1-text); font: 800 var(--size-400)/1 var(--font-mono); }
+.steps { counter-reset: step; display: grid; gap: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--color-text); }
+.steps li { counter-increment: step; padding: 24px 24px 24px 0; border-bottom: 1px solid var(--color-line); }
+.steps li::before { content: "0" counter(step); display: block; margin-bottom: 12px; color: var(--color-muted); font: 800 var(--size-100) var(--font-mono); }
+.steps h3 { margin-bottom: 8px; }
+.steps .skill { display: inline-block; margin-top: 12px; padding: .05em 4px; border-radius: 2px; background: var(--color-surface); color: var(--color-text); }
+.start { display: grid; gap: 32px 48px; align-items: start; }
+@media (min-width: 60rem) { .start { grid-template-columns: 5fr 7fr; } }
+.status { color: var(--color-muted); font-size: var(--size-100); }
+</style>
+</head>
+<body>
+<p class="mock-note"><strong>Mock-up A: the idea first</strong> · A proposal for the home page, to compare with the other one. The copy is a placeholder and every link is inert. <a href="README.md">What each proposal needs</a></p>
+
+<header class="header">
+  <div class="wrap">
+    <a class="wordmark" href="#"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="m1"><path d="M0 0H82A82 82 0 0 1 0 82Z"/></clipPath><clipPath id="m2"><circle cx="62" cy="62" r="32"/></clipPath></defs><g transform="rotate(90 50 50)"><path d="M0 0H82A82 82 0 0 1 0 82Z" fill="var(--ink-1-fill)"/><circle cx="62" cy="62" r="32" fill="var(--ink-2-fill)"/><path d="M100 0V50A50 50 0 0 1 50 0Z" fill="var(--ink-3-fill)"/><circle cx="62" cy="62" r="32" fill="currentColor" clip-path="url(#m1)"/><path d="M100 0V50A50 50 0 0 1 50 0Z" fill="currentColor" clip-path="url(#m1)"/><path d="M100 0V50A50 50 0 0 1 50 0Z" fill="currentColor" clip-path="url(#m2)"/></g></svg><span><span class="mr">Mr</span><span class="bogomips">Bogomips</span></span></a>
+    <a class="site-name" href="#">FilierAI</a>
+    <ul class="nav">
+      <li><a href="#">Quickstart</a></li>
+      <li><a href="#">Concepts</a></li>
+      <li><a href="#">Use cases</a></li>
+      <li><a href="#">Manual</a></li>
+      <li><a href="#">Reference</a></li>
+    </ul>
+    <div class="tools">
+      <span class="lang"><b>English</b> · <a href="#">Italiano</a></span>
+      <button class="toggle" type="button" id="theme" aria-pressed="false">Light</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Your project's decisions, <mark>where coding agents can read them</mark></h1>
+        <p class="tagline">FilierAI is a Claude Code plugin that builds and maintains the engineering harness of a software project: its decisions, the code that shows each rule, and the checks every change must pass.</p>
+        <div class="actions">
+          <a class="button primary" href="#">Get started</a>
+          <a class="button" href="#">How it works</a>
+        </div>
+        <p class="version">Documents FilierAI 0.1.0 · MIT · English and Italian</p>
+      </div>
+      <svg class="cycle" viewBox="-70 0 500 340" role="img" aria-labelledby="cycle-title cycle-desc">
+        <title id="cycle-title">The quality cycle</title>
+        <desc id="cycle-desc">Five steps in a loop: decide, point to the code, check, close, learn from frictions. The person stays at the centre.</desc>
+        <polygon class="ring" points="180,50 303.6,139.8 256.4,285.2 103.6,285.2 56.4,139.8"/><path class="arrow" d="M-6 -5L6 0L-6 5Z" transform="translate(241.8 94.9) rotate(36.0)"/><path class="arrow" d="M-6 -5L6 0L-6 5Z" transform="translate(280.0 212.5) rotate(108.0)"/><path class="arrow" d="M-6 -5L6 0L-6 5Z" transform="translate(180.0 285.2) rotate(180.0)"/><path class="arrow" d="M-6 -5L6 0L-6 5Z" transform="translate(80.0 212.5) rotate(-108.0)"/><path class="arrow" d="M-6 -5L6 0L-6 5Z" transform="translate(118.2 94.9) rotate(-36.0)"/><rect x="172" y="42" width="16" height="16" fill="var(--ink-1-fill)"/><text x="180" y="22" text-anchor="middle">Decide</text><text class="what" x="180" y="38" text-anchor="middle">decisions</text><rect x="295.6" y="131.8" width="16" height="16" fill="var(--ink-2-fill)"/><text x="322" y="136" text-anchor="start">Point</text><text class="what" x="322" y="152" text-anchor="start">patterns</text><rect x="248.39999999999998" y="277.2" width="16" height="16" fill="var(--ink-3-fill)"/><text x="274" y="300" text-anchor="start">Check</text><text class="what" x="274" y="316" text-anchor="start">checks map</text><rect x="95.6" y="277.2" width="16" height="16" fill="var(--ink-1-fill)"/><text x="86" y="300" text-anchor="end">Close</text><text class="what" x="86" y="316" text-anchor="end">closure report</text><rect x="48.4" y="131.8" width="16" height="16" fill="var(--ink-2-fill)"/><text x="38" y="136" text-anchor="end">Learn</text><text class="what" x="38" y="152" text-anchor="end">frictions</text>
+        <text class="centre" x="180" y="176" text-anchor="middle">the person</text>
+        <text class="centre" x="180" y="194" text-anchor="middle">decides</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>What an agent cannot know</h2>
+      <p class="lede">A coding agent reads your code. It does not read what your team decided, unless the project records it.</p>
+      <div class="grid three">
+        <div><span class="numeral">1</span><h3>The decisions already taken</h3><p>Which architecture, which conventions, which exceptions, and who took each.</p></div>
+        <div><span class="numeral">2</span><h3>The code that shows the rule</h3><p>The one place in the project that does it the right way, by path, line and commit.</p></div>
+        <div><span class="numeral">3</span><h3>What a change must pass</h3><p>Which checks follow from what a change touches, and who must see what failed.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>How FilierAI works</h2>
+      <p class="lede">Four steps, each with a skill that runs it and files you can read in your repository.</p>
+      <ol class="steps">
+        <li><h3>Record the decisions</h3><p>An interview over a tree of choices. Each answer keeps its author; each skipped branch keeps its reason.</p><code class="skill">/filierai:setup</code></li>
+        <li><h3>Point to the code</h3><p>Every rule names its canonical reference in your code, so that it can be verified.</p><code class="skill">filierai/patterns/</code></li>
+        <li><h3>Check each change</h3><p>The checks are chosen from what the change touches. A check that did not run is never green.</p><code class="skill">/filierai:close</code></li>
+        <li><h3>Report to a person</h3><p>Every deviation reaches someone who can decide. Nothing is resolved silently.</p><code class="skill">/filierai:friction</code></li>
+      </ol>
+      <a class="more" href="#">The quality cycle, in full</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>One product, two sizes</h2>
+      <p class="lede">The same cycle on a repository with one owner and on a project with many.</p>
+      <div class="grid two">
+        <div class="block ink-2">
+          <span class="label">Small project</span>
+          <h3>One repository, one or two people</h3>
+          <ul><li>A short interview: most branches are skipped.</li><li>A handful of decisions and a short checks map.</li><li>You hold every role.</li></ul>
+          <a class="more" href="#">FilierAI on a small project</a>
+        </div>
+        <div class="block ink-3">
+          <span class="label">Enterprise project</span>
+          <h3>Several areas, each with an owner</h3>
+          <ul><li>A role map sends each decision to its owner.</li><li>Structural decisions and independent reviewers.</li><li>The same versions pinned for the whole team.</li></ul>
+          <a class="more" href="#">FilierAI on an enterprise project</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>No method of its own</h2>
+      <p class="lede">FilierAI holds no engineering method. Each method comes from a domain plugin of the suite, and each of those works on its own.</p>
+      <div class="grid three">
+        <div class="block"><span class="label">Required</span><h3>eng-skills</h3><p>Architecture, domain design, decision records, pipelines and documentation.</p></div>
+        <div class="block ink-2"><span class="label">When installed</span><h3>Further domain plugins</h3><p>User interfaces, security and operations.</p></div>
+        <div class="block ink-3"><span class="label">Shared</span><h3>The hub</h3><p>The suite's principles, its taxonomy of choices and its interface contract.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap start">
+      <div>
+        <h2>Start in Claude Code</h2>
+        <p class="lede">Two commands install the plugin and its dependency. The quickstart takes it from there.</p>
+        <div class="actions">
+          <a class="button primary" href="#">Open the quickstart</a>
+          <a class="button" href="#">Read the manual</a>
+        </div>
+      </div>
+      <div>
+        <div class="code-title">Claude Code</div>
+        <pre class="code"><span class="p">/plugin</span> marketplace add MrBogomips/claude-plugins
+<span class="p">/plugin</span> install filierai@mrbogomips</pre>
+        <p class="status" style="margin-top:16px">Early development. The site documents the latest release only.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="links"><a href="#">GitHub</a><a href="#">The suite's hub</a><a href="#">eng-skills</a><a href="#">MrBogomips</a></div>
+    <p class="signed"><span class="prompt">~/mrbogomips $</span> Made with love for the next generation of builders!</p>
+  </div>
+</footer>
+
+<script>
+  const button = document.getElementById("theme");
+  button.addEventListener("click", () => {
+    const light = document.documentElement.dataset.theme !== "light";
+    document.documentElement.dataset.theme = light ? "light" : "dark";
+    button.textContent = light ? "Dark" : "Light";
+    button.setAttribute("aria-pressed", String(light));
+  });
+</script>
+</body>
+</html>
