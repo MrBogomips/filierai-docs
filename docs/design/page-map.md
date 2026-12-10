@@ -37,9 +37,8 @@ Each row holds for both languages: the Italian twin moves to the same path under
 
 Nothing on the current site is dropped, except the list of pages in the overview's "Status" section.
 
-One sentence is to be settled before the move: "The skills this page describes are in development and not
-released yet", on seven pages. The tag of the documented release contains the five skills, and the plugin's README
-still calls them not released. It is an open choice of the [site structure](site-structure.md#open-choices).
+One sentence does not move: "The skills this page describes are in development and not released yet", on seven
+pages. The documented release ships the five skills; each page keeps only the line with the documented version.
 
 ## What the current site lacks
 

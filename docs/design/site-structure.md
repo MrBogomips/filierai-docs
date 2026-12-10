@@ -207,16 +207,14 @@ What the site platform does not offer today, and what this design does about it:
 - The current pages move first; the new pages are written after.
 - The documented version is pinned in a file and moved by a pull request at each release of the plugin.
 - The repository is `MrBogomips/filierai-docs` and the site's address follows it.
+- Release 0.1.0 of the plugin ships its five skills, the stations and the hooks: the site presents them as
+  available. The sentence "in development and not released yet" of the current pages does not move.
 
 ## Open choices
 
 1. **The home page's layout.** One of the two [mock-ups](mocks/), or a mix of them.
 2. **One page per skill or one page for all five.** This design has one page with five uniform sections
    (recommended while each skill's reference is short); the how-to guides carry the detail of use.
-3. **The "not released yet" sentence.** Seven current pages say that the skills they describe are not released,
-   and the plugin's README says the same. The tag of the documented release contains the five skills, the stations
-   and the hooks. Whether they count as released is the owner's call: it decides that sentence, the home's
-   "Status" and what the home may present.
-4. **Use cases without a published scenario.** A system of several services is a natural use case, but no
+3. **Use cases without a published scenario.** A system of several services is a natural use case, but no
    published scenario backs it yet: this design leaves it out until one does. An existing codebase is covered by
    the brownfield quickstart, once its reference project exists.
