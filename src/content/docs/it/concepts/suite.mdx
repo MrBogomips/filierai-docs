@@ -14,7 +14,7 @@ FilierAI non ha un metodo di ingegneria proprio. Ogni metodo, come il domain-dri
 ```mermaid
 flowchart TB
   accTitle: La suite e le sue dipendenze a senso unico
-  accDescr: FilierAI richiede eng-skills e legge i plugin per interfacce utente, sicurezza ed esercizio quando sono installati. Ogni plugin, FilierAI compreso, porta copie di ciò che gli serve dai principi, dal contratto e dalla tassonomia dell'hub. Nessun plugin di dominio dipende da FilierAI.
+  accDescr: FilierAI richiede eng-skills e legge i plugin per interfacce utente, sicurezza ed esercizio quando sono installati. Ogni plugin, FilierAI compreso, porta copie di ciò che gli serve dall'hub; FilierAI porta i principi e la tassonomia. Nessun plugin di dominio dipende da FilierAI.
   %% ink1: filierai
   %% ink2: eng
   %% ink3: hub
@@ -52,7 +52,7 @@ FilierAI dipende da eng-skills; nessun plugin di dominio dipende da FilierAI. Do
 
 - i **principi** che ogni plugin segue, tra cui che la persona decide, che un revisore è indipendente, e che un controllo non eseguito non vale mai come superato;
 - il **contratto di interfaccia**: ciò che un plugin di dominio espone a chi consuma i suoi output;
-- la **tassonomia**: la mappa delle scelte di architettura che un progetto fa, in dieci rami con i temi sotto di essi, ciascuno con una domanda guida e il plugin che ne porta il metodo.
+- la **tassonomia**: la mappa delle scelte di architettura che un progetto fa, in rami (dieci nella copia che questa versione porta) con i temi sotto di essi, ciascuno con una domanda guida e il plugin che ne porta il metodo.
 
 L'hub non è un plugin e non si installa mai. Ogni plugin porta copie generate da una versione dell'hub e le verifica nella propria integrazione continua.
 
@@ -70,7 +70,7 @@ Con il solo eng-skills, il setup offre un metodo per i temi che eng-skills copre
 
 ## <a id="enterprise" />Progetto enterprise
 
-Un team ha bisogno che ogni membro, e ogni agente, usi le stesse versioni. Un progetto può fissare i suoi plugin di dominio in un marketplace proprio e abilitarli nelle sue impostazioni; il doctor e il setup avvisano quando l'installazione di un membro non viene da lì, o differisce dalla versione fissata, e danno il comando che la installa.
+Un team ha bisogno che ogni membro, e ogni agente, usi le stesse versioni. Un progetto può fissare i suoi plugin di dominio in un marketplace proprio e abilitarli nelle sue impostazioni; il doctor avvisa quando l'installazione di un membro non viene da lì, o differisce da una versione che il marketplace fissa, e dà il comando che la installa.
 
 ## <a id="next" />Per proseguire
 

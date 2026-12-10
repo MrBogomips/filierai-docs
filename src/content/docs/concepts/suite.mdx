@@ -14,7 +14,7 @@ FilierAI holds no engineering method of its own. Each method, such as domain-dri
 ```mermaid
 flowchart TB
   accTitle: The suite and its one-way dependencies
-  accDescr: FilierAI requires eng-skills and reads the plugins for user interfaces, security and operations when they are installed. Every plugin, FilierAI included, carries copies of what it needs from the hub's principles, contract and taxonomy. No domain plugin depends on FilierAI.
+  accDescr: FilierAI requires eng-skills and reads the plugins for user interfaces, security and operations when they are installed. Every plugin, FilierAI included, carries copies of what it needs from the hub; FilierAI carries the principles and the taxonomy. No domain plugin depends on FilierAI.
   %% ink1: filierai
   %% ink2: eng
   %% ink3: hub
@@ -52,7 +52,7 @@ FilierAI depends on eng-skills; no domain plugin depends on FilierAI. Where the 
 
 - the **principles** every plugin follows, among them that the person decides, that a reviewer is independent, and that a check that did not run is never reported as passed;
 - the **interface contract**: what a domain plugin exposes to whoever consumes its outputs;
-- the **taxonomy**: the map of the architecture choices a project makes, as ten branches with the topics below them, each with a guiding question and the plugin that carries its method.
+- the **taxonomy**: the map of the architecture choices a project makes, as branches (ten in the copy this release carries) with the topics below them, each with a guiding question and the plugin that carries its method.
 
 The hub is not a plugin and is never installed. Each plugin carries copies generated from a hub release and checks them in its own continuous integration.
 
@@ -70,7 +70,7 @@ With eng-skills alone, the setup offers a method for the topics eng-skills cover
 
 ## <a id="enterprise" />Enterprise project
 
-A team needs every member, and every agent, on the same versions. A project can pin its domain plugins in a marketplace of its own and enable them in its settings; the doctor and the setup warn when a member's installation does not come from there, or differs from the pinned version, and give the command that installs it.
+A team needs every member, and every agent, on the same versions. A project can pin its domain plugins in a marketplace of its own and enable them in its settings; the doctor warns when a member's installation does not come from there, or differs from a version the marketplace pins, and gives the command that installs it.
 
 ## <a id="next" />Where to go next
 

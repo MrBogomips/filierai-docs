@@ -9,7 +9,7 @@ A harness written once drifts. The code moves away from the examples a rule poin
 
 ## <a id="idea" />The idea
 
-FilierAI runs the harness as a loop, the **quality cycle**: decide, point, check, close, learn, and back to decide. Each step leaves a record in the project, so that the next step, and the next person, can read what happened. A person decides at every turn of the loop: what the project chooses, what to do with each deviation, what a recurring friction should change.
+FilierAI runs the harness as a loop, the **quality cycle**: decide, point, check, close, learn, and back to decide. The five names are this site's, for what the plugin's skills and files do. Each step leaves a record in the project, so that the next step, and the next person, can read what happened. A person decides at every turn of the loop: what the project chooses, what to do with each deviation, what a recurring friction should change.
 
 ```mermaid
 flowchart LR
@@ -57,21 +57,21 @@ The map is read as it is on the base the change is compared with, so a change ca
 
 ## <a id="ratchet" />A ratchet, not a drift
 
-The cycle moves the harness one way. Agents may add checks to a change; they never remove one that the map selected. On the line, a task that adds, changes or removes a check of the map does not pass the gate at the end of implementation: a person rules on such a change.
+The cycle moves the harness one way. Agents may add checks to a change; they never remove one that the map selected. On the line, a task that adds, changes or removes a check of the map does not pass the gate at the end of implementation: such a change is a person's to make, and this release has no step of the line for it: the person makes it outside the line.
 
 Decisions move only by a person's choice. An answer from someone who does not own the area stays proposed until the owner confirms it. A candidate decision written at the close stays open for the owner of the area. A friction never changes a pattern or a decision by itself.
 
-The loop of improvement is measure, assess, evaluate, choose. In this release FilierAI measures the frictions, gathered by entry and cause, and the interview's coverage: which topics are decided, delegated, open, skipped or not reached yet. The close step assesses each change. The friction skill evaluates the signals and suggests which entries to review first: the most frequent, and those whose cause says the rule is ambiguous or missing. Then it stops, and a person chooses: revise the pattern, record a new decision, or leave things as they are.
+Read as a loop of improvement, the cycle measures, assesses, evaluates and chooses. In this release FilierAI measures the frictions, gathered by entry and cause, and the interview's coverage: which topics are decided, delegated, open, skipped or not reached yet. The close step assesses each change. The friction skill gathers the signals and suggests which entries to review first: the most frequent, and those whose cause says the rule is ambiguous or missing. Then it stops, and a person chooses: revise the pattern, record a new decision, or leave things as they are.
 
 ## <a id="example" />One rule through the cycle
 
-The plugin's acceptance run of the line, on the reference project of the [V1 case](/filierai-docs/cases/v1/), followed one pattern through every step. The project's `endpoint-test` pattern asks new endpoint tests to use the shared test fixture.
+The plugin's acceptance run of the line, on the reference project of the [V1 case](/filierai-docs/cases/v1/), followed one pattern through every step. The departure was provoked on purpose, to see the cycle record it, and the maintainer's commands were given by delegation. The project's `endpoint-test` pattern asks new endpoint tests to use the shared test fixture.
 
-1. **Check and close.** A task added a test on the length of an instrument's manufacturer. Its first two rounds were rejected in the maintainer's review, the second because the test built its own host instead of using the fixture.
-2. **Learn.** The implementation station went back to the fixture and recorded the friction on the correcting commit, with the cause the maintainer gave: the person expected something that no entry says. The squash commit on the integration branch carries it, and the frictions command lists it.
+1. **Check and close.** A task added a test on the length of an instrument's manufacturer. Its first two rounds were rejected in the maintainer's review, and the second rejection asked for a test that builds its own host instead of using the fixture.
+2. **Learn.** The implementation station followed the request, then went back to the fixture and recorded the friction on the correcting commit, with the cause that names a person's request no entry backs. The squash commit on the integration branch carries it, and the frictions command lists it.
 3. **Decide again.** Nothing changed the pattern by itself. Whether `endpoint-test` needs a clearer rule is the maintainer's call, at the next turn of the cycle.
 
-The run shows a person's review catching the departure; it does not show an independent reviewer finding one that was not announced. The [acceptance report](https://github.com/MrBogomips/filierai/blob/main/docs/acceptance/line-reference-project.md) says what the run shows and what it does not.
+The run shows a person's review catching the departure; it does not show a person deciding, nor an independent reviewer finding a departure that was not announced. The [acceptance report](https://github.com/MrBogomips/filierai/blob/main/docs/acceptance/line-reference-project.md) says what the run shows and what it does not.
 
 ## <a id="small" />Small project
 
