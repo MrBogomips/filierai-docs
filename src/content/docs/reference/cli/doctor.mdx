@@ -1,0 +1,12 @@
+---
+title: "Reference of filierai doctor"
+description: "Reference of the filierai doctor command: what it checks, the outcome of each check, its options and its exit status."
+---
+
+import Version from '../../../../components/Version.astro';
+
+`filierai doctor` is a group of the [`filierai` command](/filierai-docs/reference/cli/) with one command. This page describes FilierAI <Version />.
+
+## <a id="doctor" />`filierai doctor`
+
+Checks the installation of FilierAI and what it needs: Node, the command's dependency, git, gh, the domain plugins, the contract versions, the hooks and the `filierai/` folder. Each check is ok, a warning, an error or not run, and each problem comes with the command that fixes it, which the doctor does not run. It runs `filierai project plugins` and `filierai project check` for its plugin and folder checks. It imports nothing but Node's own modules, so it answers even when the dependency is missing. It accepts `--json` and `--root <dir>`, and exits 0 only when no check found an error and every check ran. See [Check the installation](/filierai-docs/manual/doctor/).
