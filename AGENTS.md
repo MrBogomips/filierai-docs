@@ -1,4 +1,4 @@
-# filierai-site
+# filierai-docs
 
 The public site of FilierAI, a Claude Code plugin that designs and maintains the engineering harness of a software
 project. The plugin's source is in `MrBogomips/filierai`; this repository holds only the site.
@@ -45,7 +45,7 @@ do not scaffold or publish a site from here before then.
 
 | Location | Role | Git |
 |---|---|---|
-| `docs/design/` | The site's design: structure, content outline, page map, migration plan. Authoritative for the site's structure. Each document states whether it is a draft or approved | committed |
+| `docs/design/` | The site's design: structure, content outline, page map, migration plan, and the mock-ups of the home page under `mocks/`. Authoritative for the site's structure. Each document states whether it is a draft or approved | committed |
 | `docs/` | Documentation for the repository's readers (created when first needed) | committed |
 | `src/content/docs/` | The published pages, once the site is built here. Authoritative for the content | committed |
 

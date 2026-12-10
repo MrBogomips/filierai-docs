@@ -9,7 +9,7 @@ The outline says what a page covers, not what it claims: every statement on a pa
 repository at the documented release when the page is written. Where the answer differs by size, the page has the
 two sections "Small project" and "Enterprise project".
 
-Diagrams are numbered D1 to D14 so that the plan can assign them; the numbers do not appear on the site.
+Diagrams are numbered D1 to D15 so that the plan can assign them; the numbers do not appear on the site.
 
 ## Home
 
@@ -19,7 +19,7 @@ Diagrams are numbered D1 to D14 so that the plan can assign them; the numbers do
   install it, understand it, see it on a project.
 - **Reader:** a technical lead or developer who uses coding agents and has not heard of FilierAI.
 - **Content:**
-  1. Hero: the name, a one-sentence value proposition, two actions ("Get started" to the quickstart, "How it
+  1. Hero: the name, a one-sentence value proposition, two actions ("Get started" to the Quickstart section, "How it
      works" to the quality cycle), the documented version.
   2. The problem, in three short statements written from the plugin's README and the principles: what a coding
      agent cannot know about a project unless the project records it.
@@ -35,6 +35,64 @@ Diagrams are numbered D1 to D14 so that the plan can assign them; the numbers do
 - **Diagram:** D1, the quality cycle in its simplest form (five boxes in a loop), shared with the quality-cycle
   page.
 - **Limits:** no customer names, no numbers that were not measured and published, no feature outside the release.
+- **Layout:** two proposals are in [`mocks/`](mocks/), each with the list of the components it needs from the
+  site platform. Both carry the seven blocks above; they differ in what they lead with.
+
+## Quickstart
+
+The section shows the product at work before explaining it. Both pages are tutorials: numbered steps, each with
+the command or the request to type and the result to expect, on a project the reader can reproduce. They explain
+nothing at length: each step links to its concept and to its how-to page.
+
+### `quickstart/` · Choose your quickstart
+
+- **Purpose:** send the reader to one of the two paths, and say what both need.
+- **Reader:** someone who wants to try FilierAI now.
+- **Content:** the two paths side by side (the project, the time it takes, what you will have at the end); the
+  requirements common to both (Claude Code, Node, git); what to read after.
+
+### `quickstart/hello-world/` · Hello World: a new, very small project
+
+- **Purpose:** the essential steps and the everyday activities, on the smallest project that still shows the
+  whole cycle.
+- **Reader:** a developer alone, or anyone evaluating the product in an hour.
+- **Content:**
+  1. What you will have at the end: a project with its `filierai/` folder and one change closed.
+  2. Create the project: an empty repository with a few lines of code.
+  3. Install FilierAI and check the installation with the doctor.
+  4. Set up: the interview, with most branches skipped; approve the phase; read what was written.
+  5. Start the line and give it one small task.
+  6. Follow the task: what the supervisor does alone, where it stops, what you confirm.
+  7. Read the verdict and close the change.
+  8. Record a friction, to see the loop return to you.
+  9. Where to go next: the concepts behind each step, and the small-project use case.
+- **Diagram:** D14, the steps on one line, with who acts at each (flowchart).
+- **Source:** an end-to-end run of the documented release on a new project. The page is written from that run:
+  every command, output and file on the page comes from it. Until the run exists the page is not written.
+
+### `quickstart/brownfield/` · Brownfield: an existing enterprise project
+
+- **Purpose:** bring FilierAI into a project that already has code, conventions, a pipeline and several owners.
+- **Reader:** a technical lead or a platform team.
+- **Content:**
+  1. What you will have at the end, and what stays as it was: the code is not rewritten to fit the tool.
+  2. The project: the brownfield reference project, written without FilierAI, with what it already has.
+  3. Install for the whole team: FilierAI and its dependencies pinned in the project's own marketplace; the
+     doctor on a member's machine.
+  4. Set up on existing code: the interview answered from what the project already does; decisions recorded with
+     their real authors; patterns that point to the existing code as their canonical reference; the role map
+     with areas and owners.
+  5. Bring in what exists: the checks map built from the commands the pipeline already runs, and reviewers from
+     the domain plugins.
+  6. Adopt in phases: which phase to approve first, and what to leave for later.
+  7. The first change: a task that touches two areas, on the line, to its close.
+  8. What the documented release does not do on an existing codebase, stated plainly.
+  9. Where to go next: the enterprise use case, sharing with a team, the reference.
+- **Diagram:** D15, the adoption in phases: what exists, what the setup records, what the first change checks
+  (flowchart).
+- **Source:** the brownfield reference project, a project of its own written without FilierAI. Until it exists
+  the page is not written; steps 4 to 8 are confirmed against the documented release on that project, and a step
+  the release cannot carry out leaves the page.
 
 ## Concepts
 
@@ -208,14 +266,6 @@ Every page here shows the documented version and ends with "Where to go next".
 - **Content:** as the current page: how to run it, what it checks, the outcomes, next steps. The full list of
   checks moves to `reference/cli/doctor/` and leaves a summary.
 
-### `manual/quickstart/` · Your first project with FilierAI
-
-- **Purpose:** the shortest path from nothing to one closed change, on a project the reader can clone.
-- **Reader:** a new user with Claude Code installed.
-- **Content:** what you will have at the end; install; doctor; set up the reference project with a short
-  interview; start the line; give it one small task; read the verdict; close. Each step has its expected result.
-- **Diagram:** D14, the quickstart's steps on one line (flowchart).
-
 ### `manual/setup/` · Set up a project
 
 - **Content:** as the current page: starting the skill, the interview, phases and approval, running without a
@@ -346,7 +396,8 @@ Every reference page shows the documented version. Every item on a page has the 
 | D11 | The small setup | Flowchart | `use-cases/small-project/` |
 | D12 | Areas, owners and selected checks | Block | `use-cases/enterprise-project/` |
 | D13 | One change from request to merge | Sequence | `use-cases/one-change/` |
-| D14 | The quickstart's steps | Flowchart | `manual/quickstart/` |
+| D14 | The Hello World quickstart's steps | Flowchart | `quickstart/hello-world/` |
+| D15 | The adoption of an existing project in phases | Flowchart | `quickstart/brownfield/` |
 
 ## Work packages
 
@@ -356,9 +407,11 @@ The pages can be written in parallel in these packages; each lists what it needs
 |---|---|---|
 | A. Move | The ten wave-0 pages, both languages | The migration plan's phase 1 |
 | B. Core concepts | why, quality cycle, who decides, suite, glossary; D1 to D4 | Nothing; the glossary fixes the terms for the others |
-| C. Home | The home page | B, for the value proposition and D1 |
-| D. The line | `concepts/line/`, `manual/line/`, the quickstart, stations, hooks, `cli/line`, line configuration, line state; D7, D8, D14 | B's glossary |
+| C. Home | The home page | B, for the value proposition and D1; the platform's new components |
+| D. The line | `concepts/line/`, `manual/line/`, stations, hooks, `cli/line`, line configuration, line state; D7, D8 | B's glossary |
 | E. Reference completion | Overview, skills, commit trailers, compatibility | A |
 | F. Setup and model | interview, harness model, frictions, principles; D5, D6, D9 | B |
 | G. Use cases | The four use-case pages; D10 to D13 | B, D |
 | H. Team and troubleshooting | `manual/team/`, `manual/troubleshooting/` | A, E |
+| I. Quickstart | The section's index and Hello World; D14 | The end-to-end run on a new project |
+| J. Brownfield | The brownfield quickstart; D15 | The brownfield reference project |

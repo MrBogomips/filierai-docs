@@ -49,12 +49,13 @@ Pages of the new structure with no page to start from:
 - the line: `manual/line/`, `reference/stations/`, `reference/hooks/`, `reference/cli/line/`,
   `reference/line-configuration/`, `reference/line-state/`;
 - `reference/skills/`, `reference/commit-trailers/`, `reference/compatibility/`, `reference/`;
-- `manual/quickstart/`, `manual/team/`, `manual/troubleshooting/`.
+- the Quickstart section;
+- `manual/team/`, `manual/troubleshooting/`.
 
 ## URLs
 
-The table assumes the recommended option of the migration plan: the site moves from
-`https://mrbogomips.github.io/filierai/` to `https://mrbogomips.github.io/filierai-site/`. Paths are relative to
+The site moves from `https://mrbogomips.github.io/filierai/` to `https://mrbogomips.github.io/filierai-docs/`,
+as the migration plan explains. Paths are relative to
 each base; every row also holds with `it/` in front of both paths.
 
 | Current path | New path |

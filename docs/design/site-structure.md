@@ -8,12 +8,13 @@ in the [page map](page-map.md); how the site moves here is in the [migration pla
 
 ## What the site is for
 
-The current site is a set of nine reference pages written while the plugin was built. The new site has three jobs,
+The current site is a set of nine reference pages written while the plugin was built. The new site has four jobs,
 one per section:
 
 | Section | Job | Reader |
 |---|---|---|
 | Home | Say in one screen what FilierAI is, whom it is for and what to do next | Someone who has never heard of it: a technical lead or a developer who works with coding agents |
+| Quickstart | Show, step by step, how to install and configure FilierAI and do the first work with it, on two projects: a very small new one and an existing enterprise one | Someone who wants to try it before reading about it |
 | Concepts | Explain the philosophy of the product: the problem, the quality cycle, who decides what, and how it applies to a small project and to an enterprise one | Someone deciding whether to adopt it, or a new team member who needs the mental model before the commands |
 | Manual | The operations manual: install, set up, run, and the reference of every skill, station, hook, command and file | Someone using the product, often in the middle of a task |
 
@@ -30,20 +31,23 @@ one per section:
    state, an exchange, a structure), never decoration.
 5. **Two sizes, one product.** Wherever the answer differs between a small project and an enterprise one, the page
    says so in a section of its own, with the same two labels everywhere: "Small project" and "Enterprise project".
-6. **Everything within the site platform.** Pages use what the platform offers today: the splash template with a
-   hero, Starlight's sidebar groups, callouts, numbered figures, code listings and Mermaid diagrams. What the
-   platform lacks is listed under [Platform limits](#platform-limits) and is not worked around here.
+6. **Everything within the site platform.** Pages use what the platform offers: the splash template with a hero,
+   Starlight's sidebar groups, callouts, numbered figures, code listings and Mermaid diagrams. What the platform
+   lacks is listed under [Platform limits](#platform-limits); the home page's new components are built in the
+   platform, never here.
 
 ## Navigation
 
-The header carries four links, through the platform's `navigation` option: **Concepts**, **Use cases**,
-**Manual**, **Reference**. Use cases belong to the conceptual section and Reference to the manual; they get a link
+The header carries five links, through the platform's `navigation` option: **Quickstart**, **Concepts**,
+**Use cases**, **Manual**, **Reference**; in Italian "Quickstart", "Concetti", "Casi d'uso", "Manuale",
+"Riferimento". Use cases belong to the conceptual section and Reference to the manual; they get a link
 of their own because they are the two destinations readers return to.
 
 The sidebar has these groups, in this order:
 
 | Sidebar group | URL prefix | Section |
 |---|---|---|
+| Quickstart | `quickstart/` | Quickstart |
 | Concepts | `concepts/` | Concepts |
 | Use cases | `use-cases/` | Concepts |
 | Reference cases | `cases/` | Concepts |
@@ -70,7 +74,15 @@ the last column.
 
 | Path | Page | Kind | Wave | Notes |
 |---|---|---|---|---|
-| `/` | FilierAI home | splash | 1 | Replaces the current overview. See the open choice on the home page's components |
+| `/` | FilierAI home | splash | 1 | Replaces the current overview. Its layout is chosen between the two [mock-ups](mocks/) and needs new components in the site platform |
+
+### Quickstart
+
+| Path | Page | Kind | Main source | Wave |
+|---|---|---|---|---|
+| `quickstart/` | Choose your quickstart | tutorial | the two pages below | 1 |
+| `quickstart/hello-world/` | Hello World: a new, very small project | tutorial | an end-to-end run of the documented release on a new project | 1, after that run |
+| `quickstart/brownfield/` | Brownfield: an existing enterprise project | tutorial | the brownfield reference project | Later: when the brownfield reference project exists |
 
 ### Concepts
 
@@ -104,7 +116,6 @@ the last column.
 |---|---|---|---|---|
 | `manual/install/` | Install FilierAI in Claude Code | how-to | plugin README, `.claude-plugin/plugin.json` | 0 |
 | `manual/doctor/` | Check the installation with the doctor | how-to | `skills/doctor/`, `project/doctor.mjs` | 0 |
-| `manual/quickstart/` | Your first project with FilierAI | tutorial | reference case V1 | 1 |
 | `manual/setup/` | Set up a project | how-to | `skills/setup/` | 0 |
 | `manual/line/` | Move a task along the line | how-to | `skills/line/`, `docs/design/line-single-task.md` | 1 |
 | `manual/close/` | Close a change | how-to | `skills/close/` | 0 |
@@ -136,9 +147,9 @@ The plugin has no slash commands of its own: people start its skills (`/filierai
 `filierai` command. The reference is therefore organized around five skills, five stations, two hooks, three
 command groups, the formats of the `filierai/` folder and of the line, and the commit trailers.
 
-Totals: 38 pages in each language (1 home, 10 concepts, 4 use cases, 1 reference case, 9 manual, 13 reference),
-without the two pages marked "Later" for lack of a source and without further reference cases. Wave 0 covers 10,
-wave 1 covers 17, wave 2 covers 11.
+Totals: 39 pages in each language (1 home, 2 quickstart, 10 concepts, 4 use cases, 1 reference case, 8 manual,
+13 reference), without the three pages marked "Later" and without further reference cases. Wave 0 covers 10,
+wave 1 covers 18, wave 2 covers 11.
 
 ## Rules for each kind of page
 
@@ -158,11 +169,11 @@ names in the tables above are working labels: each page's final title is written
 ## Diagrams
 
 Diagrams are Mermaid blocks, rendered by the platform at build time, each with an `accTitle` and a caption. The
-outline names fourteen. Their kinds:
+outline names fifteen. Their kinds:
 
 | Kind | Used for |
 |---|---|
-| Flowchart | The quality cycle; the interview over the taxonomy; the choice of a starting point; how `close` selects checks |
+| Flowchart | The quality cycle; the interview over the taxonomy; the choice of a starting point; the steps of each quickstart |
 | State diagram | The path of a task on the line |
 | Sequence diagram | One change from request to merge; a friction from commit to signal |
 | Block or class diagram | The suite and its one-way dependencies; the model of the `filierai/` folder; who holds which responsibility |
@@ -182,23 +193,30 @@ What the site platform does not offer today, and what this design does about it:
 
 | Missing | Effect | In this design |
 |---|---|---|
-| Feature cards, call-to-action sections and other landing components | The home page can use the hero (title, tagline, actions, image) and plain content below it | The home is designed to work with the hero and plain sections. Richer components are an open choice: they would be built in the platform, not here |
+| Feature cards, call-to-action sections and other landing components | The home page can use the hero (title, tagline, actions, image) and plain content below it | The home gets new components, built in the platform after one of the two [mock-ups](mocks/) is chosen. The mock-ups list the components each needs |
 | A page type for use cases or case studies | Use cases are ordinary pages | The fixed sections above give them a common shape |
 | Versioned documentation | One version at a time | The site documents the latest release, as today |
 | A path other than the repository's name | The public URL follows the repository's name | See the migration plan |
 
+## Decided in review
+
+- The section names: "Quickstart", "Concepts", "Use cases", "Manual" and "Reference"; in Italian "Quickstart",
+  "Concetti", "Casi d'uso", "Manuale" and "Riferimento".
+- A Quickstart section with two paths: a new, very small project and an existing enterprise one.
+- The home page gets landing components, to be built in the site platform after two mock-ups are evaluated.
+- The current pages move first; the new pages are written after.
+- The documented version is pinned in a file and moved by a pull request at each release of the plugin.
+- The repository is `MrBogomips/filierai-docs` and the site's address follows it.
+
 ## Open choices
 
-1. **Section names.** "Concepts", "Use cases", "Manual" and "Reference" in English; "Concetti", "Casi d'uso",
-   "Manuale" and "Riferimento" in Italian. The current site uses "Guides" and "Reference".
-2. **Home page components.** Launch with the hero and plain sections (recommended, no dependency), or wait for
-   landing components in the platform.
-3. **One page per skill or one page for all five.** This design has one page with five uniform sections
+1. **The home page's layout.** One of the two [mock-ups](mocks/), or a mix of them.
+2. **One page per skill or one page for all five.** This design has one page with five uniform sections
    (recommended while each skill's reference is short); the how-to guides carry the detail of use.
-4. **The "not released yet" sentence.** Seven current pages say that the skills they describe are not released,
+3. **The "not released yet" sentence.** Seven current pages say that the skills they describe are not released,
    and the plugin's README says the same. The tag of the documented release contains the five skills, the stations
    and the hooks. Whether they count as released is the owner's call: it decides that sentence, the home's
    "Status" and what the home may present.
-5. **Use cases without a published scenario.** Adopting FilierAI on an existing codebase and on a system of several
-   services are natural use cases, but no published scenario backs them yet. This design leaves them out until one
-   does.
+4. **Use cases without a published scenario.** A system of several services is a natural use case, but no
+   published scenario backs it yet: this design leaves it out until one does. An existing codebase is covered by
+   the brownfield quickstart, once its reference project exists.

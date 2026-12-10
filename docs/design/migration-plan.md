@@ -9,45 +9,39 @@ and its redirects, the registration on the site platform, the build and CI here,
 
 ### The constraint
 
-The site is at `https://mrbogomips.github.io/filierai/` because GitHub Pages serves a repository's site at
+The current site is at `https://mrbogomips.github.io/filierai/` because GitHub Pages serves a repository's site at
 `/<repository>/`, and the repository is `filierai`. Two facts follow:
 
-- a site published from `MrBogomips/filierai-site` is served at `/filierai-site/`. No setting changes that short
+- a site published from another repository is served under that repository's name. No setting changes that short
   of a custom domain;
 - the site platform addresses a site the same way, by its repository's name, and its build refuses a site
   registered otherwise.
 
-So moving the site to this repository moves its URL, unless one of the options below is taken.
+So moving the site out of the plugin's repository moves its URL.
 
-### Options
+### The decision
 
-| | Option | Public URL | What it costs |
-|---|---|---|---|
-| A | Publish from this repository under its name, and redirect the old URLs | `/filierai-site/` | Eighteen redirects, served from outside this repository (below). The product's address carries "-site" |
-| B | Rename this repository before it is registered, to the name wanted in the URL (`filierai-docs`, for example), then as A | `/<new name>/` | As A, plus the rename now. The name `filierai` itself stays taken by the plugin |
-| C | Swap the names: the plugin's repository becomes `filierai-plugin`, this one becomes `filierai` | `/filierai/`, unchanged | No redirects. But the marketplace entry, the manifest, the hub and every clone point to `MrBogomips/filierai` as the plugin; GitHub stops redirecting the old name as soon as this repository takes it, so old links to the plugin's code would open the site's repository |
-| D | Keep the sources here and let the plugin's repository keep publishing them | `/filierai/`, unchanged | The plugin's repository keeps a publishing workflow, and the registry keeps naming it as the site's repository, so the platform's update of the site's packages would go to the wrong repository. The site would not really have left |
-| E | A custom domain | A new domain | Every site of the platform is on the same address today; it would be a decision for the platform first |
+The repository is named `MrBogomips/filierai-docs`, and the site is published from it at
+`https://mrbogomips.github.io/filierai-docs/`. The old URLs redirect to the new ones.
 
-**Recommended: A**, with the question in B asked once before registration, because the repository's name becomes
-the public address and is hard to change after launch. A needs no change to the platform's rules, matches how
-every other site of the platform is addressed, and the cost is small today: the site is young, and the known
-links to it are in the plugin's README and manifest, in one article of the root site and in the registry.
+The options that were set aside:
 
-### Redirects from the old URL (options A and B)
+| Option | Why not |
+|---|---|
+| Swap the names: the plugin's repository becomes `filierai-plugin`, this one becomes `filierai` | The URL would stay, but the marketplace entry, the manifest, the hub and every clone point to `MrBogomips/filierai` as the plugin; GitHub stops redirecting the old name as soon as another repository takes it, so old links to the plugin's code would open the site's repository |
+| Keep the sources here and let the plugin's repository keep publishing them | The URL would stay, but the plugin's repository would keep a publishing workflow and the platform would keep addressing it as the site's repository: the site would not really have left |
+| A custom domain | Every site of the platform is on the same address today; it would be a decision for the platform first |
+
+### Redirects from the old URL
 
 Once `site/` leaves the plugin's repository and its Pages site is unpublished, nothing answers under `/filierai/`.
-The old URLs can be answered in two ways:
+The root site answers the old URLs: a user site serves any path that no project site claims, and the root site
+already has the platform's redirect map (`redirects.json`), whose values may be absolute URLs. Eighteen entries
+`filierai/...` there produce the stubs, each with an immediate refresh and a canonical link to the new page.
 
-1. **By the root site (recommended).** A user site serves any path that no project site claims. The root site
-   already has the platform's redirect map (`redirects.json`), whose values may be absolute URLs: eighteen entries
-   `filierai/...` there produce the stubs, each with an immediate refresh and a canonical link to the new page.
-   To verify before relying on it: that the root site does answer under `/filierai/` once the plugin's Pages site
-   is unpublished, and that the platform's build accepts redirect keys under a path that used to belong to another
-   site.
-2. **By the plugin's repository (fallback).** It keeps a Pages deployment of eighteen static stub pages and
-   nothing else: no platform packages, no build. It works with certainty, and leaves a residue in the plugin's
-   repository.
+One point is verified before the old site is unpublished: that the root site does answer under `/filierai/` once
+the plugin's Pages site is gone. If it does not, the fallback is a Pages deployment of eighteen static stub pages
+left in the plugin's repository, with no platform packages and no build.
 
 The redirects stay for at least a year. The list is in the [page map](page-map.md#urls).
 
@@ -68,8 +62,9 @@ marked "here" belong to this repository.
 
 ### Phase 0: decisions
 
-1. (owner) Choose the URL option and, with A or B, the repository's final name.
+1. (owner) Choose the URL and the repository's final name. Done: `MrBogomips/filierai-docs`.
 2. (owner) Approve the site structure, or amend it.
+3. (owner) Choose the home page's layout between the two [mock-ups](mocks/).
 
 ### Phase 1: registration on the site platform
 
@@ -144,7 +139,7 @@ Then:
 ### Phase 5: redirects
 
 1. (root) Add the eighteen entries to the root site's `redirects.json` and publish; or (plugin) publish the stub
-   pages, if the fallback is used.
+   pages, if the fallback is needed.
 2. (here) Check each old URL: it answers, and lands on the right page.
 
 Steps 6 of phase 4 and 1 of phase 5 are done together, so that the old URLs are unanswered for minutes, not days.
@@ -152,7 +147,9 @@ Steps 6 of phase 4 and 1 of phase 5 are done together, so that the old URLs are 
 ### Phase 6: content
 
 The waves 1 and 2 of the [site structure](site-structure.md), in the work packages of the
-[content outline](content-outline.md). They do not depend on phases 4 and 5 and can start as soon as phase 3 is
+[content outline](content-outline.md). Three of them wait for work outside this repository: the home page for
+the platform's new components, the Hello World quickstart for an end-to-end run on a new project, and the
+brownfield quickstart for its reference project. They do not depend on phases 4 and 5 and can start as soon as phase 3 is
 done; the core concept pages can be drafted before it, since they need no build to be written.
 
 ## Version source
@@ -200,7 +197,4 @@ goes: in this repository every change concerns the site.
 
 ## Open choices
 
-1. The URL option, and with A or B the repository's name.
-2. Who serves the redirects: the root site or the plugin's repository.
-3. The version pin updated by pull request, as proposed, or the site rebuilt automatically at each plugin release.
-4. How long the redirects stay.
+1. How long the redirects stay: this plan says at least a year.
