@@ -11,6 +11,12 @@
 <link rel="stylesheet" href="mock.css">
 <style>
 .hero .wrap { gap: 32px 48px; }
+/* The display headline of the blog: light text, the key words black and in the site's inks */
+.hero h1.display { font-weight: 200; }
+.hero h1.display b { font-weight: 900; }
+.hero h1.display .k1 { color: var(--ink-1-text); }
+.hero h1.display .k2 { color: var(--ink-2-text); }
+.hero h1.display .k3 { color: var(--ink-3-text); }
 @media (min-width: 60rem) { .hero .wrap { grid-template-columns: 1fr 1fr; } }
 .cycle { width: 100%; color: var(--color-text); }
 .cycle .arc { fill: none; stroke-width: 6; }
@@ -91,7 +97,7 @@
   <section class="hero">
     <div class="wrap">
       <div>
-        <h1>Agentic coding you can <mark>see, steer and speed up</mark></h1>
+        <h1 class="display">Agentic coding you can <b class="k3">see</b>, <b class="k2">steer</b> and <b class="k1">speed&nbsp;up</b>.</h1>
         <p class="tagline">FilierAI sets up the workflow around your coding agents: every task visible, the routine automated, the risk weighed before the work starts. It fits into your project and builds on the suite's domain plugins.</p>
         <div class="actions">
           <a class="button primary" href="#">Get started</a>

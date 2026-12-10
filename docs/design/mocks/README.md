@@ -33,7 +33,7 @@ The first review chose A and asked for three changes, which the second version o
   enterprise) by its state (new, existing). Two corners are the quickstarts, Hello World and Brownfield; the other
   two lead to the use cases.
 - **A value proposition that sells.** The hero says what the reader gains: agentic coding they can see, steer and
-  speed up. Four blocks state it: visibility, automation, throughput, risk in mind. A section of its own presents
+  speed up, in the blog's headline pattern: light text, the three verbs in black weight and in the site's inks. Four blocks state it: visibility, automation, throughput, risk in mind. A section of its own presents
   continuous improvement as a ratchet: measure, assess, evaluate, choose, and no step back.
 
 What each claim rests on in the product, so that the final copy stays true to the release:
@@ -68,6 +68,7 @@ column. Both proposals need more.
 |---|---|---|---|
 | Wide landing layout | The home page's sections as wide as the page, not as a text column; sections separated by a hairline, with the heading's glyph | yes | yes |
 | Hero with a slot | The hero's second column holding something other than a picture: a diagram or a code panel, in equal columns | yes, the cycle diagram | yes, a code panel |
+| Display headline in the hero | The blog's headline pattern on a documentation home: light text with the key words in black weight and in the site's inks. Today the documentation hero has one weight and one colour | yes | no |
 | Hero note | A line under the actions for the documented version and the licence | yes | yes |
 | Cycle diagram | The quality cycle as a drawing in the site's inks, legible in both themes. Hand-drawn in the mock-up; on the site either a picture component that takes inline drawings or a diagram of the platform's own | yes | no |
 | Feature blocks | A grid of two to four blocks, each with a label, a heading and text, under a rule in one of the site's inks | yes: what changes, the ratchet's four verbs, the suite | no |
@@ -79,7 +80,7 @@ column. Both proposals need more.
 | Call-to-action band | A closing block with a heading, a note and two actions | yes, with a code panel beside | yes, as a bordered band |
 | Code panel with a title | The platform's code block with a title bar, usable outside a content page | yes, in the closing block | yes, in the hero |
 
-The second version of A needs eleven components. The wide layout, the hero with a slot and the cycle diagram are
+The second version of A needs twelve components. The wide layout, the hero with a slot and the cycle diagram are
 the larger part of the work; feature blocks, the step rail, the statement with blocks and the quadrant are
 variations of one grid.
 
