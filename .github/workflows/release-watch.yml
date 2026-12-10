@@ -1,0 +1,60 @@
+name: Release watch
+
+# Compares the pinned release (src/data/release.json) with the latest release tag of the plugin's repository and,
+# when a newer one exists, opens a pull request that moves the pin. That pull request is where the pages are
+# brought up to the new release: a release of the plugin never republishes the site by itself.
+#
+# Opening the pull request needs the repository setting "Allow GitHub Actions to create and approve pull
+# requests". Without it the run fails at that step and names the release to pin by hand.
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  watch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Find the plugin's latest release tag
+        id: latest
+        run: |
+          repository=$(jq -r .repository src/data/release.json)
+          pinned=$(jq -r .tag src/data/release.json)
+          latest=$(git ls-remote --tags --refs --sort=-v:refname "https://github.com/${repository}" 'filierai--v*' \
+            | head -n 1 | sed 's|.*refs/tags/||')
+          if [ -z "$latest" ]; then echo "No release tag found in ${repository}" >&2; exit 1; fi
+          echo "Pinned: ${pinned}. Latest: ${latest}."
+          echo "pinned=${pinned}" >> "$GITHUB_OUTPUT"
+          echo "latest=${latest}" >> "$GITHUB_OUTPUT"
+
+      - name: Open the pull request that moves the pin
+        if: steps.latest.outputs.latest != steps.latest.outputs.pinned
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LATEST: ${{ steps.latest.outputs.latest }}
+        run: |
+          version="${LATEST#filierai--v}"
+          branch="feature/document-${version}"
+          if git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
+            echo "The branch ${branch} exists already: nothing to do."
+            exit 0
+          fi
+          jq --arg version "$version" --arg tag "$LATEST" '.version = $version | .tag = $tag' \
+            src/data/release.json > release.json.new
+          mv release.json.new src/data/release.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -am "docs(release): document FilierAI ${version}"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "docs(release): document FilierAI ${version}" \
+            --body "The plugin's latest release is ${LATEST}. This pull request moves the pin of the documented release. Before merging, bring the how-to and reference pages up to what the release ships."
