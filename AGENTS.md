@@ -8,10 +8,9 @@ This file holds the rules for every agent working in this repository. `CLAUDE.md
 
 ## State of the repository
 
-The site's sources are here, moved from `site/` of `MrBogomips/filierai`. The site is published from this
-repository at `https://mrbogomips.github.io/filierai-docs/` once its entry in the site platform's registry names
-this repository; until then the published site is the old one, and the build here fails on the site's address.
-The steps and their order are in `docs/design/migration-plan.md`.
+The site's sources are here, moved from `site/` of `MrBogomips/filierai`, and the site is published from this
+repository at `https://mrbogomips.github.io/filierai-docs/`. What is left of the move is in
+`docs/design/migration-plan.md`.
 
 ## Layout
 
