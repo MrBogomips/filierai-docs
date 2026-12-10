@@ -11,8 +11,8 @@ const page = (label, it, slug) => ({ label, translations: { it }, slug });
 
 export default defineSiteConfig("filierai", {
   valueProposition: {
-    en: "the engineering harness of your project",
-    it: "l'harness di ingegneria del tuo progetto",
+    en: "agentic coding you can see, steer and speed up",
+    it: "coding agentico da vedere, guidare e accelerare",
   },
   // The header's links: a section enters the row with its first page.
   navigation: {
