@@ -10,25 +10,63 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;400;600;800;900&family=Spline+Sans+Mono:wght@400;700&display=swap">
 <link rel="stylesheet" href="mock.css">
 <style>
-.cycle { width: 100%; max-width: 460px; justify-self: center; color: var(--color-text); }
-.cycle text { fill: var(--color-text); font: 600 14.4px var(--font-sans); }
-.cycle .what { fill: var(--color-muted); font: 400 12px var(--font-mono); }
-.cycle .ring { fill: none; stroke: var(--color-line); stroke-width: 1.5; }
-.cycle .arrow { fill: var(--color-muted); }
-.cycle .centre { fill: var(--color-muted); font: 400 12px var(--font-mono); text-transform: uppercase; }
-.numeral { display: block; margin-bottom: 8px; color: var(--ink-1-text); font: 800 var(--size-400)/1 var(--font-mono); }
-.steps { counter-reset: step; display: grid; gap: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--color-text); }
+.hero .wrap { gap: 32px 48px; }
+@media (min-width: 60rem) { .hero .wrap { grid-template-columns: 1fr 1fr; } }
+.cycle { width: 100%; color: var(--color-text); }
+.cycle .arc { fill: none; stroke-width: 6; }
+.cycle .head { stroke: none; }
+.cycle .i1 { stroke: var(--ink-1-fill); fill: var(--ink-1-fill); }
+.cycle .i2 { stroke: var(--ink-2-fill); fill: var(--ink-2-fill); }
+.cycle .i3 { stroke: var(--ink-3-fill); fill: var(--ink-3-fill); }
+.cycle .arc.i1, .cycle .arc.i2, .cycle .arc.i3 { fill: none; }
+.cycle .node { fill: var(--color-ground); stroke: var(--color-text); stroke-width: 1.5; }
+.cycle .num { fill: var(--color-text); font: 800 24px var(--font-mono); }
+.cycle .name { fill: var(--color-text); font: 800 30px var(--font-sans); }
+.cycle .what { fill: var(--color-body); font: 400 16px var(--font-sans); }
+.cycle .file { fill: var(--color-muted); font: 400 17px var(--font-mono); }
+.cycle .inner { fill: none; stroke: var(--color-line); stroke-width: 1.5; }
+.cycle .who { fill: var(--color-text); font: 800 28px var(--font-sans); }
+.cycle .ratchet { fill: none; stroke: var(--ink-1-fill); stroke-width: 3; }
+.cycle .turn { fill: var(--color-muted); font: 800 13px var(--font-mono); text-transform: uppercase; }
+
+.steps { counter-reset: step; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--color-text); }
 .steps li { counter-increment: step; padding: 24px 24px 24px 0; border-bottom: 1px solid var(--color-line); }
-.steps li::before { content: "0" counter(step); display: block; margin-bottom: 12px; color: var(--color-muted); font: 800 var(--size-100) var(--font-mono); }
+.steps li::before { content: counter(step); display: block; margin-bottom: 12px; color: var(--ink-1-text); font: 800 var(--size-400)/1 var(--font-mono); }
 .steps h3 { margin-bottom: 8px; }
 .steps .skill { display: inline-block; margin-top: 12px; padding: .05em 4px; border-radius: 2px; background: var(--color-surface); color: var(--color-text); }
+
+.ratchet-row { display: grid; gap: 32px 48px; align-items: start; margin-top: 24px; }
+@media (min-width: 60rem) { .ratchet-row { grid-template-columns: 4fr 8fr; } }
+.claim { color: var(--color-text); font-size: var(--size-300); font-weight: 600; line-height: 1.3; }
+.claim + p { margin-top: 16px; }
+.loop { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.loop li { padding-top: 16px; border-top: 3px solid var(--ink-1-fill); }
+.loop li:nth-child(2) { border-top-color: var(--ink-2-fill); }
+.loop li:nth-child(3) { border-top-color: var(--ink-3-fill); }
+.loop li:nth-child(4) { border-top-color: var(--color-text); }
+
+.quadrant { display: grid; gap: 16px; }
+.quadrant .axis { display: none; }
+@media (min-width: 50rem) {
+  .quadrant { grid-template-columns: 48px 1fr 1fr; grid-template-rows: auto 1fr 1fr; }
+  .quadrant .axis { display: flex; align-items: center; justify-content: center; color: var(--color-text); font: 800 var(--size-100) var(--font-mono); text-transform: uppercase; }
+  .quadrant .axis.col { padding-bottom: 8px; border-bottom: 1px solid var(--color-text); }
+  .quadrant .axis.row { writing-mode: vertical-rl; transform: rotate(180deg); padding-left: 8px; border-left: 1px solid var(--color-text); }
+  .quadrant .axis small { margin-inline-end: 8px; color: var(--color-muted); font: inherit; font-weight: 400; }
+}
+.quadrant .card { display: flex; flex-direction: column; min-height: 200px; border-top: 3px solid var(--ink-2-fill); }
+.quadrant .card.quick { border-top-color: var(--ink-1-fill); }
+.quadrant .card .go { margin-top: auto; padding-top: 16px; }
+.quadrant .kind { align-self: flex-start; margin-bottom: 12px; padding: 0 8px; border: 1px solid var(--color-line); border-radius: 2px; color: var(--color-muted); font: 400 var(--size-100)/1.75 var(--font-mono); }
+.quadrant .card.quick .kind { border-color: var(--color-text); color: var(--color-text); }
+
 .start { display: grid; gap: 32px 48px; align-items: start; }
 @media (min-width: 60rem) { .start { grid-template-columns: 5fr 7fr; } }
-.status { color: var(--color-muted); font-size: var(--size-100); }
+.status { margin-top: 16px; color: var(--color-muted); font-size: var(--size-100); }
 </style>
 </head>
 <body>
-<p class="mock-note"><strong>Mock-up A: the idea first</strong> · A proposal for the home page, to compare with the other one. The copy is a placeholder and every link is inert. <a href="README.md">What each proposal needs</a></p>
+<p class="mock-note"><strong>Mock-up A, second version</strong> · The chosen direction, revised after the first review. The copy is a placeholder and every link is inert. <a href="README.md">What each proposal needs</a></p>
 
 <header class="header">
   <div class="wrap">
@@ -49,48 +87,55 @@
 </header>
 
 <main>
+
   <section class="hero">
     <div class="wrap">
       <div>
-        <h1>Your project's decisions, <mark>where coding agents can read them</mark></h1>
-        <p class="tagline">FilierAI is a Claude Code plugin that builds and maintains the engineering harness of a software project: its decisions, the code that shows each rule, and the checks every change must pass.</p>
+        <h1>Agentic coding you can <mark>see, steer and speed up</mark></h1>
+        <p class="tagline">FilierAI sets up the workflow around your coding agents: every task visible, the routine automated, the risk weighed before the work starts. It fits into your project and builds on the suite's domain plugins.</p>
         <div class="actions">
           <a class="button primary" href="#">Get started</a>
           <a class="button" href="#">How it works</a>
         </div>
-        <p class="version">Documents FilierAI 0.1.0 · MIT · English and Italian</p>
+        <p class="version">A Claude Code plugin · documents FilierAI 0.1.0 · MIT</p>
       </div>
-      <svg class="cycle" viewBox="-70 0 500 340" role="img" aria-labelledby="cycle-title cycle-desc">
+      <svg class="cycle" viewBox="-90 0 780 540" role="img" aria-labelledby="cycle-title cycle-desc">
         <title id="cycle-title">The quality cycle</title>
-        <desc id="cycle-desc">Five steps in a loop: decide, point to the code, check, close, learn from frictions. The person stays at the centre.</desc>
-        <polygon class="ring" points="180,50 303.6,139.8 256.4,285.2 103.6,285.2 56.4,139.8"/><path class="arrow" d="M-6 -5L6 0L-6 5Z" transform="translate(241.8 94.9) rotate(36.0)"/><path class="arrow" d="M-6 -5L6 0L-6 5Z" transform="translate(280.0 212.5) rotate(108.0)"/><path class="arrow" d="M-6 -5L6 0L-6 5Z" transform="translate(180.0 285.2) rotate(180.0)"/><path class="arrow" d="M-6 -5L6 0L-6 5Z" transform="translate(80.0 212.5) rotate(-108.0)"/><path class="arrow" d="M-6 -5L6 0L-6 5Z" transform="translate(118.2 94.9) rotate(-36.0)"/><rect x="172" y="42" width="16" height="16" fill="var(--ink-1-fill)"/><text x="180" y="22" text-anchor="middle">Decide</text><text class="what" x="180" y="38" text-anchor="middle">decisions</text><rect x="295.6" y="131.8" width="16" height="16" fill="var(--ink-2-fill)"/><text x="322" y="136" text-anchor="start">Point</text><text class="what" x="322" y="152" text-anchor="start">patterns</text><rect x="248.39999999999998" y="277.2" width="16" height="16" fill="var(--ink-3-fill)"/><text x="274" y="300" text-anchor="start">Check</text><text class="what" x="274" y="316" text-anchor="start">checks map</text><rect x="95.6" y="277.2" width="16" height="16" fill="var(--ink-1-fill)"/><text x="86" y="300" text-anchor="end">Close</text><text class="what" x="86" y="316" text-anchor="end">closure report</text><rect x="48.4" y="131.8" width="16" height="16" fill="var(--ink-2-fill)"/><text x="38" y="136" text-anchor="end">Learn</text><text class="what" x="38" y="152" text-anchor="end">frictions</text>
-        <text class="centre" x="180" y="176" text-anchor="middle">the person</text>
-        <text class="centre" x="180" y="194" text-anchor="middle">decides</text>
+        <desc id="cycle-desc">Five steps in a loop around the person who decides: decide, point to the code, check, close, learn. Each turn adds checks and never removes them.</desc>
+        <circle class="inner" cx="300" cy="290" r="118"/>
+        <path class="arc i1" d="M339.5 104.2A190 190 0 0 1 459.3 186.5"/><path class="head i1" d="M-2 -11L14 0L-2 11Z" transform="translate(461.1 189.3) rotate(58.0)"/><path class="arc i2" d="M489.0 270.1A190 190 0 0 1 447.7 409.6"/><path class="head i2" d="M-2 -11L14 0L-2 11Z" transform="translate(445.5 412.1) rotate(130.0)"/><path class="arc i3" d="M377.3 463.6A190 190 0 0 1 231.9 467.4"/><path class="head i3" d="M-2 -11L14 0L-2 11Z" transform="translate(228.8 466.2) rotate(202.0)"/><path class="arc i1" d="M158.8 417.1A190 190 0 0 1 110.3 280.1"/><path class="head i1" d="M-2 -11L14 0L-2 11Z" transform="translate(110.5 276.7) rotate(274.0)"/><path class="arc i2" d="M135.5 195.0A190 190 0 0 1 250.8 106.5"/><path class="head i2" d="M-2 -11L14 0L-2 11Z" transform="translate(254.0 105.6) rotate(346.0)"/>
+        <rect class="head i1" x="282.0" y="82.0" width="48" height="48"/><rect class="node" x="276.0" y="76.0" width="48" height="48"/><text class="num" x="300.0" y="108.0" text-anchor="middle">1</text><text class="name" x="300" y="30" text-anchor="middle">Decide</text><text class="file" x="300" y="54" text-anchor="middle">decisions/</text><rect class="head i2" x="462.7" y="213.3" width="48" height="48"/><rect class="node" x="456.7" y="207.3" width="48" height="48"/><text class="num" x="480.7" y="239.3" text-anchor="middle">2</text><text class="name" x="528" y="222" text-anchor="start">Point</text><text class="file" x="528" y="248" text-anchor="start">patterns/</text><rect class="head i3" x="393.7" y="425.7" width="48" height="48"/><rect class="node" x="387.7" y="419.7" width="48" height="48"/><text class="num" x="411.7" y="451.7" text-anchor="middle">3</text><text class="name" x="456" y="474" text-anchor="start">Check</text><text class="file" x="456" y="500" text-anchor="start">checks.md</text><rect class="head i1" x="170.3" y="425.7" width="48" height="48"/><rect class="node" x="164.3" y="419.7" width="48" height="48"/><text class="num" x="188.3" y="451.7" text-anchor="middle">4</text><text class="name" x="144" y="474" text-anchor="end">Close</text><text class="file" x="144" y="500" text-anchor="end">closure report</text><rect class="head i2" x="101.3" y="213.3" width="48" height="48"/><rect class="node" x="95.3" y="207.3" width="48" height="48"/><text class="num" x="119.3" y="239.3" text-anchor="middle">5</text><text class="name" x="72" y="222" text-anchor="end">Learn</text><text class="file" x="72" y="248" text-anchor="end">commit trailers</text>
+        <text class="who" x="300" y="268" text-anchor="middle">The person</text>
+        <text class="who" x="300" y="300" text-anchor="middle">decides</text>
+        <path class="ratchet" d="M228 330L246 312L246 330L264 312L264 330L282 312L282 330L300 312L300 330L318 312L318 330L336 312L336 330L354 312L354 330L372 312L372 330"/>
+        <text class="turn" x="300" y="354" text-anchor="middle">turns one way</text>
       </svg>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <h2>What an agent cannot know</h2>
-      <p class="lede">A coding agent reads your code. It does not read what your team decided, unless the project records it.</p>
-      <div class="grid three">
-        <div><span class="numeral">1</span><h3>The decisions already taken</h3><p>Which architecture, which conventions, which exceptions, and who took each.</p></div>
-        <div><span class="numeral">2</span><h3>The code that shows the rule</h3><p>The one place in the project that does it the right way, by path, line and commit.</p></div>
-        <div><span class="numeral">3</span><h3>What a change must pass</h3><p>Which checks follow from what a change touches, and who must see what failed.</p></div>
+      <h2>What changes in your agentic coding</h2>
+      <p class="lede">A coding agent reads your code, not what your team decided. FilierAI builds the workflow that tells it, and shows you what it did with it.</p>
+      <div class="grid two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
+        <div class="block"><span class="label">Visibility</span><h3>See every task and every deviation</h3><p>Where each task stands, what was checked, what did not run, and where an agent left a rule.</p></div>
+        <div class="block ink-2"><span class="label">Automation</span><h3>Let the routine run</h3><p>From request to merge through five stations, stopping only where a person must act.</p></div>
+        <div class="block ink-3"><span class="label">Throughput</span><h3>Review what matters</h3><p>Checks chosen from what a change touches, and independent reviewers, keep human review sustainable.</p></div>
+        <div class="block"><span class="label">Risk in mind</span><h3>Process in proportion</h3><p>Each task gets the treatment its risk calls for. Structural changes always reach their owner.</p></div>
       </div>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <h2>How FilierAI works</h2>
-      <p class="lede">Four steps, each with a skill that runs it and files you can read in your repository.</p>
+      <h2>The quality cycle, step by step</h2>
+      <p class="lede">Five steps, each with a skill that runs it and files you can read in your repository.</p>
       <ol class="steps">
-        <li><h3>Record the decisions</h3><p>An interview over a tree of choices. Each answer keeps its author; each skipped branch keeps its reason.</p><code class="skill">/filierai:setup</code></li>
-        <li><h3>Point to the code</h3><p>Every rule names its canonical reference in your code, so that it can be verified.</p><code class="skill">filierai/patterns/</code></li>
-        <li><h3>Check each change</h3><p>The checks are chosen from what the change touches. A check that did not run is never green.</p><code class="skill">/filierai:close</code></li>
-        <li><h3>Report to a person</h3><p>Every deviation reaches someone who can decide. Nothing is resolved silently.</p><code class="skill">/filierai:friction</code></li>
+        <li><h3>Decide</h3><p>An interview over a tree of choices. Each answer keeps its author; each skipped branch keeps its reason.</p><code class="skill">/filierai:setup</code></li>
+        <li><h3>Point</h3><p>Every rule names its canonical reference in your code, so that it can be verified.</p><code class="skill">filierai/patterns/</code></li>
+        <li><h3>Check</h3><p>The checks follow from what the change touches. A check that did not run is never green.</p><code class="skill">/filierai:line</code></li>
+        <li><h3>Close</h3><p>Every deviation reaches someone who can decide. Nothing is resolved silently.</p><code class="skill">/filierai:close</code></li>
+        <li><h3>Learn</h3><p>An agent's departure from a rule is recorded, and comes back to you as a signal.</p><code class="skill">/filierai:friction</code></li>
       </ol>
       <a class="more" href="#">The quality cycle, in full</a>
     </div>
@@ -98,32 +143,48 @@
 
   <section class="section">
     <div class="wrap">
-      <h2>One product, two sizes</h2>
-      <p class="lede">The same cycle on a repository with one owner and on a project with many.</p>
-      <div class="grid two">
-        <div class="block ink-2">
-          <span class="label">Small project</span>
-          <h3>One repository, one or two people</h3>
-          <ul><li>A short interview: most branches are skipped.</li><li>A handful of decisions and a short checks map.</li><li>You hold every role.</li></ul>
-          <a class="more" href="#">FilierAI on a small project</a>
+      <h2>It turns one way, like a ratchet</h2>
+      <div class="ratchet-row">
+        <div>
+          <p class="claim">Your agentic setup gets better at every turn, and does not slip back.</p>
+          <p>Agents may add checks and never remove them. What was decided stays decided until a person changes it.</p>
+          <a class="more" href="#">How the harness learns</a>
         </div>
-        <div class="block ink-3">
-          <span class="label">Enterprise project</span>
-          <h3>Several areas, each with an owner</h3>
-          <ul><li>A role map sends each decision to its owner.</li><li>Structural decisions and independent reviewers.</li><li>The same versions pinned for the whole team.</li></ul>
-          <a class="more" href="#">FilierAI on an enterprise project</a>
-        </div>
+        <ol class="loop">
+          <li><span class="label">Measure</span><h3>Gather the signals</h3><p>Frictions by cause, and how much of the project's choices the interview covers.</p></li>
+          <li><span class="label">Assess</span><h3>Compare with the decisions</h3><p>Each change is closed against what the project decided.</p></li>
+          <li><span class="label">Evaluate</span><h3>Verify with evidence</h3><p>Reviewers run the proofs themselves and report what they found.</p></li>
+          <li><span class="label">Choose</span><h3>Decide what changes</h3><p>You revise a rule, record a decision, or leave things as they are.</p></li>
+        </ol>
       </div>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <h2>No method of its own</h2>
-      <p class="lede">FilierAI holds no engineering method. Each method comes from a domain plugin of the suite, and each of those works on its own.</p>
+      <h2>Start where you are</h2>
+      <p class="lede">Find your project by its size and its state. Two of the four corners are quickstarts you can reproduce.</p>
+      <div class="quadrant">
+        <span></span>
+        <span class="axis col"><small>State</small> New project</span>
+        <span class="axis col"><small>State</small> Existing project</span>
+        <span class="axis row"><small>Size</small> Small</span>
+        <a class="card quick" href="#"><span class="kind">Quickstart</span><span class="label">Small · new</span><h3>Hello World</h3><p>The essential steps and the everyday work with the tool, on the smallest project that shows the whole cycle.</p><span class="go">Start the Hello World</span></a>
+        <a class="card" href="#"><span class="kind">Use case</span><span class="label">Small · existing</span><h3>Add it to your repository</h3><p>A short interview that records what your code already does, a handful of decisions, a short checks map.</p><span class="go">FilierAI on a small project</span></a>
+        <span class="axis row"><small>Size</small> Enterprise</span>
+        <a class="card" href="#"><span class="kind">Use case</span><span class="label">Enterprise · new</span><h3>Begin with the harness in place</h3><p>Areas and owners from the first day: a role map, structural decisions, the same versions for the whole team.</p><span class="go">FilierAI on an enterprise project</span></a>
+        <a class="card quick" href="#"><span class="kind">Quickstart</span><span class="label">Enterprise · existing</span><h3>Brownfield</h3><p>A project that already has code, conventions, a pipeline and several owners. Adopt in phases, without rewriting.</p><span class="go">Start the brownfield quickstart</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Inside your project, on the suite's plugins</h2>
+      <p class="lede">FilierAI writes plain files in your repository and holds no engineering method of its own: each method comes from a domain plugin that also works alone.</p>
       <div class="grid three">
-        <div class="block"><span class="label">Required</span><h3>eng-skills</h3><p>Architecture, domain design, decision records, pipelines and documentation.</p></div>
-        <div class="block ink-2"><span class="label">When installed</span><h3>Further domain plugins</h3><p>User interfaces, security and operations.</p></div>
+        <div class="block"><span class="label">In your repository</span><h3>The <code>filierai/</code> folder</h3><p>Decisions, patterns, checks and roles as files you review like code, wired into your agents' instructions.</p></div>
+        <div class="block ink-2"><span class="label">Domain plugins</span><h3>eng-skills and more</h3><p>Architecture, domain design and documentation; user interfaces, security and operations when installed.</p></div>
         <div class="block ink-3"><span class="label">Shared</span><h3>The hub</h3><p>The suite's principles, its taxonomy of choices and its interface contract.</p></div>
       </div>
     </div>
@@ -136,14 +197,14 @@
         <p class="lede">Two commands install the plugin and its dependency. The quickstart takes it from there.</p>
         <div class="actions">
           <a class="button primary" href="#">Open the quickstart</a>
-          <a class="button" href="#">Read the manual</a>
+          <a class="button" href="#">Read the concepts</a>
         </div>
       </div>
       <div>
         <div class="code-title">Claude Code</div>
         <pre class="code"><span class="p">/plugin</span> marketplace add MrBogomips/claude-plugins
 <span class="p">/plugin</span> install filierai@mrbogomips</pre>
-        <p class="status" style="margin-top:16px">Early development. The site documents the latest release only.</p>
+        <p class="status">Early development. The site documents the latest release only.</p>
       </div>
     </div>
   </section>
