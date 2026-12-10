@@ -40,6 +40,17 @@ Nothing on the current site is dropped, except the list of pages in the overview
 One sentence does not move: "The skills this page describes are in development and not released yet", on seven
 pages. The documented release ships the five skills; each page keeps only the line with the documented version.
 
+## Pages to bring up to date in the move
+
+The plugin has changed since these pages were last written. They move in wave 0 like the others, and are corrected
+in the same step, against the release the site then documents:
+
+| Current page | Missing |
+|---|---|
+| `setup` | The setup writes `filierai/line.md` at the end of its first phase |
+| `project-folder` | `line.md` as a file of the folder, validated by `filierai project check` |
+| `commands` | `filierai --version` |
+
 ## What the current site lacks
 
 Pages of the new structure with no page to start from:

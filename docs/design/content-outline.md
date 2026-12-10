@@ -270,6 +270,8 @@ Every page here shows the documented version and ends with "Where to go next".
 
 - **Content:** as the current page: starting the skill, the interview, phases and approval, running without a
   person. Theory moves to `concepts/interview/`.
+- **To update in the move:** the setup writes `filierai/line.md` at the end of its first phase; the current page
+  does not say so.
 - **Sizes:** a short section for each: which phases a small project stops at; how an enterprise project splits
   the interview by area.
 
@@ -338,6 +340,7 @@ Every reference page shows the documented version. Every item on a page has the 
 
 - **Content:** the three groups; the options common to all (`--json`, `--root`, `--help`); exit codes; which
   commands only a person may run; requirements.
+- **To update in the move:** `filierai --version`, which the current page does not list.
 
 ### `reference/cli/project/`, `reference/cli/line/`, `reference/cli/doctor/`
 
@@ -353,6 +356,9 @@ Every reference page shows the documented version. Every item on a page has the 
 - **Content:** as the current page: rules common to all files, then the index, references, decisions, patterns,
   interviews, checks and roles, each with its fields in a table. Adds the folder's tree at the top and a link to
   the line's two pages.
+- **To update in the move:** `line.md` is part of the folder, written by the setup and validated by
+  `filierai project check`; the current page does not mention it. The file's keys stay on
+  `reference/line-configuration/`.
 
 ### `reference/line-configuration/` · The line's configuration
 
