@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mock-up B · FilierAI home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;400;600;800;900&family=Spline+Sans+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="mock.css">
+<style>
+.paths .card { border-top: 3px solid var(--ink-2-fill); }
+.paths .card + .card { border-top-color: var(--ink-3-fill); }
+.paths .card ol { margin: 12px 0 0; padding-inline-start: 1.4em; }
+.skill-name { display: block; margin-bottom: 12px; color: var(--ink-1-text); font: 800 var(--size-100) var(--font-mono); }
+.roles { border-top: 1px solid var(--color-text); }
+.roles > div { padding-block: 24px; }
+.roles ul { margin: 12px 0 0; padding: 0; list-style: none; }
+.roles li { padding-block: 8px; border-top: 1px solid var(--color-line); }
+.band { display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between; padding: 32px; border: 1px solid var(--color-line); border-top: 3px solid var(--ink-1-fill); background: var(--color-surface); }
+.band h2 { font-size: var(--size-300); }
+.band p { margin-top: 8px; color: var(--color-muted); font-size: var(--size-100); }
+</style>
+</head>
+<body>
+<p class="mock-note"><strong>Mock-up B: the product first</strong> · A proposal for the home page, to compare with the other one. The copy is a placeholder and every link is inert. <a href="README.md">What each proposal needs</a></p>
+
+<header class="header">
+  <div class="wrap">
+    <a class="wordmark" href="#"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="m1"><path d="M0 0H82A82 82 0 0 1 0 82Z"/></clipPath><clipPath id="m2"><circle cx="62" cy="62" r="32"/></clipPath></defs><g transform="rotate(90 50 50)"><path d="M0 0H82A82 82 0 0 1 0 82Z" fill="var(--ink-1-fill)"/><circle cx="62" cy="62" r="32" fill="var(--ink-2-fill)"/><path d="M100 0V50A50 50 0 0 1 50 0Z" fill="var(--ink-3-fill)"/><circle cx="62" cy="62" r="32" fill="currentColor" clip-path="url(#m1)"/><path d="M100 0V50A50 50 0 0 1 50 0Z" fill="currentColor" clip-path="url(#m1)"/><path d="M100 0V50A50 50 0 0 1 50 0Z" fill="currentColor" clip-path="url(#m2)"/></g></svg><span><span class="mr">Mr</span><span class="bogomips">Bogomips</span></span></a>
+    <a class="site-name" href="#">FilierAI</a>
+    <ul class="nav">
+      <li><a href="#">Quickstart</a></li>
+      <li><a href="#">Concepts</a></li>
+      <li><a href="#">Use cases</a></li>
+      <li><a href="#">Manual</a></li>
+      <li><a href="#">Reference</a></li>
+    </ul>
+    <div class="tools">
+      <span class="lang"><b>English</b> · <a href="#">Italiano</a></span>
+      <button class="toggle" type="button" id="theme" aria-pressed="false">Light</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>The engineering harness of your project, <mark>built with you</mark></h1>
+        <p class="tagline">FilierAI is a Claude Code plugin. It interviews you about your project's choices, writes them where agents read them, and checks every change against them.</p>
+        <div class="actions">
+          <a class="button primary" href="#">Try the Hello World</a>
+          <a class="button" href="#">Bring it to an existing project</a>
+        </div>
+        <p class="version">Documents FilierAI 0.1.0 · MIT · English and Italian</p>
+      </div>
+      <div class="term">
+        <div class="code-title">Claude Code · your-project</div>
+        <pre class="code"><span class="c"># install the plugin and its dependency</span>
+<span class="p">/plugin</span> marketplace add MrBogomips/claude-plugins
+<span class="p">/plugin</span> install filierai@mrbogomips
+
+<span class="c"># check the installation</span>
+<span class="p">/filierai:doctor</span>
+
+<span class="c"># the interview: your choices, with their author</span>
+<span class="p">/filierai:setup</span>
+
+<span class="c"># give the line its first task</span>
+<span class="p">/filierai:line</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section paths">
+    <div class="wrap">
+      <h2>Start where you are</h2>
+      <p class="lede">Two quickstarts, each on a project you can reproduce.</p>
+      <div class="grid two">
+        <a class="card" href="#">
+          <span class="label">Quickstart · new project</span>
+          <h3>Hello World</h3>
+          <p>A new, very small project: the essential steps and the everyday work with the tool.</p>
+          <ol><li>Install and check</li><li>Answer a short interview</li><li>Run one task to its close</li></ol>
+          <span class="go">Start the Hello World</span>
+        </a>
+        <a class="card" href="#">
+          <span class="label">Quickstart · existing project</span>
+          <h3>Enterprise brownfield</h3>
+          <p>A project that already has code, conventions, a pipeline and several owners.</p>
+          <ol><li>Install for the whole team</li><li>Record what the project already does</li><li>Adopt in phases</li></ol>
+          <span class="go">Start the brownfield quickstart</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Five skills, one cycle</h2>
+      <p class="lede">Each skill does one job in the cycle and leaves files you can read and review.</p>
+      <div class="grid five">
+        <a class="card" href="#"><span class="skill-name">setup</span><h3>Record the choices</h3><p>An interview that writes the project's decisions, patterns, checks map and roles.</p></a>
+        <a class="card" href="#"><span class="skill-name">line</span><h3>Move a task</h3><p>From request to merge through five stations, stopping where a person must act.</p></a>
+        <a class="card" href="#"><span class="skill-name">close</span><h3>Verify a change</h3><p>The checks its content selects, the reviewers, and a report of every deviation.</p></a>
+        <a class="card" href="#"><span class="skill-name">friction</span><h3>Keep the signal</h3><p>An agent's departure from a rule, recorded in the commit for a person to read.</p></a>
+        <a class="card" href="#"><span class="skill-name">doctor</span><h3>Check the setup</h3><p>The installation and what it needs, with the command that fixes each problem.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Who decides</h2>
+      <p class="lede">The automation stops where a decision begins.</p>
+      <div class="grid three roles">
+        <div><span class="label">You</span><h3>Decide</h3><ul><li>Approve each phase of the setup</li><li>Confirm how much process a task gets</li><li>Accept an exception, or refuse it</li></ul></div>
+        <div><span class="label">The agents</span><h3>Propose and build</h3><ul><li>Draft the plan and the specification</li><li>Implement test-first</li><li>Add checks, never remove them</li></ul></div>
+        <div><span class="label">The reviewers</span><h3>Verify on their own</h3><ul><li>Read-only, in a context of their own</li><li>Run the proofs themselves</li><li>Report what did not run as not run</li></ul></div>
+      </div>
+      <a class="more" href="#">People, agents and reviewers</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="band">
+        <div>
+          <h2>Understand it before you adopt it</h2>
+          <p>Early development. The site documents the latest release only.</p>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="#">Read the concepts</a>
+          <a class="button" href="#">Open the reference</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="links"><a href="#">GitHub</a><a href="#">The suite's hub</a><a href="#">eng-skills</a><a href="#">MrBogomips</a></div>
+    <p class="signed"><span class="prompt">~/mrbogomips $</span> Made with love for the next generation of builders!</p>
+  </div>
+</footer>
+
+<script>
+  const button = document.getElementById("theme");
+  button.addEventListener("click", () => {
+    const light = document.documentElement.dataset.theme !== "light";
+    document.documentElement.dataset.theme = light ? "light" : "dark";
+    button.textContent = light ? "Dark" : "Light";
+    button.setAttribute("aria-pressed", String(light));
+  });
+</script>
+</body>
+</html>
