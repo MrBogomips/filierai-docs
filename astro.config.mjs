@@ -10,6 +10,7 @@ const SITE_REPO_URL = "https://github.com/MrBogomips/filierai-docs";
 const page = (label, it, slug) => ({ label, translations: { it }, slug });
 
 export default defineSiteConfig("filierai", {
+  zoomImages: true,
   valueProposition: {
     en: "agentic coding you can see, steer and speed up",
     it: "coding agentico da vedere, guidare e accelerare",
