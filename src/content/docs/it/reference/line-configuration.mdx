@@ -93,7 +93,7 @@ treatments:
 | `gates.implementation-exit.max_holds` | quante volte, in un giro, il gate alla fine dell'implementazione può trattenere la stazione; alla successiva il task si ferma (`escalated`) finché non interviene una persona |
 | `treatments` | un [trattamento](#treatments) per soglia; una soglia senza trattamento è un errore |
 
-Obbligatorie: `max_parallel`, `integration.branch`, entrambe le chiavi di `conflict_strategy`, `thresholds`, `floor_rules`, `gates.implementation-exit.max_holds` e `treatments`. `filierai project check` non segnala un altro valore di `max_parallel` o `reassessment`; lo rifiutano i comandi `line`.
+Obbligatorie: `max_parallel`, `integration.branch`, entrambe le chiavi di `conflict_strategy`, `thresholds`, `floor_rules`, `gates.implementation-exit.max_holds` e `treatments`. `filierai project check` non segnala un `max_parallel` sopra 1 o `reassessment: true`; li rifiutano i comandi `line`.
 
 ## <a id="models" />Modelli
 

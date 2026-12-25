@@ -93,7 +93,7 @@ treatments:
 | `gates.implementation-exit.max_holds` | how many times, in one round, the gate at the end of implementation may hold the station; the next hold escalates the task |
 | `treatments` | one [treatment](#treatments) per threshold; a threshold without one is an error |
 
-Required: `max_parallel`, `integration.branch`, both keys of `conflict_strategy`, `thresholds`, `floor_rules`, `gates.implementation-exit.max_holds` and `treatments`. `filierai project check` does not report another value of `max_parallel` or `reassessment`; the `line` commands refuse it.
+Required: `max_parallel`, `integration.branch`, both keys of `conflict_strategy`, `thresholds`, `floor_rules`, `gates.implementation-exit.max_holds` and `treatments`. `filierai project check` does not report a `max_parallel` above 1 or `reassessment: true`; the `line` commands refuse them.
 
 ## <a id="models" />Models
 

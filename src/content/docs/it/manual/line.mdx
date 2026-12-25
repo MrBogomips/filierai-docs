@@ -106,7 +106,7 @@ Un task si ferma a un limite (`escalated`), finché una persona non lo riavvia o
 Per rifiutare usa `--reject` con un `--reason`: la ragione va alla stazione che rilavora il task. L'autore di una pull request non può approvarla su GitHub, quindi un progetto con un solo maintainer approva con `answer`. Una revisione che approva su GitHub vale quando è sull'ultimo commit dell'implementazione e il suo account ha un ruolo; dopo averla data, chiedi al supervisore di proseguire.
 
 :::caution
-Con `merge: pull-request-codeowners`, il valore predefinito per `structural`, lo strumento rifiuta `answer … --approve`: l'approvazione deve venire da GitHub, e il ramo di integrazione deve essere protetto con le revisioni obbligatorie dei code owner. Senza quella protezione il task resta in attesa al merge. Un progetto con un solo maintainer imposta `merge: pull-request` per quella soglia.
+Con `merge: pull-request-codeowners`, il valore predefinito per `structural`, lo strumento rifiuta `answer <task> pull-request --approve`: quell'approvazione deve venire da GitHub, e il ramo di integrazione deve essere protetto con le revisioni obbligatorie dei code owner. Le altre richieste del task si approvano ancora con `answer`. Senza quella protezione il task resta in attesa al merge. Un progetto con un solo maintainer imposta `merge: pull-request` per quella soglia.
 :::
 
 ### <a id="owner-verdict" />Dare il verdetto del responsabile dell'area

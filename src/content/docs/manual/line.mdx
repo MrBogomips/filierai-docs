@@ -106,7 +106,7 @@ A task is escalated, and stops until a person restarts or abandons it, in three 
 To refuse, use `--reject` with a `--reason`: the reason goes to the station that reworks the task. A pull request's author cannot approve it on GitHub, so a project with one maintainer approves through `answer`. An approving review on GitHub counts when it is on the last commit of the implementation and its account holds a role; after giving it, ask the supervisor to go on.
 
 :::caution
-With `merge: pull-request-codeowners`, the default for `structural`, the tool refuses `answer … --approve`: the approval must come from GitHub, and the integration branch must be protected with required reviews from code owners. Without that protection the task waits at the merge. A project with one maintainer sets `merge: pull-request` for that threshold.
+With `merge: pull-request-codeowners`, the default for `structural`, the tool refuses `answer <task> pull-request --approve`: that approval must come from GitHub, and the integration branch must be protected with required reviews from code owners. The task's other requests are still approved with `answer`. Without that protection the task waits at the merge. A project with one maintainer sets `merge: pull-request` for that threshold.
 :::
 
 ### <a id="owner-verdict" />Give the verdict of the area's owner
