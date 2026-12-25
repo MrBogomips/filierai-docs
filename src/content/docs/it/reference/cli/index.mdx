@@ -35,7 +35,7 @@ Ogni comando accetta `--json`, che stampa lo stesso risultato in JSON. Le altre 
 | `line` | non accettata: lancialo dalla cartella del progetto | dopo il gruppo, o dopo un comando per i suoi argomenti |
 | `version` | non accettata | dopo il gruppo |
 
-Il codice di uscita è 0 quando il comando è riuscito, 1 quando è fallito o ha rifiutato, 2 quando la chiamata era malformata.
+Il codice di uscita è 0 quando il comando è riuscito, 1 quando è fallito o ha rifiutato, 2 quando la chiamata era malformata. Nel gruppo `line`, 2 indica solo un gruppo o un comando mancante o sconosciuto: un'opzione sbagliata o un argomento mancante è un rifiuto, 1.
 
 ## <a id="shell" />Nella tua shell
 

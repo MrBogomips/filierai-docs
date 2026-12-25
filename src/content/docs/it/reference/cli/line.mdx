@@ -24,7 +24,7 @@ Il gruppo `line` del [comando `filierai`](/filierai-docs/it/reference/cli/) fa a
 | `enter` | `--title <titolo> --source <fonte> --category <area> --role <ruolo> [--depends-on <task>]...` | Inserisce un task |
 | `confirm` | `<task> [<soglia>] --role <ruolo> [--reason <testo>]` | Conferma la soglia di un task. Una soglia diversa da quella proposta vuole `--reason` |
 | `answer` | `<task> phase\|raise\|declarations\|checks\|pull-request --approve\|--reject --role <ruolo> [--reason <testo>]` | Registra la risposta a ciò che un task chiede |
-| `verdict` | `<task> <file del verdetto> --role <ruolo>` | Registra il verdetto del responsabile dell'area, quando ogni revisore automatico è passato |
+| `verdict` | `<task> <file del verdetto> --role <ruolo>` | Registra il [verdetto del responsabile dell'area](/filierai-docs/it/manual/line/#owner-verdict), quando ogni revisore automatico è passato. Il ruolo deve essere responsabile dell'area del task |
 | `restart` | `<task> <fase> --role <ruolo> --reason <testo> [--new-round]` | Riavvia un task fermo a un limite (`escalated`) |
 | `abandon` | `<task> --role <ruolo> --reason <testo>` | Toglie un task dalla linea |
 | `rebuild` | `<task>` | Riscrive l'intestazione di un task dal suo registro |

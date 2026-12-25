@@ -35,7 +35,7 @@ Every command accepts `--json`, which prints the same result as JSON. The other 
 | `line` | not accepted: run it from the project's folder | after the group, or after a command for its arguments |
 | `version` | not accepted | after the group |
 
-The exit status is 0 when the command succeeded, 1 when it failed or refused, 2 when the call was malformed.
+The exit status is 0 when the command succeeded, 1 when it failed or refused, 2 when the call was malformed. In the `line` group, 2 means only a missing or unknown group or command: a wrong option or a missing argument is a refusal, 1.
 
 ## <a id="shell" />In your own shell
 

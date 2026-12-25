@@ -8,12 +8,12 @@ import Version from '../../../components/Version.astro';
 The setup is merged, and you want a change to go from a request to a pull request without driving each step yourself. The line does that: a supervisor starts one agent for each phase, a tool records every step and refuses one out of order, and the task stops where a person must act. This page describes FilierAI <Version />.
 
 :::caution
-The line is in acceptance testing on [V1](/filierai-docs/cases/v1/), the first reference case. It runs one task at a time in implementation or review, and only with GitHub. The [acceptance report](https://github.com/MrBogomips/filierai/blob/main/docs/acceptance/line-reference-project.md) says what has been tried and what has not.
+The line is in acceptance testing on [V1](/filierai-docs/cases/v1/), the first reference case. It runs one task at a time in implementation or review, and only with GitHub. The [acceptance report](https://github.com/MrBogomips/filierai/blob/main/docs/acceptance/line-reference-project.md) says what has been tried and what has not: no acceptance session has yet gone through the `structural` threshold, the verdict of an area's owner, a merge conflict or an escalation.
 :::
 
 ## <a id="before" />Before the first task
 
-1. Merge the setup: the line reads `line.md` and the role map from the integration branch, not from the branch you have checked out.
+1. Merge the setup, then run `git fetch`: the line reads `line.md` and the role map from the integration branch as your checkout last fetched it, not from the branch you have checked out.
 2. Check that your account is in the role map, `filierai/roles.md`, by name. A role that only a team holds is given to nobody.
 3. Check that `filierai` runs in your own terminal, because some commands are yours to type: the doctor's [`path` check](/filierai-docs/manual/doctor/#path) says so.
 4. In the project's folder, set the checkout up, once:
@@ -22,7 +22,7 @@ The line is in acceptance testing on [V1](/filierai-docs/cases/v1/), the first r
    filierai line init main
    ```
 
-   It creates the state branch, `filierai-line`, and a worktree for it in `.filierai/line`. Running it again changes nothing.
+   It creates the state branch, `filierai-line` by default, with a worktree for it in `.filierai/line`, and pushes the branch to the remote when there is one. Running it again changes nothing.
 
 ## <a id="enter" />Enter a task and move it
 
@@ -42,7 +42,7 @@ Then ask Claude, in the project, to move it: "move t-0001 along the line". The [
 | Intake | the `intake` station | a plan with what the task will touch, and a proposed threshold |
 | `analysis` | the `analysis` station | the plan, refined on the code |
 | `specification` | the `specification` station | acceptance criteria, each with the proof that will show it |
-| `implementation` | the `implementation` station | commits on the task's branch, in the task's own worktree, tests first |
+| `implementation` | the `implementation` station | commits on the task's branch, in the task's own worktree, tests first; the tool then pushes the branch and opens a draft pull request |
 | `review` | the reviewers of the treatment | a verdict from each |
 | `human-review` | a person | an approval or a rejection of the pull request's content |
 | `merge` | the tool, after a person's approval | the change on the integration branch |
@@ -86,7 +86,7 @@ The tool matches the same rules again on the real diff at the end of each implem
 2. **All of them answer, even after one has failed.** If any failed, the review ends there and the rework starts at once, with the findings of all of them. Nobody is asked anything.
 3. **The owner of the area is asked last**, only when the treatment has `area-owner` and every automatic reviewer has passed. The tool refuses that verdict earlier.
 
-A task that fails more times than its treatment allows is escalated: it stops until a person restarts or abandons it. A domain reviewer whose plugin is not installed is never replaced: the task stops and names the plugin.
+A task is escalated, and stops until a person restarts or abandons it, in three cases: it fails more times than its treatment allows, the gate at the end of implementation holds it more times than [`max_holds`](/filierai-docs/reference/line-configuration/#keys), or it fails to merge a second time. A domain reviewer whose plugin is not installed is never replaced: the task stops and names the plugin.
 
 ## <a id="answers" />Answer what the line asks
 
@@ -103,7 +103,23 @@ A task that fails more times than its treatment allows is escalated: it stops un
 | the verdict of the area's owner | `verdict <task> <verdict file> --role <role>` |
 | a decision on an escalated task | `restart <task> <phase> --role <role> --reason <text>`, or `abandon <task> --role <role> --reason <text>` |
 
-To refuse, use `--reject` with a `--reason`: the reason goes to the station that reworks the task. A pull request's author cannot approve it on GitHub, so a project with one maintainer approves through `answer`. Where the merge waits for the code owners, `answer` alone is not enough.
+To refuse, use `--reject` with a `--reason`: the reason goes to the station that reworks the task. A pull request's author cannot approve it on GitHub, so a project with one maintainer approves through `answer`. An approving review on GitHub counts when it is on the last commit of the implementation and its account holds a role; after giving it, ask the supervisor to go on.
+
+:::caution
+With `merge: pull-request-codeowners`, the default for `structural`, the tool refuses `answer … --approve`: the approval must come from GitHub, and the integration branch must be protected with required reviews from code owners. Without that protection the task waits at the merge. A project with one maintainer sets `merge: pull-request` for that threshold.
+:::
+
+### <a id="owner-verdict" />Give the verdict of the area's owner
+
+The owner writes the verdict in a file, a header and then the report. With `findings` at 0 the verdict is passed; above 0 it is failed. The role must own the task's area in the role map.
+
+```yaml
+---
+task: t-0002
+reviewer: area-owner
+findings: 0
+---
+```
 
 ## <a id="role" />What `--role` guarantees
 

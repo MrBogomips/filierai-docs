@@ -93,6 +93,8 @@ treatments:
 | `gates.implementation-exit.max_holds` | how many times, in one round, the gate at the end of implementation may hold the station; the next hold escalates the task |
 | `treatments` | one [treatment](#treatments) per threshold; a threshold without one is an error |
 
+Required: `max_parallel`, `integration.branch`, both keys of `conflict_strategy`, `thresholds`, `floor_rules`, `gates.implementation-exit.max_holds` and `treatments`. `filierai project check` does not report another value of `max_parallel` or `reassessment`; the `line` commands refuse it.
+
 ## <a id="models" />Models
 
 `models` names the model each station's subagent runs on: `haiku`, `sonnet`, `opus` or `fable`, weakest first. A station left out runs on `sonnet`. The gates and the other commands of the tool use no model.
@@ -138,6 +140,8 @@ The tool matches the rules twice: against what the plan declares, and against th
 | `reviewers` | `checks`, `independent`, `domain`, `area-owner`. The first three are automatic and answer first; [the area's owner is asked last](/filierai-docs/manual/line/#review) |
 | `approvals` | the phases a person must approve before the task leaves them |
 | `requires_decision` | whether every decision the task declares must be confirmed before implementation starts; `false` by default |
-| `merge` | `pull-request`, `pull-request-codeowners`, or `auto`: the tool merges without a person |
+| `merge` | `pull-request`: a person approves the pull request, on GitHub or with `answer`. `pull-request-codeowners`: the reviews GitHub requires from the code owners must be given, which needs a protected integration branch. `auto`: the tool merges without a person |
+
+Required: `chain`, `max_reworks`, `reviewers` and `merge`; `approvals` is empty by default.
 
 A treatment with both `confirm: auto` and `merge: auto` is an error. The setup proposes `confirm: auto` for the lowest threshold only, and `merge: auto` for none.

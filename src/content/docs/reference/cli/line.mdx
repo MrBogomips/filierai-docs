@@ -24,7 +24,7 @@ The `line` group of the [`filierai` command](/filierai-docs/reference/cli/) move
 | `enter` | `--title <title> --source <source> --category <area> --role <role> [--depends-on <task>]...` | Enters a task |
 | `confirm` | `<task> [<threshold>] --role <role> [--reason <text>]` | Confirms a task's threshold. Another threshold than the proposed one needs `--reason` |
 | `answer` | `<task> phase\|raise\|declarations\|checks\|pull-request --approve\|--reject --role <role> [--reason <text>]` | Records the answer to what a task asks |
-| `verdict` | `<task> <verdict file> --role <role>` | Records the verdict of the area's owner, once every automatic reviewer has passed |
+| `verdict` | `<task> <verdict file> --role <role>` | Records the [verdict of the area's owner](/filierai-docs/manual/line/#owner-verdict), once every automatic reviewer has passed. The role must own the task's area |
 | `restart` | `<task> <phase> --role <role> --reason <text> [--new-round]` | Restarts an escalated task |
 | `abandon` | `<task> --role <role> --reason <text>` | Takes a task off the line |
 | `rebuild` | `<task>` | Rewrites a task's header from its log |

@@ -8,12 +8,12 @@ import Version from '../../../../components/Version.astro';
 Il setup è unito, e vuoi che una modifica vada da una richiesta a una pull request senza guidare tu ogni passo. Lo fa la linea: un supervisore avvia un agente per ogni fase, uno strumento registra ogni passo e ne rifiuta uno fuori ordine, e il task si ferma dove deve agire una persona. Questa pagina descrive FilierAI <Version />.
 
 :::caution
-La linea è in collaudo su [V1](/filierai-docs/it/cases/v1/), il primo caso di riferimento. Tiene un solo task alla volta in implementazione o in revisione, e solo con GitHub. Il [rapporto di accettazione](https://github.com/MrBogomips/filierai/blob/main/docs/acceptance/line-reference-project.md), in inglese, dice che cosa è stato provato e che cosa no.
+La linea è in collaudo su [V1](/filierai-docs/it/cases/v1/), il primo caso di riferimento. Tiene un solo task alla volta in implementazione o in revisione, e solo con GitHub. Il [rapporto di accettazione](https://github.com/MrBogomips/filierai/blob/main/docs/acceptance/line-reference-project.md), in inglese, dice che cosa è stato provato e che cosa no: nessuna sessione di accettazione è ancora passata per la soglia `structural`, il verdetto di un responsabile dell'area, un conflitto di merge o un task fermo a un limite.
 :::
 
 ## <a id="before" />Prima del primo task
 
-1. Unisci il setup: la linea legge `line.md` e la mappa dei ruoli dal ramo di integrazione, non dal ramo su cui ti trovi.
+1. Unisci il setup, poi lancia `git fetch`: la linea legge `line.md` e la mappa dei ruoli dal ramo di integrazione come il tuo checkout l'ha scaricato l'ultima volta, non dal ramo su cui ti trovi.
 2. Verifica che il tuo account sia nella mappa dei ruoli, `filierai/roles.md`, per nome. Un ruolo che solo un team possiede non è dato a nessuno.
 3. Verifica che `filierai` funzioni nel tuo terminale, perché alcuni comandi li scrivi tu: lo dice il [controllo `path`](/filierai-docs/it/manual/doctor/#path) del doctor.
 4. Nella cartella del progetto, prepara il checkout, una volta sola:
@@ -22,7 +22,7 @@ La linea è in collaudo su [V1](/filierai-docs/it/cases/v1/), il primo caso di r
    filierai line init main
    ```
 
-   Crea il ramo di stato, `filierai-line`, e un suo worktree in `.filierai/line`. Lanciarlo di nuovo non cambia niente.
+   Crea il ramo di stato, per default `filierai-line`, con un suo worktree in `.filierai/line`, e pubblica il ramo sul remoto quando ce n'è uno. Lanciarlo di nuovo non cambia niente.
 
 ## <a id="enter" />Inserire un task e farlo avanzare
 
@@ -42,7 +42,7 @@ Poi chiedi a Claude, nel progetto, di farlo avanzare: «porta avanti t-0001 sull
 | Presa in carico | la stazione `intake` | un piano con ciò che il task toccherà, e una soglia proposta |
 | `analysis` | la stazione `analysis` | il piano, rifinito sul codice |
 | `specification` | la stazione `specification` | criteri di accettazione, ciascuno con la prova che lo mostrerà |
-| `implementation` | la stazione `implementation` | commit sul ramo del task, nel worktree del task, prima i test |
+| `implementation` | la stazione `implementation` | commit sul ramo del task, nel worktree del task, prima i test; lo strumento poi pubblica il ramo e apre una pull request in bozza |
 | `review` | i revisori del trattamento | un verdetto da ciascuno |
 | `human-review` | una persona | l'approvazione o il rifiuto del contenuto della pull request |
 | `merge` | lo strumento, dopo l'approvazione di una persona | la modifica sul ramo di integrazione |
@@ -86,7 +86,7 @@ Lo strumento applica di nuovo le stesse regole al diff reale alla fine di ogni i
 2. **Rispondono tutti, anche dopo che uno è fallito.** Se qualcuno è fallito, la revisione finisce lì e la rilavorazione comincia subito, con i rilievi di tutti. Non si chiede niente a nessuno.
 3. **Il responsabile dell'area arriva per ultimo**, solo quando il trattamento ha `area-owner` e ogni revisore automatico è passato. Prima di allora lo strumento rifiuta quel verdetto.
 
-Un task che fallisce più volte di quante il suo trattamento ammette si ferma a un limite (`escalated`) finché una persona non lo riavvia o lo abbandona. Un revisore di dominio il cui plugin non è installato non è mai sostituito: il task si ferma e nomina il plugin.
+Un task si ferma a un limite (`escalated`), finché una persona non lo riavvia o lo abbandona, in tre casi: fallisce più volte di quante il suo trattamento ammette, il gate alla fine dell'implementazione lo trattiene più volte di [`max_holds`](/filierai-docs/it/reference/line-configuration/#keys), o il merge fallisce una seconda volta. Un revisore di dominio il cui plugin non è installato non è mai sostituito: il task si ferma e nomina il plugin.
 
 ## <a id="answers" />Rispondere a ciò che la linea chiede
 
@@ -103,7 +103,23 @@ Un task che fallisce più volte di quante il suo trattamento ammette si ferma a 
 | il verdetto del responsabile dell'area | `verdict <task> <file del verdetto> --role <ruolo>` |
 | una decisione su un task fermo a un limite (`escalated`) | `restart <task> <fase> --role <ruolo> --reason <testo>`, o `abandon <task> --role <ruolo> --reason <testo>` |
 
-Per rifiutare usa `--reject` con un `--reason`: la ragione va alla stazione che rilavora il task. L'autore di una pull request non può approvarla su GitHub, quindi un progetto con un solo maintainer approva con `answer`. Dove il merge aspetta i code owner, `answer` da solo non basta.
+Per rifiutare usa `--reject` con un `--reason`: la ragione va alla stazione che rilavora il task. L'autore di una pull request non può approvarla su GitHub, quindi un progetto con un solo maintainer approva con `answer`. Una revisione che approva su GitHub vale quando è sull'ultimo commit dell'implementazione e il suo account ha un ruolo; dopo averla data, chiedi al supervisore di proseguire.
+
+:::caution
+Con `merge: pull-request-codeowners`, il valore predefinito per `structural`, lo strumento rifiuta `answer … --approve`: l'approvazione deve venire da GitHub, e il ramo di integrazione deve essere protetto con le revisioni obbligatorie dei code owner. Senza quella protezione il task resta in attesa al merge. Un progetto con un solo maintainer imposta `merge: pull-request` per quella soglia.
+:::
+
+### <a id="owner-verdict" />Dare il verdetto del responsabile dell'area
+
+Il responsabile scrive il verdetto in un file, un'intestazione e poi il rapporto. Con `findings` a 0 il verdetto è superato; sopra 0 è fallito. Il ruolo deve essere responsabile dell'area del task nella mappa dei ruoli.
+
+```yaml
+---
+task: t-0002
+reviewer: area-owner
+findings: 0
+---
+```
 
 ## <a id="role" />Che cosa garantisce `--role`
 
