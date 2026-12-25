@@ -15,7 +15,7 @@ The engineering harness of a project: the decisions, rules, canonical references
 
 ### <a id="decision" />Decision
 
-On these pages, one of FilierAI's own decisions about the harness: which checks run, which paths are marked, who owns what, which tools and which least capable model may write code. Each has a status, the role that decided and its sources; product decisions, such as the architecture style, are architecture decision records kept by a domain plugin instead. See [Decisions](/filierai-docs/reference/project-folder/#decisions).
+On these pages, one of FilierAI's own decisions about the harness: which checks run, which paths are marked, who owns what, which tools, and the weakest model a station of the line may run on. Each has a status, the role that decided and its sources; product decisions, such as the architecture style, are architecture decision records kept by a domain plugin instead. See [Decisions](/filierai-docs/reference/project-folder/#decisions).
 
 ### <a id="structural-decision" />Structural decision
 
@@ -49,7 +49,11 @@ A part of the project with one owner role, such as `orders`. Decisions and patte
 
 ### <a id="interview" />Interview
 
-The questions the setup asks over the suite's taxonomy. Each answer is recorded with its author and its outcome: decided, delegated, left open or skipped, with the reason for the last two. See [Set up a project](/filierai-docs/manual/setup/#interview).
+The part of the setup that goes over the suite's taxonomy, one step for each branch. Each answer is recorded with its author and its outcome: decided, delegated, left open or skipped, with the reason for the last two. See [Set up a project](/filierai-docs/manual/setup/#interview).
+
+### <a id="step" />Step
+
+One message of the setup's wizard: its goal, the context to answer, and lettered proposals with the suggested one first. The person answers in the chat before the next one appears. See [How a step looks](/filierai-docs/manual/setup/#step).
 
 ### <a id="taxonomy" />Taxonomy
 
@@ -89,7 +93,7 @@ The frictions of a period, gathered by entry and cause and shown to a person, wi
 
 ### <a id="line" />Line
 
-The part of FilierAI that moves tasks from a request to a merge: intake, then the chain of phases the task's treatment sets, among analysis, specification, implementation, review, review by a person and merge. In this release one task at a time is in implementation or review. See [Who decides](/filierai-docs/concepts/who-decides/#agents).
+The part of FilierAI that moves tasks from a request to a merge: intake, then the chain of phases the task's treatment sets, among analysis, specification, implementation, review, review by a person and merge. In this release one task at a time is in implementation or review. See [Move a task along the line](/filierai-docs/manual/line/).
 
 ### <a id="supervisor" />Supervisor
 
@@ -97,15 +101,15 @@ The agent that moves tasks along the line: it asks the tool what comes next, sta
 
 ### <a id="station" />Station
 
-A place on the line where one phase of work is done, by a subagent in its own context: intake, analysis, specification, implementation, reviewer. The supervisor starts it; it is not used on its own. See [Who decides](/filierai-docs/concepts/who-decides/#agents).
+A place on the line where one phase of work is done, by a subagent in its own context: intake, analysis, specification, implementation, reviewer. The supervisor starts it, on the model the line's configuration gives it; it is not used on its own. See [The stations and the phases](/filierai-docs/manual/line/#phases).
 
 ### <a id="treatment" />Treatment
 
-What the line does with a task of a given threshold: who confirms the threshold, the chain of phases, how many reworks are allowed, who reviews, which phases need a person's approval and how the task is merged. The project sets one per threshold in the line's configuration.
+What the line does with a task of a given threshold: who confirms the threshold, the chain of phases, how many reworks are allowed, who reviews, which phases need a person's approval and how the task is merged. The project sets one per threshold in the line's configuration. See [Treatments](/filierai-docs/reference/line-configuration/#treatments).
 
 ### <a id="threshold" />Threshold
 
-The level of risk a task gets at intake, from the names the project's configuration lists, such as low, medium and high. The intake station proposes it, a person or the tool confirms it as the treatment says, and it is never below the floor that rules compute from what the task touches.
+The level of risk a task gets at intake, from the names the project's configuration lists, such as low, medium and high. The intake station proposes it, a person or the tool confirms it as the treatment says, and it is never below the floor that rules compute from what the task touches. See [Confirm the threshold](/filierai-docs/manual/line/#threshold).
 
 ### <a id="gate" />Gate
 
@@ -114,6 +118,10 @@ A check of the tool that a task must pass to go on: at the end of implementation
 ### <a id="proof" />Proof
 
 How an acceptance criterion of a task's specification is shown: an automated test, a test of the code's structure, a component story, or a screenshot of the running application. The independent reviewer runs or collects each proof itself. See [Independent reviewers](/filierai-docs/concepts/who-decides/#reviewers).
+
+### <a id="automatic-reviewer" />Automatic reviewer
+
+A reviewer that is not a person: the project's checks, the independent reviewer and the domain reviewers. All of them answer before the owner of the area is asked. See [The order of the review](/filierai-docs/manual/line/#review).
 
 ### <a id="verdict" />Verdict
 
@@ -127,7 +135,7 @@ The branch that holds only the line's state: each task's plan, specification, ev
 
 ### <a id="domain-plugin" />Domain plugin
 
-A plugin of the suite that is the expert of one technical domain and carries its method, such as eng-skills for architecture and design. It works on its own and declares which topics of the taxonomy its skills cover. See [The suite](/filierai-docs/concepts/suite/#plugins).
+A plugin of the suite that is the expert of one technical domain and carries its method, such as eng-skills for architecture and design. The suite has four. It works on its own and declares which topics of the taxonomy its skills cover. See [The suite](/filierai-docs/concepts/suite/#plugins).
 
 ### <a id="hub" />Hub
 
