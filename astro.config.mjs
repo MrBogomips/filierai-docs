@@ -63,6 +63,7 @@ export default defineSiteConfig("filierai", {
         translations: { it: "Guide pratiche" },
         items: [
           page("Set up a project", "Configurare un progetto", "manual/setup"),
+          page("Move a task along the line", "Portare un task sulla linea", "manual/line"),
           page("Close a change", "Chiudere una modifica", "manual/close"),
           page("Record frictions", "Registrare le frizioni", "manual/frictions"),
         ],
@@ -73,8 +74,10 @@ export default defineSiteConfig("filierai", {
         items: [
           page("The filierai command", "Il comando filierai", "reference/cli"),
           page("filierai project", "filierai project", "reference/cli/project"),
+          page("filierai line", "filierai line", "reference/cli/line"),
           page("filierai doctor", "filierai doctor", "reference/cli/doctor"),
           page("The filierai/ folder", "La cartella filierai/", "reference/project-folder"),
+          page("The line's configuration", "La configurazione della linea", "reference/line-configuration"),
         ],
       },
     ],

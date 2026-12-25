@@ -1,0 +1,143 @@
+---
+title: "The line's configuration: line.md"
+description: "Reference of filierai/line.md, the configuration of the FilierAI line: its keys, the thresholds, the floor rules, the treatments and the model of each station."
+---
+
+import Version from '../../../components/Version.astro';
+
+`filierai/line.md` says which threshold a task gets at least, and what the line does with a task of each threshold. The setup writes it, `filierai project check` validates it, and the line reads it from the integration branch. This page describes FilierAI <Version />.
+
+## <a id="example" />The defaults
+
+The setup proposes this file, with the project's own branch, paths and decision:
+
+```yaml
+---
+max_parallel: 1
+state_branch: filierai-line
+integration:
+  branch: main
+  method: squash
+conflict_strategy:
+  mode: decision-locks
+  decision: dh-0012
+reassessment: false
+models:
+  intake: haiku
+  analysis: sonnet
+  specification: sonnet
+  implementation: sonnet
+  reviewer: sonnet
+
+thresholds: [low, medium, high, structural]
+
+floor_rules:
+  - {id: fr-structural, when: structural-category, floor: structural}
+  - {id: fr-canonical, when: canonical-file, floor: high}
+  - {id: fr-line-folder, when: line-folder, floor: high}
+  - {id: fr-migration, when: migration, paths: ["**/Migrations/**"], floor: high}
+  - {id: fr-dependencies, when: dependency-manifest, paths: ["**/package.json"], floor: medium}
+  - {id: fr-size, when: size, over_lines: 400, floor: medium}
+
+gates:
+  implementation-exit:
+    max_holds: 3
+
+treatments:
+  low:
+    confirm: auto
+    chain: [specification, implementation, review, merge]
+    max_reworks: 2
+    reviewers: [checks, independent]
+    approvals: []
+    merge: pull-request
+  medium:
+    confirm: person
+    chain: [analysis, specification, implementation, review, merge]
+    max_reworks: 2
+    reviewers: [checks, independent, domain]
+    approvals: []
+    merge: pull-request
+  high:
+    confirm: person
+    chain: [analysis, specification, implementation, review, human-review, merge]
+    max_reworks: 3
+    reviewers: [checks, independent, domain]
+    approvals: [specification]
+    merge: pull-request
+  structural:
+    confirm: person
+    chain: [analysis, specification, implementation, review, human-review, merge]
+    max_reworks: 3
+    reviewers: [checks, independent, domain, area-owner]
+    approvals: [specification]
+    requires_decision: true
+    merge: pull-request-codeowners
+---
+```
+
+## <a id="keys" />Top-level keys
+
+| Key | Values |
+|---|---|
+| `max_parallel` | how many tasks may be in implementation or review at once. This release accepts only `1` |
+| `state_branch` | the branch that holds the line's state, never the integration branch; `filierai-line` by default |
+| `integration.branch` | the branch a task starts from and is merged into; required |
+| `integration.method` | `squash` (default), `merge` or `rebase` |
+| `conflict_strategy.mode` | `decision-locks` or `optimistic`. With one task at a time they differ in one thing: when a diff touches more than the plan declared, within the same threshold, the first waits for a person's approval, and the second records it and goes on |
+| `conflict_strategy.decision` | the decision that records why the project chose that mode |
+| `reassessment` | whether an agent may propose a higher threshold while a task is under way. This release accepts only `false`, the default. A raise that a rule asks for does not depend on it |
+| `models` | the [model of each station](#models) |
+| `thresholds` | the names of the thresholds, from the lowest risk to the highest |
+| `floor_rules` | the [rules](#floor-rules) that set the lowest threshold a task may get |
+| `gates.implementation-exit.max_holds` | how many times, in one round, the gate at the end of implementation may hold the station; the next hold escalates the task |
+| `treatments` | one [treatment](#treatments) per threshold; a threshold without one is an error |
+
+## <a id="models" />Models
+
+`models` names the model each station's subagent runs on: `haiku`, `sonnet`, `opus` or `fable`, weakest first. A station left out runs on `sonnet`. The gates and the other commands of the tool use no model.
+
+| Station | Weakest allowed | Why |
+|---|---|---|
+| `intake` | `haiku` | it sorts a task, behind floor rules the tool applies |
+| `analysis`, `specification` | `sonnet` | they plan the change and write the criteria the review judges |
+| `implementation` | `sonnet` | it writes the product code |
+| `reviewer` | `sonnet` | it judges the code: the independent reviewer and the domain reviewers |
+
+A model below this table is an error. So is a model below the one that a confirmed [`minimum-model` decision](/filierai-docs/reference/project-folder/#decisions) of the project names for that station:
+
+```text
+ERROR   filierai/line.md: models.implementation must be sonnet or stronger (haiku < sonnet < opus < fable)
+ERROR   filierai/line.md: models.implementation is sonnet, below opus, the minimum dh-0007 decided for it
+```
+
+A file without `models` is valid: every station then runs on `sonnet`, so it fails only when such a decision asks for more.
+
+## <a id="floor-rules" />Floor rules
+
+Each rule has an `id` that starts with `fr-`, a condition (`when`) and the lowest threshold a matching task may get (`floor`). The highest floor among the rules that match is the task's floor; when none matches, it is the lowest threshold.
+
+| `when` | Matches when the task touches |
+|---|---|
+| `structural-category` | a path of a structural category in the checks map, or a decision marked structural |
+| `canonical-file` | a canonical file of a pattern: its reference or one of its verifications |
+| `line-folder` | the `filierai/` folder, `AGENTS.md`, `CLAUDE.md` or the `.claude/` folder |
+| `migration` | a file of the rule's `paths`, which it requires |
+| `dependency-manifest` | a file of the rule's `paths`, which it requires |
+| `size` | more changed lines than the rule's `over_lines` |
+
+The tool matches the rules twice: against what the plan declares, and against the real diff at the end of each implementation. A diff whose floor is above the confirmed threshold does not go to review until a person has answered the proposed raise.
+
+## <a id="treatments" />Treatments
+
+| Key | Values |
+|---|---|
+| `confirm` | who confirms the threshold: `person` (default), or `auto`, the tool, without waiting |
+| `chain` | the phases, in this order and each at most once: `analysis`, `specification`, `implementation`, `review`, `human-review`, `merge`. `implementation` and `merge` are always there |
+| `max_reworks` | how many reworks a task may have; the failure after the last one escalates it |
+| `reviewers` | `checks`, `independent`, `domain`, `area-owner`. The first three are automatic and answer first; [the area's owner is asked last](/filierai-docs/manual/line/#review) |
+| `approvals` | the phases a person must approve before the task leaves them |
+| `requires_decision` | whether every decision the task declares must be confirmed before implementation starts; `false` by default |
+| `merge` | `pull-request`, `pull-request-codeowners`, or `auto`: the tool merges without a person |
+
+A treatment with both `confirm: auto` and `merge: auto` is an error. The setup proposes `confirm: auto` for the lowest threshold only, and `merge: auto` for none.

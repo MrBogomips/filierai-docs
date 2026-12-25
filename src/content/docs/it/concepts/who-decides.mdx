@@ -40,12 +40,14 @@ Gli agenti possono aggiungere controlli a una modifica. Non possono mai:
 
 Un revisore è indipendente quando lavora in sola lettura, in un contesto proprio, senza il giudizio dell'autore. Sulla linea, il revisore indipendente riceve la specifica e il diff, mai il rapporto dell'implementazione. Esegue o raccoglie da sé la prova di ogni criterio, ne conserva l'output grezzo come evidenza e dà a ogni criterio il suo verdetto. Una prova che non ha potuto eseguire conta come non verificabile, e fa fallire la revisione come un criterio non soddisfatto.
 
+I revisori automatici, compresi i controlli del progetto, rispondono per primi, e rispondono tutti. Se uno fallisce, la rilavorazione comincia subito con i rilievi di tutti, senza togliere tempo a una persona. Il responsabile dell'area, dove il progetto chiede quel verdetto, si pronuncia solo su un lavoro che ogni revisore automatico ha fatto passare.
+
 I revisori di dominio vengono dai plugin di dominio, scelti dalla mappa dei controlli per i percorsi che la modifica tocca. Un revisore il cui plugin non è installato non è mai sostituito da un altro agente: il task si ferma e nomina il plugin che manca.
 
 ## <a id="tool" />Come lo strumento tiene separati i ruoli
 
 - **Un solo scrittore.** Lo strumento è l'unico che scrive lo stato della linea. Registra ogni evento come un commit su un ramo tutto suo, e rifiuta un evento che il registro non ammette: una fase che non è la successiva della catena, un verdetto fuori dalla revisione, un merge senza il suo gate.
-- **Comandi riservati a una persona.** Per quei comandi la persona indica il ruolo con cui agisce, e lo strumento verifica, attraverso la mappa dei ruoli, che l'account collegato alla piattaforma di hosting abbia quel ruolo.
+- **Comandi riservati a una persona.** Per quei comandi la persona indica il ruolo con cui agisce, e lo strumento verifica, attraverso la mappa dei ruoli, che l'account collegato alla piattaforma di hosting abbia quel ruolo. [Ciò che questo garantisce](/filierai-docs/it/manual/line/#role) è l'account, non chi ha scritto il comando.
 - **Gate.** Il gate alla fine dell'implementazione passa solo quando i controlli sono verdi e tutto il lavoro è nei commit; il gate della coda di merge esegue di nuovo i controlli sul codice unito. Un hook porta subito la risposta del gate alla stazione di implementazione e la tiene al lavoro finché il gate trattiene; conta il controllo dello strumento.
 - **Una guardia sullo stato.** Un secondo hook rifiuta la modifica dei file dello stato da parte di un agente e gli dice di chiamare lo strumento. È una cortesia: il controllo dello strumento trova un registro modificato a mano.
 
@@ -64,6 +66,7 @@ La mappa dei ruoli assegna ogni area a un solo ruolo responsabile ed elenca gli 
 ## <a id="next" />Per proseguire
 
 - [Il ciclo della qualità](/filierai-docs/it/concepts/quality-cycle/): dove ogni decisione entra nel ciclo.
+- [Portare un task lungo la linea](/filierai-docs/it/manual/line/): che cosa la linea chiede a una persona, e come rispondere.
 - [Chiudere una modifica](/filierai-docs/it/manual/close/): gli scostamenti su cui si pronuncia una persona.
 - [Configurare un progetto](/filierai-docs/it/manual/setup/): l'intervista e la mappa dei ruoli.
 - [Il comando `filierai`](/filierai-docs/it/reference/cli/): lo strumento e i suoi gruppi di comandi.
