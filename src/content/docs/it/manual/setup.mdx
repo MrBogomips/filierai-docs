@@ -1,6 +1,6 @@
 ---
 title: "Configurare un progetto"
-description: "Come lo skill di setup intervista i responsabili di un progetto, registra ogni scelta con l'autore o la ragione del salto, e scrive la cartella filierai/."
+description: "Come il wizard di setup procede un passo alla volta, registra ogni scelta con l'autore o la ragione del salto, e scrive la cartella filierai/."
 ---
 
 import Version from '../../../../components/Version.astro';
@@ -13,39 +13,114 @@ FilierAI <Version /> è rilasciato, con gli skill che questa pagina descrive. Si
 
 ## <a id="start" />Avviare il setup
 
-Apri Claude Code nel progetto, su un ramo, e chiedilo con parole tue, per esempio «configura FilierAI su questo progetto». Lo skill allora:
+Apri Claude Code nel progetto e chiedilo con parole tue, per esempio «configura FilierAI su questo progetto». Lo skill ti guida con un wizard: vedi un passo, rispondi nella chat, e compare il successivo. Non viene scritto niente prima che tu abbia definito i primi due passi.
 
-1. legge le dichiarazioni dei plugin di dominio installati e ti mostra le loro versioni e ogni avviso. Quando il progetto abilita dal suo marketplace un plugin che non è installato da lì, ti dà il comando che lo installa, `claude plugin install <plugin>@<marketplace> --scope project`, e non lo lancia;
-2. ti chiede il tuo ruolo nel progetto e le aree di cui sei responsabile, e scrive la mappa dei ruoli;
-3. legge ciò che il repository dice già (README, file di istruzioni, registri delle decisioni, script di build, CI), così da proporti quelle risposte invece di chiedertele.
+La stessa richiesta continua un setup che avevi interrotto, o ne rivede uno finito: il wizard chiede solo i temi che non hanno ancora una risposta.
+
+## <a id="step" />Com'è fatto un passo
+
+Ogni passo, dal primo all'ultima approvazione, ha la stessa forma:
+
+```text
+# STEP 2 - ARCHITETTURA GLOBALE DELL'APPLICAZIONE
+
+Goal of the step: definire la forma dell'applicazione prima che gli strati
+e l'accesso ai dati ci si appoggino.
+
+<che cosa lo skill ha letto nel progetto, che cosa significa ogni proposta,
+perché quella suggerita è adatta e quando lo sarebbe un'altra>
+
+# QUESTIONS / PROPOSALS
+
+A) [Suggested] Monolite modulare: moduli per sottodominio, chiamate sincrone, ...
+   Adatto a un'applicazione con tre aree di business
+B) Monolite semplice: un solo modulo, consistenza forte ovunque, ...
+   Giusto per un servizio che resterà una sola feature
+C) Microservizi: eventi fra i moduli, un'unità per modulo, ...
+   Giusto quando più team rilasciano con calendari propri
+```
+
+Rispondi con:
+
+- **una lettera**, per prendere quella proposta;
+- **una lettera e una modifica**, come `A, ma a eventi`;
+- **una domanda o un dubbio**: lo skill risponde, poi mostra di nuovo lo stesso passo con lo stesso numero;
+- **parole tue**: una scelta fuori dalle proposte si registra come l'hai detta;
+- **la richiesta di andare tema per tema**: l'area si affronta allora con un passo per ogni tema.
+
+Le intestazioni, `Goal of the step:` e `[Suggested]` restano in inglese in ogni lingua. Il resto del passo è nella lingua che hai scelto.
+
+## <a id="first-steps" />I primi due passi
+
+**Passo 0, le lingue.** Ne definisce due: quella in cui parli con FilierAI, e quella dei documenti che il setup scrive nel progetto. Il suggerimento prende la prima dalla tua richiesta e la seconda dai documenti che il progetto ha già, o l'inglese quando non ne ha. I nomi e i valori dei campi nei file restano in inglese.
+
+**Passo 1, ruolo, stack e worktree.** Si apre con la versione di FilierAI installata, se è l'ultima, e con i plugin di dominio e i loro avvisi. Poi propone, perché tu confermi o corregga:
+
+- il tuo ruolo nel progetto, le aree di cui sei responsabile e il tuo account, letto dal login locale della CLI di GitHub quando c'è;
+- lo stack, come lo mostrano i file del progetto;
+- dove lavora il setup: un ramo, mai quello di integrazione, in un worktree o nel checkout.
+
+Lo skill legge prima il README, i file di istruzioni, i registri delle decisioni, lo script di build e la CI, così un passo successivo ti propone quelle risposte da confermare invece di chiedertele.
 
 ## <a id="interview" />L'intervista
 
-Le domande seguono la tassonomia della suite: undici rami, come architettura, dominio, codice, frontend e sicurezza, ciascuno con i suoi temi di secondo livello. Un'intervista completa sarebbe lunga, quindi si parte dai rami:
+I passi che seguono percorrono la tassonomia della suite: undici rami, come architettura, dominio, codice, frontend e sicurezza, ciascuno con i suoi temi di secondo livello. **Un passo copre un ramo**, e ogni proposta è un insieme coerente di risposte per tutti i suoi temi aperti.
 
-- **Rami.** Per ogni ramo dici una volta se si applica. Un ramo che non si applica, come il frontend di un progetto senza interfaccia utente, si registra come saltato con la tua ragione, e nessuno dei suoi temi viene chiesto. Lo skill mostra prima i temi di ogni ramo: quando solo alcuni non si applicano, salta solo quelli. Un backend CRUD, per esempio, salta l'intero ramo tattico del domain-driven design e risponde comunque al ramo della persistenza, a cui risponde ogni progetto che conserva dati.
-- **Temi, per costo di una risposta sbagliata.** Prima i temi che cadono in una categoria strutturale, come i confini transazionali o lo schema dei dati. Ogni domanda dà le opzioni del tema, una raccomandazione con pro e contro, e il plugin di dominio il cui metodo la sostiene. Dove nessun plugin copre ancora il tema, la domanda lo dice.
-- **La tua risposta.** Decidi, deleghi il tema a qualcun altro, lo lasci aperto o lo salti. Ogni risposta si registra con il suo autore; i temi aperti e saltati portano la loro ragione. La risposta di chi non è responsabile dell'area resta proposta finché il responsabile non la conferma.
+- **Prima i temi strutturali.** I temi che cadono in una categoria strutturale, come i confini transazionali o lo schema dei dati, aprono la spiegazione del passo, perché lì una risposta sbagliata costa di più.
+- **Saltare.** Quando un ramo può non applicarsi, come il frontend di un progetto senza interfaccia utente, una delle proposte lo salta, con la tua ragione. Quando non si applicano solo alcuni temi, si saltano solo quelli. Una risposta può anche ritirare temi di altri rami, e il wizard non li chiede.
+- **La tua risposta.** Decidi, deleghi un tema a qualcun altro, lo lasci aperto o lo salti. Ognuna delle ultime tre vuole la sua ragione. Ogni risposta si registra con il suo autore, un file per tema. La risposta di chi non è responsabile dell'area resta proposta finché il responsabile non la conferma. Un tema a cui non hai risposto resta senza risposta: lo skill non lo riempie mai con un'ipotesi.
+- **Conflitti.** Quando una nuova decisione ne contraddice una registrata, restano aperte entrambe sulla parte in comune, e lo skill nomina i due responsabili.
 
-Le decisioni sul prodotto, come lo stile architetturale o la divisione in strati, si registrano come architecture decision record con eng-skills, se sei d'accordo. FilierAI tiene a parte le proprie decisioni: quali controlli girano, quali revisori, chi è responsabile di che cosa, il modello meno capace ammesso a scrivere codice.
+Le decisioni sul prodotto, come lo stile architetturale o la divisione in strati, si registrano come architecture decision record con eng-skills, in un passo a parte, se sei d'accordo.
 
 `filierai project coverage` mostra in ogni momento quali temi sono decisi, delegati, aperti, saltati o non ancora raggiunti.
 
+## <a id="missing-plugin" />Quando manca un plugin
+
+Il metodo di ogni tema viene da uno skill di un [plugin di dominio](/filierai-docs/it/reference/plugins/). Con i quattro plugin della suite installati, ogni tema ne ha uno. Senza il plugin, il passo pone comunque la domanda guida del tema e registra la tua risposta con `method: none`. Nomina il plugin e lo skill che portano il metodo, e dice perché il metodo non è disponibile: il plugin non è installato, per esempio, o la sua versione non copre il tema.
+
+Un plugin che manca non ferma mai il setup. Quando il progetto abilita un plugin dal suo marketplace e il plugin non è installato da lì, il passo 1 mostra il comando che lo installa, `claude plugin install <plugin>@<marketplace> --scope project`, e lo lascia a te.
+
+## <a id="models" />Un modello per ogni stazione
+
+Prima di scrivere i file, un passo definisce il modello su cui gira ogni stazione della [linea](/filierai-docs/it/manual/line/):
+
+| Stazione | Il suo lavoro | Suggerito | Il più debole ammesso |
+|---|---|---|---|
+| `intake` (presa in carico) | smista un task: ne abbozza il piano e propone una soglia | `haiku` | `haiku` |
+| `analysis`, `specification` | pianificano la modifica e scrivono i criteri che la revisione giudica | `sonnet` | `sonnet` |
+| `implementation` | scrive il codice di prodotto | `sonnet` | `sonnet` |
+| `reviewer` | giudica il codice: il revisore indipendente e i revisori di dominio | `sonnet` | `sonnet` |
+
+Le alternative portano `implementation`, `reviewer` o entrambi a `opus`, o tengono `intake` su `sonnet`. La risposta va nella [chiave `models` di `line.md`](/filierai-docs/it/reference/line-configuration/#models). Per ogni stazione che porti sopra il valore predefinito, il setup registra anche una decisione, e `filierai project check` rifiuta poi un modello più debole per quella stazione. I controlli e i gate della linea sono comandi e non usano modelli.
+
 ## <a id="phases" />Fasi e approvazione
 
-Il setup lavora in due fasi. Ognuna lascia qualcosa di utilizzabile e si chiude con la tua approvazione, registrata con il tuo ruolo e la data.
+Il setup lavora in due fasi. Ognuna lascia qualcosa di utilizzabile e si chiude con un passo che chiede la tua approvazione, registrata con il tuo ruolo e la data.
 
 | Fase | Che cosa scrive |
 |---|---|
-| Avvio del repository | le decisioni, la mappa dei controlli, l'indice della cartella, una breve sezione di `AGENTS.md`, il percorso della cartella delle tracce e, alla fine, la configurazione della linea, `line.md` |
+| Avvio del repository | le decisioni, la mappa dei controlli, l'indice della cartella, una breve sezione di `AGENTS.md`, il percorso della cartella delle tracce e la configurazione della linea, `line.md` |
 | Riferimento backend | un pattern per ogni costrutto della feature di riferimento del backend, che punta al codice canonico e al test che lo verifica |
 
-Lo skill propone `line.md` dai valori predefiniti del suo formato, con il ramo di integrazione del progetto. La strategia per i conflitti e i trattamenti li decidi tu (questa versione esegue un task alla volta), e la strategia per i conflitti è registrata come decisione. La linea parte quando il setup è unito: lanci `filierai line init <ramo di integrazione>`.
+La configurazione della linea ha un passo suo. Il suggerimento sono i valori predefiniti del suo formato, con il ramo di integrazione del progetto. La strategia per i conflitti e i trattamenti li decidi tu (questa versione esegue un task alla volta), e la strategia per i conflitti è registrata come decisione. La linea parte quando il setup è unito: lanci `filierai line init <ramo di integrazione>`.
 
-Prima di chiederti l'approvazione, lo skill esegue `filierai project check` e ti mostra ogni artefatto con la decisione che realizza. Puoi fermarti dopo una fase, o anticipare la successiva.
+Prima di chiederti un'approvazione, lo skill esegue `filierai project check` e ti mostra ogni artefatto con la decisione che realizza. Approvi, indichi che cosa rivedere, o ti fermi lì e riprendi più tardi.
+
+## <a id="decisions" />Che cosa va in `filierai/decisions/`
+
+Le decisioni di questa cartella riguardano l'harness, non il prodotto: quali controlli girano, quali revisori, chi è responsabile di che cosa, quali strumenti, il modello più debole su cui una stazione può girare. Non sono architecture decision record.
+
+- **Da dove vengono.** Ognuna nomina, in `sources`, le risposte dell'intervista da cui viene. Anche i passi propri del setup si registrano come risposte: `setup.languages`, `setup.roles`, `setup.models` e `setup.line`.
+- **Che cosa le applica.** Ognuna nomina, in `realized_by`, i file che la mettono in pratica, come `filierai/checks.md`.
+- **Chi le legge.** Gli agenti leggono quelle che riguardano la loro modifica prima di scrivere codice. La presa in carico della linea le legge per dichiarare che cosa tocca un task. Lo skill close le usa per capire quali modifiche strutturali sono coperte. `filierai project check` verifica che stiano insieme.
+
+I campi sono in [Decisioni](/filierai-docs/it/reference/project-folder/#decisions).
 
 ## <a id="next" />Poi
 
 - [La cartella filierai/](/filierai-docs/it/reference/project-folder/): il formato di ogni file.
+- [Portare un task lungo la linea](/filierai-docs/it/manual/line/), quando il setup è unito.
 - [Chiudere una modifica](/filierai-docs/it/manual/close/): come si usa la mappa dei controlli.
+- [Aggiornare un progetto già configurato](/filierai-docs/it/manual/install/#update), quando la sua cartella è stata scritta da una versione precedente.
 - [V1, il registro degli strumenti di laboratorio](/filierai-docs/it/cases/v1/): un setup che salta i rami che non gli servono.
