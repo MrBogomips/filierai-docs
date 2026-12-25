@@ -1,6 +1,6 @@
 ---
 title: "Verificare l'installazione con il doctor"
-description: "Come il doctor di FilierAI verifica Node, il comando filierai, git, gh, i plugin di dominio, il contratto, gli hook e la cartella filierai/, e propone i rimedi."
+description: "Come il doctor di FilierAI verifica Node, il comando filierai, la tua shell, git, gh, i plugin, gli hook e la cartella filierai/, e propone i rimedi."
 ---
 
 import Version from '../../../../components/Version.astro';
@@ -17,7 +17,7 @@ Chiedi a Claude di lanciare lo skill doctor, `/filierai:doctor`, nel progetto. L
 
 ```sh
 filierai doctor               # il progetto nella cartella corrente
-filierai doctor --root <dir>  # un altro progetto
+filierai doctor --root <cartella>  # un altro progetto
 filierai doctor --json        # lo stesso rapporto in JSON
 ```
 
@@ -29,7 +29,7 @@ filierai doctor --json        # lo stesso rapporto in JSON
 | `tool` | il comando `filierai` parte, con la sua unica dipendenza installata |
 | `path` | `filierai` è nel percorso dei comandi della tua shell, [fuori da Claude Code](#path) |
 | `git` | git è sul percorso dei comandi, e il progetto è in un repository Git |
-| `gh` | la CLI di GitHub è sul percorso dei comandi e ha un accesso attivo. Ne legge solo l'esito, mai l'account |
+| `gh` | la CLI di GitHub è sul percorso dei comandi e ha un accesso attivo. Ne legge solo il codice di uscita, mai l'account |
 | `plugin:<nome>` | ogni plugin di dominio della suite: installato, abilitato, con versione e dichiarazione, come li legge `filierai project plugins`. Quando il progetto abilita il plugin come `<plugin>@<marketplace>`, controlla anche che sia installato da quel marketplace e, quando il marketplace del progetto fissa una versione o un tag di versione, a quella versione; un pin solo a un commit non si confronta. Se no, avvisa, nomina le due fonti e propone `claude plugin install <plugin>@<marketplace> --scope project`. Un plugin su un contratto precedente che FilierAI legge ancora riceve un avviso con il comando che lo aggiorna: nell'ambito del progetto quando il progetto lo abilita dal proprio marketplace, e l'avviso dice quando il pin di quel marketplace trattiene l'aggiornamento |
 | `plugin-sources` | compare solo quando le impostazioni del progetto o il suo marketplace non si possono leggere: allora non si sa quali plugin il progetto abilita, e il controllo non è eseguito |
 | `contract` | le versioni di tassonomia e principi che i plugin dichiarano, confrontate con le copie di FilierAI (le tassonomie 0.6 e 0.7 sono accettate entrambe, anche insieme), e la versione di eng-skills confrontata con l'intervallo che FilierAI accetta |
@@ -47,7 +47,7 @@ Il collegamento nomina la cartella della versione installata. Lancia di nuovo il
 Ogni controllo ha uno di quattro esiti:
 
 - **ok**: niente da fare;
-- **avviso** (`warning`): FilierAI funziona, con meno. Un plugin di dominio facoltativo assente, per esempio, fa sì che i suoi argomenti abbiano solo la domanda guida;
+- **avviso** (`warning`): FilierAI funziona, con meno. Un plugin di dominio facoltativo assente, per esempio, fa sì che i suoi temi abbiano solo la domanda guida;
 - **errore** (`error`): FilierAI non può lavorare come deve finché non lo correggi;
 - **non eseguito** (`not run`): il controllo non è potuto partire, e il rapporto dice perché. Un controllo che usa il comando `filierai` non parte quando il comando non si avvia, e i controlli dei plugin non partono quando `claude plugin list` non si può leggere.
 

@@ -83,20 +83,20 @@ Tre regole, che `filierai project check` fa rispettare:
 
 - **Una decisione viene da una risposta.** `sources` non nomina mai un altro file, nemmeno uno generato dal setup, come `roles.md`. L'unica eccezione è una decisione ancora `open`: la candidata che scrive la [chiusura di una modifica](/filierai-docs/it/manual/close/) cita i percorsi cambiati finché il suo responsabile non risponde.
 - **L'indice non applica niente.** `realized_by` non nomina mai `filierai/README.md`. Una decisione `tool` confermata che nessun file del progetto applica ancora non ha `realized_by`.
-- **Un minimo è un minimo.** Una stazione il cui modello in `line.md` è più debole di quello che una decisione `minimum-model` confermata nomina per lei fa fallire il controllo.
+- **Un minimo è un limite inferiore.** Una stazione il cui modello in `line.md` è più debole di quello che una decisione `minimum-model` confermata nomina per lei fa fallire il controllo.
 
 Corpo: la decisione e la sua ragione, in al più 15 righe.
 
 ## <a id="patterns" />Pattern
 
-`patterns/<pattern>.md` indica il codice canonico da imitare per un costrutto. I primi cinque campi sono il formato dei rimandi al codice della suite, così il plugin di dominio a cui appartiene il pattern legge lo stesso file: il setup imposta la chiave `pattern_refs`, nel front matter del file di tailoring del plugin, a `filierai/patterns`. `variant` si omette quando la regola non ne ha.
+`patterns/<pattern>.md` indica il codice canonico da imitare per un costrutto. I primi cinque campi sono il formato dei riferimenti al codice della suite, così il plugin di dominio a cui appartiene il pattern legge lo stesso file: il setup imposta la chiave `pattern_refs`, nel front matter del file di tailoring del plugin, a `filierai/patterns`. `variant` si omette quando la regola non ne ha.
 
 | Campo | Valori |
 |---|---|
 | `pattern`, `rules`, `variant` | l'identificativo del pattern, le regole del plugin di dominio che applica, la variante scelta |
 | `reference`, `commit` | il codice canonico come `percorso:riga`, e il commit a cui è stato letto |
 | `area`, `owner`, `status` | l'area, il ruolo responsabile, `proposed`, `confirmed` o `retired` |
-| `adr`, `verification` | i registri delle decisioni dietro il pattern; i test che lo verificano, obbligatori una volta confermato |
+| `adr`, `verification` | gli architecture decision record dietro il pattern; i test che lo verificano, obbligatori una volta confermato |
 | `applies_to`, `not_applies_to`, `last_reviewed` | dove si applica e dove no; la data dell'ultima revisione |
 
 Corpo: tre sezioni, `When`, `When not` e `Notes`, in al più 20 righe. Un pattern proposto il cui codice non esiste ancora non ha `reference` né `commit`. `filierai project check` segnala un pattern il cui file canonico è cambiato dopo il suo commit.
@@ -113,7 +113,7 @@ Corpo: tre sezioni, `When`, `When not` e `Notes`, in al più 20 righe. Un patter
 | `reason` | obbligatoria se aperto o saltato |
 | `author`, `area`, `date` | chi ha risposto, per quale area, quando |
 | `method` | il plugin e lo skill il cui metodo sostiene il tema, o `none` |
-| `delegated_to`, `decision`, `adr` | il ruolo a cui il tema è delegato; la decisione o il registro della decisione prodotti dalla risposta |
+| `delegated_to`, `decision`, `adr` | il ruolo a cui il tema è delegato; la decisione o l'architecture decision record prodotti dalla risposta |
 
 Un tema di primo livello saltato salta tutto il suo ramo, e vale come risposta `none` per i temi la cui condizione lo legge. Un tema di primo livello che si applica non ha bisogno di una risposta propria. Una sessione successiva sostituisce la risposta precedente allo stesso tema. La copertura non elenca i passi propri del setup.
 
@@ -146,4 +146,4 @@ Un controllo computazionale è un comando, eseguito dalla radice del progetto, i
 
 ## <a id="roles" />Mappa dei ruoli
 
-`roles.md` elenca ogni ruolo con gli account della piattaforma che lo hanno e le aree di cui è responsabile. È l'unico file che contiene nomi di account: ogni altro file nomina le persone per ruolo.
+`roles.md` elenca ogni ruolo con gli account della piattaforma di hosting che lo hanno e le aree di cui è responsabile. È l'unico file che contiene nomi di account: ogni altro file nomina le persone per ruolo.

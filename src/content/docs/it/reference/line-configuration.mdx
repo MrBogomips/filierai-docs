@@ -90,7 +90,7 @@ treatments:
 | `models` | il [modello di ogni stazione](#models) |
 | `thresholds` | i nomi delle soglie, dal rischio più basso al più alto |
 | `floor_rules` | le [regole](#floor-rules) che stabiliscono la soglia minima di un task |
-| `gates.implementation-exit.max_holds` | quante volte, in un giro, il gate alla fine dell'implementazione può trattenere la stazione; alla successiva il task si ferma per una persona |
+| `gates.implementation-exit.max_holds` | quante volte, in un giro, il gate alla fine dell'implementazione può trattenere la stazione; alla successiva il task si ferma (`escalated`) finché non interviene una persona |
 | `treatments` | un [trattamento](#treatments) per soglia; una soglia senza trattamento è un errore |
 
 ## <a id="models" />Modelli
@@ -104,7 +104,7 @@ treatments:
 | `implementation` | `sonnet` | scrive il codice di prodotto |
 | `reviewer` | `sonnet` | giudica il codice: il revisore indipendente e i revisori di dominio |
 
-Un modello sotto questa tabella è un errore. Lo è anche un modello sotto quello che una [decisione `minimum-model`](/filierai-docs/it/reference/project-folder/#decisions) confermata del progetto nomina per quella stazione:
+Un modello più debole di quello ammesso in tabella è un errore. Lo è anche uno più debole di quello che una [decisione `minimum-model`](/filierai-docs/it/reference/project-folder/#decisions) confermata del progetto nomina per quella stazione:
 
 ```text
 ERROR   filierai/line.md: models.implementation must be sonnet or stronger (haiku < sonnet < opus < fable)
@@ -115,7 +115,7 @@ Un file senza `models` è valido: ogni stazione gira allora su `sonnet`, quindi 
 
 ## <a id="floor-rules" />Regole di soglia minima
 
-Ogni regola ha un `id` che comincia con `fr-`, una condizione (`when`) e la soglia più bassa che un task corrispondente può ricevere (`floor`). Il minimo del task è il più alto fra le regole che corrispondono; quando non ne corrisponde nessuna, è la soglia più bassa.
+Ogni regola ha un `id` che comincia con `fr-`, una condizione (`when`) e la soglia più bassa che un task corrispondente può ricevere (`floor`). Il minimo del task è il più alto fra i minimi delle regole che corrispondono; quando non ne corrisponde nessuna, è la soglia più bassa.
 
 | `when` | Corrisponde quando il task tocca |
 |---|---|
@@ -134,7 +134,7 @@ Lo strumento applica le regole due volte: a ciò che il piano dichiara, e al dif
 |---|---|
 | `confirm` | chi conferma la soglia: `person` (predefinito), o `auto`, lo strumento, senza aspettare |
 | `chain` | le fasi, in quest'ordine e ciascuna al più una volta: `analysis`, `specification`, `implementation`, `review`, `human-review`, `merge`. `implementation` e `merge` ci sono sempre |
-| `max_reworks` | quante rilavorazioni può avere un task; il fallimento dopo l'ultima lo ferma per una persona |
+| `max_reworks` | quante rilavorazioni può avere un task; il fallimento dopo l'ultima lo ferma (`escalated`) finché non interviene una persona |
 | `reviewers` | `checks`, `independent`, `domain`, `area-owner`. I primi tre sono automatici e rispondono per primi; [il responsabile dell'area arriva per ultimo](/filierai-docs/it/manual/line/#review) |
 | `approvals` | le fasi che una persona deve approvare prima che il task le lasci |
 | `requires_decision` | se ogni decisione che il task dichiara deve essere confermata prima che l'implementazione cominci; per default `false` |

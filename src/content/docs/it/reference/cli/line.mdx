@@ -12,7 +12,7 @@ Il gruppo `line` del [comando `filierai`](/filierai-docs/it/reference/cli/) fa a
 - Lancialo dalla cartella del progetto: il gruppo non ha l'opzione `--root`. Ogni comando tranne `init` vuole un checkout che `init` ha preparato.
 - `--json` stampa lo stesso risultato in JSON. `filierai line <comando> --help` stampa gli argomenti del comando e non esegue niente.
 - Tutto ciò che segue un `--` isolato è un argomento, qualunque aspetto abbia.
-- Il codice di uscita è 0 quando il comando ha fatto il suo lavoro, 1 quando ha rifiutato o il task non va avanti, come con un gate che trattiene, e 2 quando il gruppo o il comando non esiste.
+- Il codice di uscita è 0 quando il comando ha fatto il suo lavoro, 1 quando ha rifiutato o il task non va avanti, come con un gate che lo trattiene, e 2 quando il gruppo o il comando non esiste.
 - I comandi con `--role` sono di una persona. Lo strumento verifica che l'account collegato alla CLI di GitHub [abbia il ruolo](/filierai-docs/it/manual/line/#role).
 - L'identificativo di un task è `t-` e quattro cifre.
 
@@ -25,7 +25,7 @@ Il gruppo `line` del [comando `filierai`](/filierai-docs/it/reference/cli/) fa a
 | `confirm` | `<task> [<soglia>] --role <ruolo> [--reason <testo>]` | Conferma la soglia di un task. Una soglia diversa da quella proposta vuole `--reason` |
 | `answer` | `<task> phase\|raise\|declarations\|checks\|pull-request --approve\|--reject --role <ruolo> [--reason <testo>]` | Registra la risposta a ciò che un task chiede |
 | `verdict` | `<task> <file del verdetto> --role <ruolo>` | Registra il verdetto del responsabile dell'area, quando ogni revisore automatico è passato |
-| `restart` | `<task> <fase> --role <ruolo> --reason <testo> [--new-round]` | Riavvia un task fermo a un limite |
+| `restart` | `<task> <fase> --role <ruolo> --reason <testo> [--new-round]` | Riavvia un task fermo a un limite (`escalated`) |
 | `abandon` | `<task> --role <ruolo> --reason <testo>` | Toglie un task dalla linea |
 | `rebuild` | `<task>` | Riscrive l'intestazione di un task dal suo registro |
 

@@ -48,19 +48,19 @@ Rispondi con:
 - **parole tue**: una scelta fuori dalle proposte si registra come l'hai detta;
 - **la richiesta di andare tema per tema**: l'area si affronta allora con un passo per ogni tema.
 
-Le intestazioni, `Goal of the step:` e `[Suggested]` restano in inglese in ogni lingua. Il resto del passo è nella lingua che hai scelto.
+Le parole fisse della forma, `STEP`, `Goal of the step:`, `QUESTIONS / PROPOSALS` e `[Suggested]`, restano in inglese in ogni lingua. Il resto del passo è nella lingua che hai scelto.
 
 ## <a id="first-steps" />I primi due passi
 
 **Passo 0, le lingue.** Ne definisce due: quella in cui parli con FilierAI, e quella dei documenti che il setup scrive nel progetto. Il suggerimento prende la prima dalla tua richiesta e la seconda dai documenti che il progetto ha già, o l'inglese quando non ne ha. I nomi e i valori dei campi nei file restano in inglese.
 
-**Passo 1, ruolo, stack e worktree.** Si apre con la versione di FilierAI installata, se è l'ultima, e con i plugin di dominio e i loro avvisi. Poi propone, perché tu confermi o corregga:
+**Passo 1, ruolo, stack e worktree.** Si apre con la versione di FilierAI installata, dice se è l'ultima, e mostra i plugin di dominio con i loro avvisi. Poi propone, perché tu confermi o corregga:
 
 - il tuo ruolo nel progetto, le aree di cui sei responsabile e il tuo account, letto dal login locale della CLI di GitHub quando c'è;
 - lo stack, come lo mostrano i file del progetto;
 - dove lavora il setup: un ramo, mai quello di integrazione, in un worktree o nel checkout.
 
-Lo skill legge prima il README, i file di istruzioni, i registri delle decisioni, lo script di build e la CI, così un passo successivo ti propone quelle risposte da confermare invece di chiedertele.
+Lo skill legge prima il README, i file di istruzioni, gli architecture decision record, lo script di build e la CI, così un passo successivo ti propone quelle risposte da confermare invece di chiedertele.
 
 ## <a id="interview" />L'intervista
 
@@ -113,7 +113,7 @@ Le decisioni di questa cartella riguardano l'harness, non il prodotto: quali con
 
 - **Da dove vengono.** Ognuna nomina, in `sources`, le risposte dell'intervista da cui viene. Anche i passi propri del setup si registrano come risposte: `setup.languages`, `setup.roles`, `setup.models` e `setup.line`.
 - **Che cosa le applica.** Ognuna nomina, in `realized_by`, i file che la mettono in pratica, come `filierai/checks.md`.
-- **Chi le legge.** Gli agenti leggono quelle che riguardano la loro modifica prima di scrivere codice. La presa in carico della linea le legge per dichiarare che cosa tocca un task. Lo skill close le usa per capire quali modifiche strutturali sono coperte. `filierai project check` verifica che stiano insieme.
+- **Chi le legge.** Gli agenti leggono quelle che riguardano la loro modifica prima di scrivere codice. La presa in carico della linea le legge per dichiarare che cosa tocca un task. Lo skill close le usa per capire quali modifiche strutturali sono coperte. `filierai project check` verifica che siano coerenti tra loro.
 
 I campi sono in [Decisioni](/filierai-docs/it/reference/project-folder/#decisions).
 

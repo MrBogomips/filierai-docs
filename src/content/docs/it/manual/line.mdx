@@ -58,7 +58,7 @@ La soglia è il livello di rischio del task, e decide quanto processo riceve. Qu
 | Ragione tipica | nessuna regola corrisponde | un manifesto delle dipendenze, o più di 400 righe | un file canonico, una migrazione dei dati, la cartella `filierai/` o le istruzioni degli agenti | un percorso o una decisione in una categoria strutturale |
 | Chi la conferma | lo strumento | una persona | una persona | una persona |
 | Fasi | specifica, implementazione, revisione, merge | le stesse, dopo l'analisi | le stesse di `medium`, con la revisione di una persona prima del merge | le stesse di `high` |
-| Revisori | checks, independent | e domain | e domain | e domain, poi il responsabile dell'area |
+| Revisori | checks, independent | checks, independent, domain | checks, independent, domain | checks, independent, domain, poi il responsabile dell'area |
 | Specifica approvata da una persona | no | no | sì | sì |
 | Rilavorazioni ammesse | 2 | 2 | 3 | 3 |
 | Merge | pull request | pull request | pull request | pull request, con le revisioni dei code owner |
@@ -86,7 +86,7 @@ Lo strumento applica di nuovo le stesse regole al diff reale alla fine di ogni i
 2. **Rispondono tutti, anche dopo che uno è fallito.** Se qualcuno è fallito, la revisione finisce lì e la rilavorazione comincia subito, con i rilievi di tutti. Non si chiede niente a nessuno.
 3. **Il responsabile dell'area arriva per ultimo**, solo quando il trattamento ha `area-owner` e ogni revisore automatico è passato. Prima di allora lo strumento rifiuta quel verdetto.
 
-Un task che fallisce più volte di quante il suo trattamento ammette si ferma (`escalated`) finché una persona non lo riavvia o lo abbandona. Un revisore di dominio il cui plugin non è installato non è mai sostituito: il task si ferma e nomina il plugin.
+Un task che fallisce più volte di quante il suo trattamento ammette si ferma a un limite (`escalated`) finché una persona non lo riavvia o lo abbandona. Un revisore di dominio il cui plugin non è installato non è mai sostituito: il task si ferma e nomina il plugin.
 
 ## <a id="answers" />Rispondere a ciò che la linea chiede
 
@@ -101,7 +101,7 @@ Un task che fallisce più volte di quante il suo trattamento ammette si ferma (`
 | una soglia più alta | `answer <task> raise --approve --role <ruolo>` |
 | la pull request | una revisione che approva su GitHub, o `answer <task> pull-request --approve --role <ruolo>` |
 | il verdetto del responsabile dell'area | `verdict <task> <file del verdetto> --role <ruolo>` |
-| una decisione su un task fermo a un limite | `restart <task> <fase> --role <ruolo> --reason <testo>`, o `abandon <task> --role <ruolo> --reason <testo>` |
+| una decisione su un task fermo a un limite (`escalated`) | `restart <task> <fase> --role <ruolo> --reason <testo>`, o `abandon <task> --role <ruolo> --reason <testo>` |
 
 Per rifiutare usa `--reject` con un `--reason`: la ragione va alla stazione che rilavora il task. L'autore di una pull request non può approvarla su GitHub, quindi un progetto con un solo maintainer approva con `answer`. Dove il merge aspetta i code owner, `answer` da solo non basta.
 
