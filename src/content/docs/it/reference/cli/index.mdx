@@ -1,6 +1,6 @@
 ---
 title: "Riferimento del comando filierai"
-description: "Riferimento del comando filierai: i suoi tre gruppi, le opzioni che ogni comando accetta, i codici di uscita e la versione che stampa."
+description: "Riferimento del comando filierai: i suoi quattro gruppi, le opzioni che ciascuno accetta, i codici di uscita e come leggere la versione installata."
 ---
 
 import Version from '../../../../../components/Version.astro';
@@ -19,18 +19,39 @@ Il primo argomento indica un gruppo di comandi:
 |---|---|
 | [`filierai project`](/filierai-docs/it/reference/cli/project/) | Legge la cartella `filierai/` del progetto: check, coverage, checks, plugins, traces, frictions |
 | [`filierai doctor`](/filierai-docs/it/reference/cli/doctor/) | Verifica l'installazione di FilierAI e ciò che le serve, e propone le correzioni |
-| `filierai line` | Fa avanzare i task sulla linea; lo lanciano il supervisore e le stazioni della linea |
+| [`filierai line`](/filierai-docs/it/reference/cli/line/) | Fa avanzare i task sulla linea; lo lancia il supervisore della linea, e una persona per i passi che le spettano |
+| [`filierai version`](#version) | Dice quale versione è installata e se è l'ultima rilasciata |
 
 `filierai <gruppo> --help` elenca i comandi di un gruppo.
 
 ## <a id="options" />Opzioni e codice di uscita
 
-Ogni comando accetta `--json`, che stampa lo stesso risultato in JSON, e `--root <cartella>`, la radice del progetto, per default la cartella corrente. Il codice di uscita è 0 quando il comando è riuscito, 1 quando è fallito o ha rifiutato, 2 quando la chiamata era malformata.
+Ogni comando accetta `--json`, che stampa lo stesso risultato in JSON. Le altre opzioni comuni dipendono dal gruppo:
 
-## <a id="version" />`filierai --version`
+| Gruppo | `--root <cartella>` | `--help` |
+|---|---|---|
+| `project` | la radice del progetto, per default la cartella corrente | dopo il gruppo |
+| `doctor` | la radice del progetto, per default la cartella corrente | dopo il gruppo |
+| `line` | non accettata: lancialo dalla cartella del progetto | dopo il gruppo, o dopo un comando per i suoi argomenti |
+| `version` | non accettata | dopo il gruppo |
 
-Stampa la versione del plugin, come la dichiara il suo manifest. Come `--help`, risponde prima che un gruppo venga caricato, quindi funziona anche quando manca la dipendenza del comando.
+Il codice di uscita è 0 quando il comando è riuscito, 1 quando è fallito o ha rifiutato, 2 quando la chiamata era malformata.
 
-```text
-filierai --version
-```
+## <a id="shell" />Nella tua shell
+
+Claude Code mette `filierai` nel percorso dei comandi della propria shell soltanto. Per scrivere un comando nel tuo terminale, come quelli che [la linea](/filierai-docs/it/manual/line/) lascia a una persona, collega il comando in una cartella del tuo percorso: `filierai doctor` [lo verifica e stampa il link da creare](/filierai-docs/it/manual/doctor/#path).
+
+## <a id="version" />`filierai version`
+
+Dice in una riga la versione installata e se è l'ultima rilasciata. Confronta la versione nel manifest del plugin con i tag di rilascio del repository di FilierAI, che legge dalla rete con git.
+
+| Situazione | Che cosa stampa |
+|---|---|
+| L'ultima | `FilierAI <versione> is installed: it is the latest release.` |
+| Esiste una versione successiva | l'ultima rilasciata e il comando che aggiorna FilierAI |
+| Più nuova dell'ultima rilasciata | che è più nuova, e qual è l'ultima rilasciata |
+| I tag non si possono leggere | che la verifica non è stata possibile, e perché |
+
+Accetta `--json`. Il codice di uscita è 0 in tutti e quattro i casi, e 2 per una chiamata malformata.
+
+`filierai --version` stampa solo il numero, senza la rete. Entrambi rispondono anche quando manca la dipendenza del comando.

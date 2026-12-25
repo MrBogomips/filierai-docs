@@ -11,17 +11,24 @@ Ogni comando accetta `--json`, che stampa lo stesso risultato in JSON, e `--root
 
 ## <a id="check" />`filierai project check`
 
-Valida la cartella `filierai/`: campi obbligatori, valori ammessi, identificativi uguali al nome del file, rimandi che si risolvono, ruoli che la mappa dei ruoli conosce, commit dei pattern nella storia del ramo corrente. Fallisce su un errore di forma, e sul commit di un pattern che uno squash merge ha lasciato fuori dalla storia. Riporta anche segnali che non lo fanno fallire: un corpo oltre il budget, un pattern il cui file canonico è cambiato dopo il suo commit, una risposta fuori dalle opzioni del tema, un file di tailoring di un plugin di dominio il cui `pattern_refs` non indica `filierai/patterns` o sta nel corpo del file invece che nel suo front matter, una risposta su un tema che la tassonomia ha ritirato, un indice scritto su una tassonomia precedente.
+Valida la cartella `filierai/`: campi obbligatori, valori ammessi, identificativi uguali al nome del file, rimandi che si risolvono, ruoli che la mappa dei ruoli conosce, commit dei pattern nella storia del ramo corrente, decisioni i cui `sources` sono risposte dell'intervista e i cui `realized_by` non nominano mai l'indice, e i modelli di `line.md` rispetto alle decisioni `minimum-model` del progetto. Fallisce su un errore di forma, e sul commit di un pattern che uno squash merge ha lasciato fuori dalla storia. Riporta anche segnali che non lo fanno fallire: un corpo oltre il budget, un pattern il cui file canonico è cambiato dopo il suo commit, una risposta fuori dalle opzioni del tema, un file di tailoring di un plugin di dominio il cui `pattern_refs` non indica `filierai/patterns` o sta nel corpo del file invece che nel suo front matter, una risposta su un tema che la tassonomia ha ritirato, un indice scritto su una tassonomia precedente. Che cosa fare di una cartella scritta da una versione precedente è in [Aggiornare un progetto già configurato](/filierai-docs/it/manual/install/#update).
 
 ```text
 ERROR   filierai/decisions/dh-0003.md: decided_by: role "ceo" is not in the role map
+ERROR   filierai/line.md: models.implementation is sonnet, below opus, the minimum dh-0007 decided for it
 SIGNAL  filierai/patterns/endpoint.md: src/Api/InstrumentsEndpoints.cs changed since 4f2a9c1: check that the reference still points at the canonical code
-FilierAI check: failed (1 errors, 1 signals)
+FilierAI check: failed (2 errors, 1 signals)
 ```
 
 ## <a id="coverage" />`filierai project coverage`
 
-Elenca ogni tema della tassonomia con il suo stato: deciso, delegato, aperto, saltato o senza risposta. Un tema di primo livello non saltato compare come `applies`. Un tema è saltato dalla propria risposta, da un ramo saltato, o da una condizione su un'altra risposta, come i temi del frontend quando il progetto non ha frontend. Un tema che la tassonomia ha ritirato non compare: una risposta registrata su di esso vale per il tema che lo sostituisce, a meno che quel tema abbia una risposta propria o la risposta fosse un salto.
+Elenca ogni tema della tassonomia con il suo stato: deciso, delegato, aperto, saltato o senza risposta. Un tema di primo livello non saltato compare come `applies`. Un tema è saltato dalla propria risposta, da un ramo saltato, o da una condizione su un'altra risposta, come i temi del frontend quando il progetto non ha frontend. Un tema che la tassonomia ha ritirato non compare: una risposta registrata su di esso vale per il tema che lo sostituisce, a meno che quel tema abbia una risposta propria o la risposta fosse un salto. Le ultime righe e il riepilogo sono così:
+
+```text
+security.supply-chain           decided
+security.threat-model           unanswered
+Taxonomy 0.7: 10 applies, 53 decided, 4 unanswered, 16 skipped, 1 open
+```
 
 ## <a id="checks" />`filierai project checks`
 
@@ -36,7 +43,16 @@ STRUCTURAL data-schema: 1 paths, no decision covers it
 
 ## <a id="plugins" />`filierai project plugins`
 
-Legge la dichiarazione di ogni plugin di dominio della suite installato, e mostra la sua versione e le versioni del contratto, dei principi e della tassonomia della suite che segue. Un plugin assente, disattivato, senza dichiarazione o su una versione del contratto che FilierAI non legge riceve un avviso. Riceve un avviso anche un plugin su un contratto precedente che FilierAI legge ancora, e i temi che dichiara e che la tassonomia ha ritirato valgono per i temi che li sostituiscono; il comando non fallisce mai per questo. Legge i plugin installati in Claude Code e quelli che la sessione in corso carica con `--plugin-dir`, che hanno la precedenza. Le installazioni nell'ambito di un altro progetto non contano. Quando le impostazioni del progetto abilitano un plugin come `<plugin>@<marketplace>`, il comando avvisa se non è installato da lì, se è installato da un altro marketplace, o se differisce dalla versione che il marketplace del progetto fissa. `--from <file>` legge invece l'elenco dei plugin da un file.
+```text
+eng-skills 0.15.0   ok contract 0.5, principles 0.5, taxonomy 0.7
+ui-skills  0.3.0    ok contract 0.5, principles 0.5, taxonomy 0.7
+sec-skills -        not-installed
+ops-skills -        not-installed
+WARNING sec-skills is not installed: its nodes keep only their guiding question
+WARNING ops-skills is not installed: its nodes keep only their guiding question
+```
+
+Legge la dichiarazione di ogni plugin di dominio della suite installato, e mostra la sua versione e le versioni del contratto, dei principi e della tassonomia della suite che segue. Un plugin assente, disattivato, senza dichiarazione o su una versione del contratto che FilierAI non legge riceve un avviso. I contratti 0.4 e 0.5 sono entrambi correnti, anche insieme. Un plugin sul contratto 0.2 o 0.3 viene letto comunque, con un avviso, e i temi che dichiara e che la tassonomia ha ritirato valgono per i temi che li sostituiscono; il comando non fallisce mai per questo. Legge i plugin installati in Claude Code e quelli che la sessione in corso carica con `--plugin-dir`, che hanno la precedenza. Le installazioni nell'ambito di un altro progetto non contano. Quando le impostazioni del progetto abilitano un plugin come `<plugin>@<marketplace>`, il comando avvisa se non è installato da lì, se è installato da un altro marketplace, o se differisce dalla versione che il marketplace del progetto fissa. `--from <file>` legge invece l'elenco dei plugin da un file.
 
 Sotto un plugin, una riga rientrata nomina ogni tema ritirato che uno dei suoi skill dichiara, e il tema per cui viene letto:
 

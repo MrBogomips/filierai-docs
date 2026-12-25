@@ -27,13 +27,20 @@ filierai doctor --json        # lo stesso rapporto in JSON
 |---|---|
 | `node` | Node.js 24 o successivo |
 | `tool` | il comando `filierai` parte, con la sua unica dipendenza installata |
+| `path` | `filierai` è nel percorso dei comandi della tua shell, [fuori da Claude Code](#path) |
 | `git` | git è sul percorso dei comandi, e il progetto è in un repository Git |
 | `gh` | la CLI di GitHub è sul percorso dei comandi e ha un accesso attivo. Ne legge solo l'esito, mai l'account |
 | `plugin:<nome>` | ogni plugin di dominio della suite: installato, abilitato, con versione e dichiarazione, come li legge `filierai project plugins`. Quando il progetto abilita il plugin come `<plugin>@<marketplace>`, controlla anche che sia installato da quel marketplace e, quando il marketplace del progetto fissa una versione o un tag di versione, a quella versione; un pin solo a un commit non si confronta. Se no, avvisa, nomina le due fonti e propone `claude plugin install <plugin>@<marketplace> --scope project`. Un plugin su un contratto precedente che FilierAI legge ancora riceve un avviso con il comando che lo aggiorna: nell'ambito del progetto quando il progetto lo abilita dal proprio marketplace, e l'avviso dice quando il pin di quel marketplace trattiene l'aggiornamento |
 | `plugin-sources` | compare solo quando le impostazioni del progetto o il suo marketplace non si possono leggere: allora non si sa quali plugin il progetto abilita, e il controllo non è eseguito |
-| `contract` | le versioni di tassonomia e principi che i plugin dichiarano, confrontate con le copie di FilierAI, e la versione di eng-skills confrontata con l'intervallo che FilierAI accetta |
+| `contract` | le versioni di tassonomia e principi che i plugin dichiarano, confrontate con le copie di FilierAI (le tassonomie 0.6 e 0.7 sono accettate entrambe, anche insieme), e la versione di eng-skills confrontata con l'intervallo che FilierAI accetta |
 | `hooks` | il file degli hook del plugin è valido e nomina comandi che esistono, e nessun file di impostazioni ha `disableAllHooks`. Se la sessione in corso ha caricato gli hook lo sa solo Claude Code |
 | `folder` | la cartella `filierai/` del progetto, tramite `filierai project check` |
+
+## <a id="path" />Il comando nella tua shell
+
+Claude Code mette `filierai` nel percorso dei comandi della propria shell soltanto. Alcuni comandi li scrivi tu, come quelli che confermano la soglia di un task sulla [linea](/filierai-docs/it/manual/line/), e nel tuo terminale falliscono quando il comando non si trova. Il controllo `path` avvia da zero la tua shell e cerca lì il comando. Quando manca, il rimedio è un collegamento in `~/.local/bin`, una cartella che deve essere nel tuo percorso.
+
+Il collegamento nomina la cartella della versione installata. Lancia di nuovo il doctor dopo un aggiornamento del plugin, e ricrea il collegamento quando te lo dice.
 
 ## <a id="outcomes" />Esiti
 
@@ -50,13 +57,15 @@ L'esecuzione passa solo quando nessun controllo ha trovato un errore e tutti son
 OK       node                 Node 24.22.2
 ERROR    tool                 filierai does not start: a dependency is not installed
                               fix: cd "<plugin folder>" && npm ci --ignore-scripts
+WARNING  path                 filierai is not on the command path of /bin/zsh: it runs in Claude Code's shell only, and a command given to the person fails in theirs
+                              fix: mkdir -p ~/.local/bin && ln -sf "<plugin folder>/bin/filierai" ~/.local/bin/filierai, with ~/.local/bin on the PATH of /bin/zsh; the link names this version's folder, so run filierai doctor again after an update of the plugin
 OK       git                  git version 2.50.0
 OK       gh                   gh is signed in
 NOT RUN  plugins              not run: tool failed
 NOT RUN  contract             not run: tool failed
 OK       hooks                2 hooks declared, none turned off by the settings
 NOT RUN  folder               not run: tool failed
-FilierAI doctor: not passed (4 ok, 0 warnings, 1 errors, 3 not run)
+FilierAI doctor: not passed (4 ok, 1 warnings, 1 errors, 3 not run)
 ```
 
 ## <a id="next" />Poi

@@ -1,6 +1,6 @@
 ---
 title: "Reference of the filierai command"
-description: "Reference of the filierai command: its three groups, the options every command accepts, the exit statuses and the version it prints."
+description: "Reference of the filierai command: its four groups, the options each group accepts, the exit statuses, and how to read the version installed."
 ---
 
 import Version from '../../../../components/Version.astro';
@@ -19,18 +19,39 @@ The first argument names a group of commands:
 |---|---|
 | [`filierai project`](/filierai-docs/reference/cli/project/) | Reads the project's `filierai/` folder: check, coverage, checks, plugins, traces, frictions |
 | [`filierai doctor`](/filierai-docs/reference/cli/doctor/) | Checks the installation of FilierAI and what it needs, and proposes the fixes |
-| `filierai line` | Moves tasks along the line; the line's supervisor and stations run it |
+| [`filierai line`](/filierai-docs/reference/cli/line/) | Moves tasks along the line; the line's supervisor runs it, and so does a person for the steps that are theirs |
+| [`filierai version`](#version) | Says which version is installed and whether it is the latest release |
 
 `filierai <group> --help` lists the commands of a group.
 
 ## <a id="options" />Options and exit status
 
-Every command accepts `--json`, which prints the same result as JSON, and `--root <dir>`, the project's root, by default the current folder. The exit status is 0 when the command succeeded, 1 when it failed or refused, 2 when the call was malformed.
+Every command accepts `--json`, which prints the same result as JSON. The other common options depend on the group:
 
-## <a id="version" />`filierai --version`
+| Group | `--root <dir>` | `--help` |
+|---|---|---|
+| `project` | the project's root, by default the current folder | after the group |
+| `doctor` | the project's root, by default the current folder | after the group |
+| `line` | not accepted: run it from the project's folder | after the group, or after a command for its arguments |
+| `version` | not accepted | after the group |
 
-Prints the plugin's version, as its manifest states it. Like `--help`, it answers before any group is loaded, so it works when the command's dependency is missing.
+The exit status is 0 when the command succeeded, 1 when it failed or refused, 2 when the call was malformed.
 
-```text
-filierai --version
-```
+## <a id="shell" />In your own shell
+
+Claude Code puts `filierai` on the command path of its own shell only. To type a command in your terminal, such as the ones [the line](/filierai-docs/manual/line/) leaves to a person, link the command into a folder on your path: `filierai doctor` [checks it and prints the link to create](/filierai-docs/manual/doctor/#path).
+
+## <a id="version" />`filierai version`
+
+Says the version installed and whether it is the latest release, in one line. It compares the version in the plugin's manifest with the release tags of FilierAI's repository, which it reads over the network with git.
+
+| Situation | What it prints |
+|---|---|
+| The latest | `FilierAI <version> is installed: it is the latest release.` |
+| A later release exists | the latest release and the command that updates FilierAI |
+| Newer than the latest release | that it is newer, and which release is the latest |
+| The tags cannot be read | that the check could not be made, and why |
+
+It accepts `--json`. The exit status is 0 in all four cases, and 2 for a malformed call.
+
+`filierai --version` prints the number alone, without the network. Both answer even when the command's dependency is missing.
