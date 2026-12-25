@@ -1,0 +1,94 @@
+---
+title: "I plugin di dominio della suite"
+description: "I quattro plugin di dominio della suite di FilierAI: versioni, contratto, come installarli, i loro skill e i temi della tassonomia che ciascuno copre."
+---
+
+import Version from '../../../../components/Version.astro';
+
+Quattro plugin di dominio portano i metodi di ingegneria che FilierAI usa. Ciascuno funziona da solo, senza FilierAI. Questa pagina elenca i loro skill e i temi del setup che ognuno copre. Descrive FilierAI <Version />. Perché i metodi stanno fuori da FilierAI è in [La suite](/filierai-docs/it/concepts/suite/).
+
+## <a id="versions" />Plugin e versioni
+
+| Plugin | Dominio | Con FilierAI | Verificato con questa versione |
+|---|---|---|---|
+| [`eng-skills`](#eng-skills) | architettura, progettazione del dominio, codice, dati, integrazione, test | obbligatorio, 0.9.0 o una versione 0.x successiva; si installa insieme | 0.15.0 |
+| [`ui-skills`](#ui-skills) | interfacce utente | facoltativo | 0.3.0 |
+| [`sec-skills`](#sec-skills) | sicurezza | facoltativo | 0.3.1 |
+| [`ops-skills`](#ops-skills) | rilascio, ambienti ed esercizio | facoltativo | 0.4.0 |
+
+Tutti e quattro sono nel marketplace mrbogomips. Per installarne uno facoltativo:
+
+```text
+/plugin install ui-skills@mrbogomips
+```
+
+Con i quattro a queste versioni, ognuno dei 73 temi della tassonomia ha uno skill che ne porta il metodo. [Senza un plugin](/filierai-docs/it/manual/setup/#missing-plugin), il setup pone i suoi temi con la sola domanda guida.
+
+## <a id="contracts" />Versioni del contratto e della tassonomia
+
+Ogni plugin dichiara la versione del contratto della suite che segue, e `filierai project plugins` la legge.
+
+| Contratto | Come lo legge questa versione |
+|---|---|
+| 0.4, 0.5 | correnti, anche insieme: 0.5 aggiunge a 0.4 solo una parte facoltativa |
+| 0.2, 0.3 | letti, con un avviso: i temi che la tassonomia ha ritirato valgono per quelli che li sostituiscono, e il plugin non scrive tracce |
+| ogni altro | non letto, con un avviso: non si sa quali temi copre il plugin |
+
+Questa versione porta la tassonomia 0.7 e i principi 0.5. È accettato anche un plugin sulla tassonomia 0.6: gli mancano i temi aggiunti dalla 0.7.
+
+## <a id="eng-skills" />eng-skills
+
+| Skill | Che cosa fa | Temi che copre |
+|---|---|---|
+| [`ddd-architect`](https://mrbogomips.github.io/eng-skills/it/skills/ddd-architect/) | progetta e rivede un modello del dominio: bounded context, aggregati, eventi, lato di lettura | `architecture.style`, `architecture.boundaries`, `domain.approach`, `domain.subdomains`, `domain.contexts`, `domain.invariants`, `tactical.aggregates`, `tactical.entities-values`, `tactical.domain-events`, `tactical.domain-services`, `persistence.data-access`, `tactical.read-side`, `persistence.concurrency`, `testing.architecture` |
+| [`clean-architecture`](https://mrbogomips.github.io/eng-skills/it/skills/clean-architecture/) | rivede strati, regola delle dipendenze, porte e strato applicativo, con o senza DDD | `code.layering`, `code.dependency-rule`, `code.application-layer`, `code.solid`, `code.cross-cutting`, `integration.idempotency`, `integration.external-systems` |
+| [`api-design`](https://mrbogomips.github.io/eng-skills/it/skills/api-design/) | imposta, protegge e rivede un'API HTTP, il suo contratto OpenAPI e i contratti dei messaggi | `integration.api-style`, `integration.contracts`, `frontend.api-contract` |
+| [`integration-design`](https://mrbogomips.github.io/eng-skills/it/skills/integration-design/) | decide come si scambiano dati le parti di un sistema e i sistemi esterni | `architecture.communication`, `architecture.consistency`, `integration.messaging`, `integration.scheduling` |
+| [`persistence-design`](https://mrbogomips.github.io/eng-skills/it/skills/persistence-design/) | decide come si conservano i dati: database, migrazioni, ORM, tenancy, report | `persistence.database`, `persistence.orm`, `architecture.tenancy`, `operations.reporting` |
+| [`safe-migration`](https://mrbogomips.github.io/eng-skills/it/skills/safe-migration/) | pianifica come cambiare o togliere ciò che altri usano mentre il sistema è in funzione | `architecture.evolution` |
+| [`codebase-conventions`](https://mrbogomips.github.io/eng-skills/it/skills/codebase-conventions/) | mette per iscritto nomi, cartelle e stile, e che cosa fa rispettare ciascuno | `code.conventions`, `architecture.repo-layout` |
+| [`test-strategy`](https://mrbogomips.github.io/eng-skills/it/skills/test-strategy/) | decide livelli di test, che cosa resta reale, isolamento e dati di test | `testing.strategy`, `testing.unit`, `testing.integration`, `testing.end-to-end`, `testing.data`, `testing.tools` |
+| [`domain-kb-write`](https://mrbogomips.github.io/eng-skills/it/skills/domain-kb-write/) | scrive e mantiene la base di conoscenza del business | `domain.language` |
+| [`domain-kb-read`](https://mrbogomips.github.io/eng-skills/it/skills/domain-kb-read/) | consulta quella base di conoscenza e riporta dove non concorda con il codice | – |
+| [`cicd-pipelines`](https://mrbogomips.github.io/eng-skills/it/skills/cicd-pipelines/) | progetta e velocizza le pipeline di CI/CD | `platform.pipeline` |
+| [`adr`](https://mrbogomips.github.io/eng-skills/it/skills/adr/) | scrive e mantiene gli architecture decision record | – |
+| [`design-simplifier`](https://mrbogomips.github.io/eng-skills/it/skills/design-simplifier/) | mette in discussione un progetto per ciò che nessun requisito chiede | – |
+| [`legacy-modernization`](https://mrbogomips.github.io/eng-skills/it/skills/legacy-modernization/) | cambia codice esistente senza test con passi verificabili | – |
+| [`technical-writing`](https://mrbogomips.github.io/eng-skills/it/skills/technical-writing/) | scrive e rivede testi tecnici per chi li legge | – |
+| [`docs-impact`](https://mrbogomips.github.io/eng-skills/it/skills/docs-impact/) | verifica se un ramo tocca la documentazione pubblica | – |
+
+I suoi agenti revisori, come `clean-architecture-reviewer`, `ddd-reviewer` e `api-reviewer`, sono quelli che la mappa dei controlli nomina più spesso per un backend.
+
+## <a id="ui-skills" />ui-skills
+
+| Skill | Che cosa fa | Temi che copre |
+|---|---|---|
+| [`ui-setup`](https://mrbogomips.github.io/eng-skills/it/ui-skills/skills/ui-setup/) | imposta un frontend React e TypeScript con token, lint, Storybook e riferimenti visivi | `frontend.stack` |
+| [`ui-tokens`](https://mrbogomips.github.io/eng-skills/it/ui-skills/skills/ui-tokens/) | cambia i design token e ne tiene allineati gli output | `frontend.tokens` |
+| [`ui-kit`](https://mrbogomips.github.io/eng-skills/it/ui-skills/skills/ui-kit/) | aggiunge o cambia un componente dello UI kit | `frontend.kit` |
+| [`ui-feature`](https://mrbogomips.github.io/eng-skills/it/ui-skills/skills/ui-feature/) | costruisce o cambia una schermata con il kit, con la sua matrice degli stati | `frontend.composition`, `frontend.flows` |
+| [`ui-prototype`](https://mrbogomips.github.io/eng-skills/it/ui-skills/skills/ui-prototype/) | fa un prototipo usa e getta che risolve un dubbio su un flusso | `frontend.flows` |
+| [`ui-check`](https://mrbogomips.github.io/eng-skills/it/ui-skills/skills/ui-check/) | esegue i controlli veloci e lenti del frontend e ne legge i rapporti | `frontend.accessibility` |
+
+## <a id="sec-skills" />sec-skills
+
+| Skill | Che cosa fa | Temi che copre |
+|---|---|---|
+| [`access-control`](https://mrbogomips.github.io/eng-skills/it/sec-skills/skills/access-control/) | decide e controlla chi può chiamare ogni operazione | `security.authentication`, `security.authorization`, `security.identity-provider` |
+| [`data-protection`](https://mrbogomips.github.io/eng-skills/it/sec-skills/skills/data-protection/) | tiene un censimento dei dati personali, del loro scopo e della loro conservazione | `security.data-protection`, `security.audit` |
+| [`supply-chain`](https://mrbogomips.github.io/eng-skills/it/sec-skills/skills/supply-chain/) | controlla da dove vengono le dipendenze del progetto | `security.supply-chain` |
+| [`threat-modeling`](https://mrbogomips.github.io/eng-skills/it/sec-skills/skills/threat-modeling/) | scrive il modello delle minacce di un prodotto e lo tiene aggiornato | `security.threat-model` |
+
+## <a id="ops-skills" />ops-skills
+
+| Skill | Che cosa fa | Temi che copre |
+|---|---|---|
+| [`delivery`](https://mrbogomips.github.io/eng-skills/it/ops-skills/skills/delivery/) | progetta e rivede pipeline, gate, rami e approvazioni | `platform.branching`, `platform.pipeline`, `platform.ci-product` |
+| [`environments`](https://mrbogomips.github.io/eng-skills/it/ops-skills/skills/environments/) | decide dove gira un sistema: ambienti, configurazione, segreti, hosting | `platform.environments`, `platform.configuration`, `platform.hosting`, `platform.iac`, `architecture.deployment-units`, `integration.broker`, `integration.gateway` |
+| [`observability`](https://mrbogomips.github.io/eng-skills/it/ops-skills/skills/observability/) | imposta log, tracce, metriche e obiettivi di servizio | `operations.logging`, `operations.metrics-tracing`, `operations.observability-stack` |
+| [`resilience`](https://mrbogomips.github.io/eng-skills/it/ops-skills/skills/resilience/) | decide che cosa fa un sistema quando qualcosa fallisce, e come sopravvivono i suoi dati | `operations.resilience`, `operations.data-lifecycle` |
+| [`release-rollout`](https://mrbogomips.github.io/eng-skills/it/ops-skills/skills/release-rollout/) | decide come una versione arriva agli utenti e che cosa la ferma | `platform.rollout` |
+| [`incident-readiness`](https://mrbogomips.github.io/eng-skills/it/ops-skills/skills/incident-readiness/) | prepara i runbook e impara dagli incidenti | `operations.incidents` |
+| [`performance-engineering`](https://mrbogomips.github.io/eng-skills/it/ops-skills/skills/performance-engineering/) | fissa obiettivi di prestazione, misura e migliora sulle evidenze | `operations.performance` |
+
+Sia `cicd-pipelines` di eng-skills sia `delivery` di ops-skills coprono `platform.pipeline`. I temi sono definiti nella [tassonomia](https://github.com/MrBogomips/filierai-hub/tree/main/spec/taxonomy) dell'hub.

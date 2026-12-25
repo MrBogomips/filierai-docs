@@ -9,12 +9,12 @@ const LABELS = {
   en: {
     title: "The suite and its one-way dependencies",
     description:
-      "FilierAI requires eng-skills and reads the plugins for user interfaces, security and operations when they are installed. Every plugin, FilierAI included, carries copies of what it needs from the hub; FilierAI carries the principles and the taxonomy. No domain plugin depends on FilierAI.",
+      "FilierAI requires eng-skills and reads ui-skills, sec-skills and ops-skills when they are installed. Every plugin, FilierAI included, carries copies of what it needs from the hub; FilierAI carries the principles and the taxonomy. No domain plugin depends on FilierAI.",
     filierai: ["FilierAI", "records, checks"],
     eng: ["eng-skills", "required"],
-    ui: ["User interfaces", "optional plugin"],
-    sec: ["Security", "optional plugin"],
-    ops: ["Operations", "optional plugin"],
+    ui: ["ui-skills", "user interfaces"],
+    sec: ["sec-skills", "security"],
+    ops: ["ops-skills", "operations"],
     hub: ["Hub", "principles, contract,", "taxonomy"],
     requires: "requires",
     reads: "reads when installed",
@@ -23,12 +23,12 @@ const LABELS = {
   it: {
     title: "La suite e le sue dipendenze a senso unico",
     description:
-      "FilierAI richiede eng-skills e legge i plugin per interfacce utente, sicurezza ed esercizio quando sono installati. Ogni plugin, FilierAI compreso, porta copie di ciò che gli serve dall'hub; FilierAI porta i principi e la tassonomia. Nessun plugin di dominio dipende da FilierAI.",
+      "FilierAI richiede eng-skills e legge ui-skills, sec-skills e ops-skills quando sono installati. Ogni plugin, FilierAI compreso, porta copie di ciò che gli serve dall'hub; FilierAI porta i principi e la tassonomia. Nessun plugin di dominio dipende da FilierAI.",
     filierai: ["FilierAI", "registra, controlla"],
     eng: ["eng-skills", "obbligatorio"],
-    ui: ["Interfacce utente", "plugin facoltativo"],
-    sec: ["Sicurezza", "plugin facoltativo"],
-    ops: ["Esercizio", "plugin facoltativo"],
+    ui: ["ui-skills", "interfacce utente"],
+    sec: ["sec-skills", "sicurezza"],
+    ops: ["ops-skills", "esercizio"],
     hub: ["Hub", "principi, contratto,", "tassonomia"],
     requires: "richiede",
     reads: "legge se installati",

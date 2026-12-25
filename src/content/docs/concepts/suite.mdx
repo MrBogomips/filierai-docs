@@ -16,8 +16,14 @@ FilierAI holds no engineering method of its own. Each method, such as domain-dri
 
 ## <a id="plugins" />The domain plugins
 
-- **[eng-skills](https://github.com/MrBogomips/eng-skills)**, required. It carries the methods for architecture, domain design, code organization, tactical patterns, integration and testing, and can keep the project's architecture decision records. Claude Code installs it with FilierAI and does not load FilierAI without it.
-- **Plugins for user interfaces, security and operations**, used when they are installed. A missing one is a warning, not an error: it only reduces what the setup can propose.
+The suite has four, all released:
+
+- **[eng-skills](https://mrbogomips.github.io/eng-skills/)**, required. It carries the methods for architecture, domain design, code organization, tactical patterns, data, integration and testing, and can keep the project's architecture decision records. Claude Code installs it with FilierAI and does not load FilierAI without it.
+- **ui-skills**, for user interfaces: design tokens, a UI kit, screens and their checks.
+- **sec-skills**, for security: access control, personal data, the supply chain, the threat model.
+- **ops-skills**, for delivery and operations: pipelines, environments, observability, resilience, rollout, incidents, performance.
+
+The last three are used when they are installed. A missing one is a warning, not an error: it only reduces what the setup can propose. [Their skills and the topics each covers](/filierai-docs/reference/plugins/) are in the reference.
 
 Each domain plugin works on its own, without FilierAI: it does not depend on whoever consumes its outputs and does not know their name. It writes its outputs (decisions, rules, reports, code references) in documented formats with fields a script can read, and that is what lets FilierAI use them without a private agreement.
 
@@ -37,15 +43,15 @@ The hub is not a plugin and is never installed. Each plugin carries copies gener
 
 ## <a id="declarations" />What FilierAI reads from a plugin
 
-Each domain plugin publishes a declaration file: the version of the contract it follows, the versions of the principles and of the taxonomy it carries, and, for each of its skills, which parts of the contract it realizes and which topics of the taxonomy it covers. The setup reads the declarations of the installed plugins and shows them to you. For a topic that a skill covers, the setup follows that skill for its recommendation and records the method with the answer. This release follows contract 0.4, principles 0.5 and taxonomy 0.6. A plugin that declares contract 0.2 or 0.3 is still read, with a warning, and its topics that the taxonomy retired are read as their replacements. A declaration with a contract version FilierAI does not read is a warning, and the setup goes on.
+Each domain plugin publishes a declaration file: the version of the contract it follows, the versions of the principles and of the taxonomy it carries, and, for each of its skills, which parts of the contract it realizes and which topics of the taxonomy it covers. The setup reads the declarations of the installed plugins and shows them to you. For a topic that a skill covers, the setup follows that skill for its recommendation and records the method with the answer. A plugin on an earlier version of the contract may still be read, with a warning, and one FilierAI cannot read never stops the setup: [which versions this release reads](/filierai-docs/reference/plugins/#contracts) is in the reference.
 
-## <a id="gaps" />Where no plugin covers a topic
+## <a id="gaps" />Where a plugin is missing
 
-Some topics have no method in the suite yet, and some belong to a plugin you have not installed. For those, the interview asks only the guiding question, records your answer with no method behind it, and says so. On the line, a task whose diff calls for a reviewer from a plugin that is not installed stops in review and names the plugin; no other agent takes its place.
+With the four plugins installed, every topic of the taxonomy has a skill that carries its method. When you have not installed one, or have a release that does not cover a topic, the interview asks only the topic's guiding question and records your answer with no method behind it. It names the plugin and the skill that would carry the method, and says why it is not available. On the line, a task whose diff calls for a reviewer from a plugin that is not installed stops in review and names the plugin; no other agent takes its place.
 
 ## <a id="small" />Small project
 
-With eng-skills alone, the setup offers a method for the topics eng-skills covers. The topics of the plugins you did not install keep their guiding question: the setup still records your answer, or the reason you skipped the topic, and says that no method backs it.
+With eng-skills alone, the setup offers a method for the topics eng-skills covers. The topics of the plugins you did not install keep their guiding question: the setup still records your answer, or the reason you skipped the topic, and says which plugin would back it. A backend with no user interface skips the whole frontend branch, so it has little use for ui-skills.
 
 ## <a id="enterprise" />Enterprise project
 
@@ -56,5 +62,6 @@ A team needs every member, and every agent, on the same versions. A project can 
 - [Install FilierAI](/filierai-docs/manual/install/), and [the plugins a project pins](/filierai-docs/manual/install/#project-marketplace).
 - [Check the installation](/filierai-docs/manual/doctor/): what the doctor reports about the domain plugins.
 - [Set up a project](/filierai-docs/manual/setup/): the interview over the taxonomy.
+- [The suite's domain plugins](/filierai-docs/reference/plugins/): their skills and the topics each covers.
 - [`filierai project`](/filierai-docs/reference/cli/project/): the command that reads the plugins' declarations.
 - [The quality cycle](/filierai-docs/concepts/quality-cycle/): what FilierAI does with the plugins' methods.

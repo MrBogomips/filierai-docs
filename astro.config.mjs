@@ -78,6 +78,7 @@ export default defineSiteConfig("filierai", {
           page("filierai doctor", "filierai doctor", "reference/cli/doctor"),
           page("The filierai/ folder", "La cartella filierai/", "reference/project-folder"),
           page("The line's configuration", "La configurazione della linea", "reference/line-configuration"),
+          page("The domain plugins", "I plugin di dominio", "reference/plugins"),
         ],
       },
     ],

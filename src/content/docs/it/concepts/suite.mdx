@@ -16,8 +16,14 @@ FilierAI non ha un metodo di ingegneria proprio. Ogni metodo, come il domain-dri
 
 ## <a id="plugins" />I plugin di dominio
 
-- **[eng-skills](https://github.com/MrBogomips/eng-skills)**, obbligatorio. Porta i metodi per architettura, progettazione del dominio, organizzazione del codice, pattern tattici, integrazione e test, e può tenere gli architecture decision record del progetto. Claude Code lo installa insieme a FilierAI e non carica FilierAI senza di lui.
-- **Plugin per interfacce utente, sicurezza ed esercizio**, usati quando sono installati. Uno che manca è un avviso, non un errore: riduce solo ciò che il setup può proporre.
+La suite ne ha quattro, tutti rilasciati:
+
+- **[eng-skills](https://mrbogomips.github.io/eng-skills/it/)**, obbligatorio. Porta i metodi per architettura, progettazione del dominio, organizzazione del codice, pattern tattici, dati, integrazione e test, e può tenere gli architecture decision record del progetto. Claude Code lo installa insieme a FilierAI e non carica FilierAI senza di lui.
+- **ui-skills**, per le interfacce utente: design token, uno UI kit, le schermate e i loro controlli.
+- **sec-skills**, per la sicurezza: controllo degli accessi, dati personali, catena di fornitura, modello delle minacce.
+- **ops-skills**, per rilascio ed esercizio: pipeline, ambienti, osservabilità, resilienza, distribuzione delle versioni, incidenti, prestazioni.
+
+Gli ultimi tre si usano quando sono installati. Uno che manca è un avviso, non un errore: riduce solo ciò che il setup può proporre. [I loro skill e i temi che ciascuno copre](/filierai-docs/it/reference/plugins/) sono nel riferimento.
 
 Ogni plugin di dominio funziona da solo, senza FilierAI: non dipende da chi consuma i suoi output e non ne conosce il nome. Scrive i suoi output (decisioni, regole, rapporti, riferimenti al codice) in formati documentati, con campi che uno script può leggere, ed è questo che permette a FilierAI di usarli senza un accordo privato.
 
@@ -37,15 +43,15 @@ L'hub non è un plugin e non si installa mai. Ogni plugin porta copie generate d
 
 ## <a id="declarations" />Che cosa legge FilierAI da un plugin
 
-Ogni plugin di dominio pubblica un file di dichiarazione: la versione del contratto che segue, le versioni dei principi e della tassonomia che porta e, per ciascuno dei suoi skill, quali parti del contratto realizza e quali temi della tassonomia copre. Il setup legge le dichiarazioni dei plugin installati e te le mostra. Per un tema che uno skill copre, il setup segue quello skill per la raccomandazione e registra il metodo con la risposta. Questa versione segue il contratto 0.4, i principi 0.5 e la tassonomia 0.6. Un plugin che dichiara il contratto 0.2 o 0.3 viene letto comunque, con un avviso, e i suoi temi che la tassonomia ha ritirato si leggono come i temi che li sostituiscono. Una dichiarazione con una versione del contratto che FilierAI non legge è un avviso, e il setup va avanti.
+Ogni plugin di dominio pubblica un file di dichiarazione: la versione del contratto che segue, le versioni dei principi e della tassonomia che porta e, per ciascuno dei suoi skill, quali parti del contratto realizza e quali temi della tassonomia copre. Il setup legge le dichiarazioni dei plugin installati e te le mostra. Per un tema che uno skill copre, il setup segue quello skill per la raccomandazione e registra il metodo con la risposta. Un plugin su una versione precedente del contratto può essere letto comunque, con un avviso, e uno che FilierAI non sa leggere non ferma mai il setup: [quali versioni legge questa versione](/filierai-docs/it/reference/plugins/#contracts) è nel riferimento.
 
-## <a id="gaps" />Dove nessun plugin copre un tema
+## <a id="gaps" />Dove manca un plugin
 
-Alcuni temi non hanno ancora un metodo nella suite, e alcuni appartengono a un plugin che non hai installato. Per questi l'intervista pone solo la domanda guida, registra la tua risposta senza un metodo dietro, e lo dice. Sulla linea, un task il cui diff richiede un revisore di un plugin non installato si ferma in revisione e nomina il plugin; nessun altro agente prende il suo posto.
+Con i quattro plugin installati, ogni tema della tassonomia ha uno skill che ne porta il metodo. Quando non ne hai installato uno, o ne hai una versione che non copre un tema, l'intervista pone solo la domanda guida del tema e registra la tua risposta senza un metodo dietro. Nomina il plugin e lo skill che porterebbero il metodo, e dice perché non è disponibile. Sulla linea, un task il cui diff richiede un revisore di un plugin non installato si ferma in revisione e nomina il plugin; nessun altro agente prende il suo posto.
 
 ## <a id="small" />Progetto piccolo
 
-Con il solo eng-skills, il setup offre un metodo per i temi che eng-skills copre. I temi dei plugin che non hai installato conservano la loro domanda guida: il setup registra comunque la tua risposta, o la ragione per cui hai saltato il tema, e dice che nessun metodo la sostiene.
+Con il solo eng-skills, il setup offre un metodo per i temi che eng-skills copre. I temi dei plugin che non hai installato conservano la loro domanda guida: il setup registra comunque la tua risposta, o la ragione per cui hai saltato il tema, e dice quale plugin la sosterrebbe. Un backend senza interfaccia utente salta l'intero ramo del frontend, quindi ui-skills gli serve poco.
 
 ## <a id="enterprise" />Progetto enterprise
 
@@ -56,5 +62,6 @@ Un team ha bisogno che ogni membro, e ogni agente, usi le stesse versioni. Un pr
 - [Installare FilierAI](/filierai-docs/it/manual/install/), e [i plugin che un progetto fissa](/filierai-docs/it/manual/install/#project-marketplace).
 - [Verificare l'installazione](/filierai-docs/it/manual/doctor/): che cosa riporta il doctor sui plugin di dominio.
 - [Configurare un progetto](/filierai-docs/it/manual/setup/): l'intervista sulla tassonomia.
+- [I plugin di dominio della suite](/filierai-docs/it/reference/plugins/): i loro skill e i temi che ciascuno copre.
 - [`filierai project`](/filierai-docs/it/reference/cli/project/): il comando che legge le dichiarazioni dei plugin.
 - [Il ciclo della qualità](/filierai-docs/it/concepts/quality-cycle/): che cosa fa FilierAI con i metodi dei plugin.
