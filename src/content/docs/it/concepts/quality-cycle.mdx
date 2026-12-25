@@ -20,7 +20,7 @@ Ogni passo ha uno skill che lo esegue e un posto nel progetto in cui il suo risu
 
 | Passo | Che cosa succede | Che cosa registra | Chi lo esegue |
 |---|---|---|---|
-| **Decidere** | Un'intervista sulla tassonomia della suite raccoglie le scelte del progetto dalle persone che ne sono responsabili. Ogni risposta ha il suo autore; un tema saltato o aperto ha la sua ragione. Le decisioni sul prodotto diventano architecture decision record, tenuti dal plugin di dominio che tiene il registro del progetto | Le risposte dell'intervista e le decisioni proprie di FilierAI in `filierai/`, approvate fase per fase | Lo skill di setup, con la persona |
+| **Decidere** | Un wizard sulla tassonomia della suite, un passo alla volta, raccoglie le scelte del progetto dalle persone che ne sono responsabili. Ogni risposta ha il suo autore; un tema saltato o aperto ha la sua ragione. Le decisioni sul prodotto diventano architecture decision record, tenuti dal plugin di dominio che tiene il registro del progetto | Le risposte dell'intervista e le decisioni proprie di FilierAI in `filierai/`, approvate fase per fase | Lo skill di setup, con la persona |
 | **Puntare** | Ogni pattern che il progetto adotta indica il codice canonico da imitare e il test che lo verifica | Un file di pattern per costrutto | Lo skill di setup |
 | **Controllare** | La mappa dei controlli dice quali controlli girano quando una modifica tocca quali percorsi: un comando con un esito netto, o un agente revisore | La mappa dei controlli | Lo skill close, e i gate della linea |
 | **Chiudere** | Una modifica finita passa per i controlli che la mappa sceglie e per i revisori scelti, prima del merge | Il rapporto di chiusura, nella pull request; le decisioni candidate | Lo skill close |
@@ -42,7 +42,7 @@ Il ciclo muove l'harness in un solo verso. Gli agenti possono aggiungere control
 
 Le decisioni cambiano solo per scelta di una persona. La risposta di chi non è responsabile dell'area resta proposta finché il responsabile non la conferma. Una decisione candidata scritta alla chiusura resta aperta per il responsabile dell'area. Una frizione non cambia mai da sola un pattern o una decisione.
 
-Letto come ciclo di miglioramento, il ciclo misura, valuta, giudica e sceglie. In questa versione FilierAI misura le frizioni, raccolte per voce e per causa; la copertura dell'intervista: quali temi sono decisi, delegati, aperti, saltati o non ancora raggiunti; e le esecuzioni dei plugin della suite, che li registrano come tracce. La chiusura valuta ogni modifica. Lo skill friction raccoglie i segnali e suggerisce quali voci rivedere per prime: le più frequenti, e quelle la cui causa dice che la regola è ambigua o manca. Poi si ferma, e una persona sceglie: rivedere il pattern, registrare una nuova decisione, o lasciare le cose come stanno.
+Letto come ciclo di miglioramento, il ciclo misura, valuta, giudica e sceglie. In questa versione FilierAI misura le frizioni, raccolte per voce e per causa; la copertura dell'intervista: quali temi sono decisi, delegati, aperti, saltati o non ancora raggiunti; e le esecuzioni dei plugin della suite, che i plugin registrano come tracce. La chiusura valuta ogni modifica. Lo skill friction raccoglie i segnali e suggerisce quali voci rivedere per prime: le più frequenti, e quelle la cui causa dice che la regola è ambigua o manca. Poi si ferma, e una persona sceglie: rivedere il pattern, registrare una nuova decisione, o lasciare le cose come stanno.
 
 ## <a id="example" />Una regola lungo il ciclo
 
@@ -52,7 +52,7 @@ La prova di accettazione della linea del plugin, sul progetto di riferimento del
 2. **Imparare.** La stazione di implementazione ha seguito la richiesta, poi è tornata alla fixture e ha registrato la frizione sul commit che corregge, con la causa che indica una richiesta della persona che nessuna voce sostiene. Il commit squash sul ramo di integrazione la porta, e il comando delle frizioni la elenca.
 3. **Decidere di nuovo.** Niente ha cambiato il pattern da solo. Se `endpoint-test` abbia bisogno di una regola più chiara lo decide il maintainer, al giro successivo del ciclo.
 
-La prova mostra la revisione di una persona che coglie lo scostamento; non mostra una persona che decide, né un revisore indipendente che trova uno scostamento non annunciato. Il [rapporto di accettazione](https://github.com/MrBogomips/filierai/blob/filierai--v0.2.0/docs/acceptance/line-reference-project.md), in inglese, dice che cosa la prova mostra e che cosa no.
+La prova mostra la revisione di una persona che coglie lo scostamento; non mostra una persona che decide, né un revisore indipendente che trova uno scostamento non annunciato. Il [rapporto di accettazione](https://github.com/MrBogomips/filierai/blob/main/docs/acceptance/line-reference-project.md), in inglese, dice che cosa la prova mostra e che cosa no.
 
 ## <a id="small" />Progetto piccolo
 
@@ -66,6 +66,7 @@ Ogni passo va al responsabile dell'area che riguarda. L'intervista registra chi 
 
 - [Configurare un progetto](/filierai-docs/it/manual/setup/): i passi Decidere e Puntare.
 - [Chiudere una modifica](/filierai-docs/it/manual/close/): i passi Controllare e Chiudere.
+- [Portare un task lungo la linea](/filierai-docs/it/manual/line/): gli stessi controlli, dentro la linea.
 - [Registrare le frizioni](/filierai-docs/it/manual/frictions/): il passo Imparare.
 - [Chi decide](/filierai-docs/it/concepts/who-decides/): che cosa resta alle persone a ogni passo.
 - [La cartella `filierai/`](/filierai-docs/it/reference/project-folder/): i file che ogni passo scrive.

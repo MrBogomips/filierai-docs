@@ -123,7 +123,7 @@ the last column.
 | `manual/frictions/` | Record frictions in commits | how-to | `skills/friction/` | 0 |
 | `manual/team/` | Share FilierAI with a team | how-to | install page (project marketplace, pins), `project/sources.mjs` | 2 |
 | `manual/troubleshooting/` | Troubleshooting | how-to | doctor outcomes, the tool's error messages | 2 |
-| `manual/update/` | Update and remove FilierAI | how-to | to be established | Later: the plugin does not document it yet |
+| `manual/update/` | Update and remove FilierAI | how-to | to be established | Later: the plugin documents only what an update asks of a project already set up, which is a section of `manual/install/` |
 
 ### Reference
 
@@ -140,17 +140,18 @@ the last column.
 | `reference/project-folder/` | The `filierai/` folder | reference | `docs/design/project-folder.md` | 0 |
 | `reference/line-configuration/` | The line's configuration: `line.md` | reference | `docs/design/line-formats.md` | 1 |
 | `reference/line-state/` | The line's state: branch, task folders, worktrees | reference | `docs/design/line-formats.md` | 1 |
+| `reference/plugins/` | The suite's domain plugins: versions, skills, topics each skill covers | reference | the plugins' declarations at the releases the documented release was checked with, `taxonomy/`, `project/plugins.mjs` | 1 |
 | `reference/commit-trailers/` | Commit trailers | reference | `skills/friction/`, `project/` | 1 |
 | `reference/compatibility/` | Requirements and compatibility | reference | `.claude-plugin/plugin.json`, plugin README | 1 |
 | `reference/releases/` | Release notes | reference | to be established | Later: the plugin has no changelog yet |
 
 The plugin has no slash commands of its own: people start its skills (`/filierai:setup` and the others) and run the
-`filierai` command. The reference is therefore organized around five skills, five stations, two hooks, three
-command groups, the formats of the `filierai/` folder and of the line, and the commit trailers.
+`filierai` command. The reference is therefore organized around five skills, five stations, two hooks, four
+command groups (`project`, `line`, `doctor` and `version`, the last a section of `reference/cli/`), the formats of the `filierai/` folder and of the line, and the commit trailers.
 
-Totals: 39 pages in each language (1 home, 2 quickstart, 10 concepts, 4 use cases, 1 reference case, 8 manual,
-13 reference), without the three pages marked "Later" and without further reference cases. Wave 0 covers 10,
-wave 1 covers 18, wave 2 covers 11.
+Totals: 40 pages in each language (1 home, 2 quickstart, 10 concepts, 4 use cases, 1 reference case, 8 manual,
+14 reference), without the three pages marked "Later" and without further reference cases. Wave 0 covers 10,
+wave 1 covers 19, wave 2 covers 11.
 
 ## Rules for each kind of page
 

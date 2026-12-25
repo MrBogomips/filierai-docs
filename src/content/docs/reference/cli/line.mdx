@@ -1,0 +1,65 @@
+---
+title: "Reference of filierai line"
+description: "Reference of the filierai line commands: who runs each one, its arguments, what it does, and the exit statuses of the group."
+---
+
+import Version from '../../../../components/Version.astro';
+
+The `line` group of the [`filierai` command](/filierai-docs/reference/cli/) moves tasks along the line and is the only writer of their state. This page describes FilierAI <Version />. For the work of a day, see [Move a task along the line](/filierai-docs/manual/line/).
+
+## <a id="rules" />Rules of every command
+
+- Run it from the project's folder: the group has no `--root` option. Every command but `init` needs a checkout that `init` has set up.
+- `--json` prints the same result as JSON. `filierai line <command> --help` prints the command's arguments and runs nothing.
+- Everything after a lone `--` is an argument, whatever it looks like.
+- The exit status is 0 when the command did its work, 1 when it refused or the task does not go on, such as a gate that holds, and 2 when the group or the command is not known.
+- Commands with `--role` are a person's. The tool checks that the account signed in to the GitHub CLI [holds the role](/filierai-docs/manual/line/#role).
+- A task's ID is `t-` and four digits.
+
+## <a id="person" />Commands of a person
+
+| Command | Arguments | What it does |
+|---|---|---|
+| `init` | `<integration branch>` | Sets this checkout up for the line: the state branch and its worktree. Once per checkout |
+| `enter` | `--title <title> --source <source> --category <area> --role <role> [--depends-on <task>]...` | Enters a task |
+| `confirm` | `<task> [<threshold>] --role <role> [--reason <text>]` | Confirms a task's threshold. Another threshold than the proposed one needs `--reason` |
+| `answer` | `<task> phase\|raise\|declarations\|checks\|pull-request --approve\|--reject --role <role> [--reason <text>]` | Records the answer to what a task asks |
+| `verdict` | `<task> <verdict file> --role <role>` | Records the [verdict of the area's owner](/filierai-docs/manual/line/#owner-verdict), once every automatic reviewer has passed. The role must own the task's area |
+| `restart` | `<task> <phase> --role <role> --reason <text> [--new-round]` | Restarts an escalated task |
+| `abandon` | `<task> --role <role> --reason <text>` | Takes a task off the line |
+| `rebuild` | `<task>` | Rewrites a task's header from its log |
+
+## <a id="supervisor" />Commands of the supervisor
+
+| Command | Arguments | What it does |
+|---|---|---|
+| `declare` | `<task> <plan file>` | Stores a task's plan and records what it declares |
+| `propose` | `<task> <threshold> [--reason <text>]` | Proposes a task's threshold, with the floor the tool computes. Refuses one below the floor |
+| `start` | `<task> [<phase>]` | Starts a task's next phase, or records what holds it |
+| `store` | `<task> spec <file>` | Stores a task's specification after validating its criteria |
+| `request` | `<task> phase` | Asks a person to approve a task's running phase |
+| `gate` | `<task> implementation-exit [--hook]` | Runs the gate at the end of a task's implementation |
+| `end` | `<task> <phase> [--spec-change --reason <text>]` | Ends a task's running phase; an implementation through its gate. `--spec-change` sends the task back to its specification |
+| `checks` | `<task>` | Runs the checks the map selects for a task's diff, and gives the tool's verdicts in a review |
+| `verdict` | `<task> <verdict file>` | Records an agent reviewer's verdict, with its evidence |
+| `merge` | `<task>` | Takes a task in the merge phase one step further. Run it again until the task leaves the phase |
+
+## <a id="anyone" />Commands that only read
+
+| Command | Arguments | What it does |
+|---|---|---|
+| `next` | `<task>` | Says what a task needs now: who moves, the command, and the station with its model |
+| `board` | none | Prints the tasks on the line, grouped by where they are |
+| `show` | `<task> [--path]` | Prints one task: its steps, its threshold, its rounds and what it needs now. `--path` prints its folder |
+| `check` | none | Validates the configuration, the role map and every task's log and header |
+
+```text
+t-0002 is queued
+next: the intake station drafts the plan
+command: filierai line declare t-0002 <plan file>
+station: intake, on haiku
+```
+
+## <a id="hook" />Command of the hooks
+
+`filierai line hook subagent-stop|state-guard` answers a hook of Claude Code from its input on standard input. The plugin's hooks call it: the first runs the gate when the implementation station is about to stop, the second refuses an agent's edit of the state's files. In a project without a line it prints nothing.

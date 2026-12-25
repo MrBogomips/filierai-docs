@@ -17,19 +17,19 @@ filierai/
   roles.md                             role map: which accounts hold each role
   decisions/dh-0001.md                 FilierAI's decisions
   patterns/<pattern>.md                canonical references, one per pattern
-  interviews/<date>-<slug>/<node>.md   one answer per taxonomy topic
+  interviews/<date>-<slug>/<node>.md   one answer per taxonomy topic and per setup step
   checks.md                            which checks run for which paths
   line.md                              the line's configuration
 ```
 
-The setup writes `line.md` at the end of its first phase, and `filierai project check` validates it with the line's own rules. Its keys are the line's, and this page does not list them.
+The setup writes `line.md` in its first phase, and `filierai project check` validates it with the line's own rules. Its keys are in [The line's configuration](/filierai-docs/reference/line-configuration/).
 
 Outside the folder the setup writes a section of `AGENTS.md`, the `pattern_refs` key in the front matter of the domain plugins' tailoring files, and `HARNESS_TRACE_DIR` in the project's `.claude/settings.local.json`, set to the absolute path of `.filierai/traces`; that file and folder stay out of Git, through `.git/info/exclude` when needed.
 
 ## <a id="rules" />Rules for every file
 
 - Markdown with a YAML header. Scripts read the header; people and agents read the body.
-- Field names and values in English; the body in the project's language.
+- Field names and values in English; the body in the documentation language, which the index names in `languages`.
 - IDs are lowercase with dashes, stable, never reused. A file's name is its ID.
 - A reader ignores a field it does not know, and a writer keeps it.
 - Each kind of entry has a budget of lines for its body. Going over is a signal for review, not an error.
@@ -37,7 +37,23 @@ Outside the folder the setup writes a section of `AGENTS.md`, the `pattern_refs`
 
 ## <a id="index" />Index
 
-`README.md` is the folder's index. Its header holds the format version (`format`), the taxonomy version (`taxonomy`), the domain plugins as `filierai project plugins` reported them (`plugins`), and the phases of the setup with their state and approval (`phases`). Its body says what FilierAI covers in the project and lists each artifact with the decisions or answers it realizes, in at most 80 lines.
+`README.md` is the folder's index. Its header holds the format version (`format`), the taxonomy version (`taxonomy`), the two languages the setup's first step settled (`languages`), the domain plugins as `filierai project plugins` reported them (`plugins`), and the phases of the setup with their state and approval (`phases`). Its body says what FilierAI covers in the project and lists each artifact with the decisions or answers it realizes, in at most 80 lines. The index lists artifacts: it realizes no decision itself.
+
+```yaml
+---
+format: "0.1"
+taxonomy: "0.7"
+languages: {dialogue: it, documentation: en}
+plugins:
+  - {name: eng-skills, version: 0.15.0, contract: "0.5", status: ok}
+  - {name: sec-skills, version: null, contract: null, status: not-installed}
+phases:
+  - {id: start, status: approved, approved_by: tech-lead, date: 2026-12-08}
+  - {id: backend-reference, status: in-review, approved_by: null, date: null}
+---
+```
+
+`languages.dialogue` is the language the person talks with FilierAI in, `languages.documentation` the one of the documents the setup writes. Both are required when the field is there; a folder written before the setup asked for them has none.
 
 ## <a id="references" />References
 
@@ -50,7 +66,7 @@ Outside the folder the setup writes a section of `AGENTS.md`, the `pattern_refs`
 
 ## <a id="decisions" />Decisions
 
-`decisions/dh-NNNN.md` holds FilierAI's own decisions: checks, markings, owners, tools, the minimum model for implementation. Product decisions are architecture decision records, kept by the plugin that keeps the project's register.
+`decisions/dh-NNNN.md` holds FilierAI's own decisions: checks, markings, owners, tools, the weakest model a station of the line may run on. Product decisions are architecture decision records, kept by the plugin that keeps the project's register.
 
 | Field | Values |
 |---|---|
@@ -59,8 +75,15 @@ Outside the folder the setup writes a section of `AGENTS.md`, the `pattern_refs`
 | `area`, `decided_by`, `date` | the area, the role that decided, the date |
 | `status` | `proposed` (by someone who does not own the area), `confirmed`, `open`, `retired` |
 | `structural`, `structural_category` | whether the decision falls in a structural category, and which: `transaction-boundaries`, `consistency-ordering`, `public-contracts`, `data-schema`, `security-authorization` |
-| `sources`, `realized_by` | references; what the decision comes from, and what realizes it once confirmed |
-| `model` | for a `minimum-model` decision, the least capable model allowed to write code |
+| `sources` | the interview answers the decision comes from, as `interviews/<session>/<node>`; required |
+| `realized_by` | the files that apply the decision; required once confirmed |
+| `model`, `role` | for a `minimum-model` decision: the weakest model allowed (`haiku`, `sonnet`, `opus`, `fable`), and the station it is for (`intake`, `analysis`, `specification`, `implementation`, `reviewer`), `implementation` when absent |
+
+Three rules, which `filierai project check` enforces:
+
+- **A decision comes from an answer.** `sources` never names another file, not even one the setup generated, such as `roles.md`. The one exception is a decision still `open`: the candidate that [closing a change](/filierai-docs/manual/close/) writes cites the changed paths until its owner answers.
+- **The index applies nothing.** `realized_by` never names `filierai/README.md`. A confirmed `tool` decision that no file of the project applies yet has no `realized_by`.
+- **A minimum is a floor.** A station whose model in `line.md` is weaker than the one a confirmed `minimum-model` decision names for it fails the check.
 
 Body: the decision and its reason, in at most 15 lines.
 
@@ -80,11 +103,11 @@ Body: three sections, `When`, `When not` and `Notes`, in at most 20 lines. A pro
 
 ## <a id="interviews" />Interview answers
 
-`interviews/<date>-<slug>/<node>.md`, one file per topic of the taxonomy.
+`interviews/<date>-<slug>/<node>.md`, one file per topic of the taxonomy, and one per step of the setup's own.
 
 | Field | Values |
 |---|---|
-| `node` | the topic's ID in the taxonomy |
+| `node` | the topic's ID in the taxonomy, or the setup's step: `setup.languages`, `setup.roles`, `setup.models`, `setup.line` |
 | `outcome` | `decided`, `delegated`, `open`, `skipped` |
 | `answer` | one of the topic's options, or an answer of its own; required when decided |
 | `reason` | required when open or skipped |
@@ -92,7 +115,9 @@ Body: three sections, `When`, `When not` and `Notes`, in at most 20 lines. A pro
 | `method` | the plugin and skill whose method backs the topic, or `none` |
 | `delegated_to`, `decision`, `adr` | the role a topic is delegated to; the decision or decision record the answer produced |
 
-A skipped first-level topic skips its whole branch, and counts as the answer `none` for topics whose condition reads it. A first-level topic that applies needs no answer of its own. A later session replaces an earlier answer to the same topic.
+A skipped first-level topic skips its whole branch, and counts as the answer `none` for topics whose condition reads it. A first-level topic that applies needs no answer of its own. A later session replaces an earlier answer to the same topic. Coverage does not list the setup's own steps.
+
+An answer on a topic the taxonomy has retired counts for the topic that replaces it, unless that topic has an answer of its own or the old answer was a skip. `filierai project check` signals it, and running the setup again moves the file.
 
 ## <a id="checks" />Checks map
 

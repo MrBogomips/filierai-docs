@@ -40,12 +40,14 @@ Agents may add checks to a change. They never:
 
 A reviewer is independent when it works read-only, in a context of its own, without the author's judgement. On the line, the independent reviewer gets the specification and the diff, never the implementation's report. It runs or collects the proof of each criterion itself, keeps the raw output as evidence, and gives each criterion its verdict. A proof it could not run counts as not verifiable, and fails the review like an unmet criterion.
 
+The automatic reviewers, the project's checks included, answer first, and all of them answer. If one fails, the rework starts at once with all their findings, without taking a person's time. The owner of the area, where the project asks for that verdict, is asked only about work that every automatic reviewer has passed.
+
 The domain reviewers come from the domain plugins, chosen by the checks map for the paths the change touches. A reviewer whose plugin is not installed is never replaced by another agent: the task stops and names the missing plugin.
 
 ## <a id="tool" />How the tool keeps the roles apart
 
 - **One writer.** The tool is the only writer of the line's state. It records every event as a commit on a branch of its own, and refuses an event the log does not allow: a phase that is not next in the chain, a verdict outside the review, a merge without its gate.
-- **Commands reserved to a person.** For those commands the person names the role they act under, and the tool checks, through the role map, that the account signed in to the hosting platform holds that role.
+- **Commands reserved to a person.** For those commands the person names the role they act under, and the tool checks, through the role map, that the account signed in to the hosting platform holds that role. [What this guarantees](/filierai-docs/manual/line/#role) is the account, not who typed the command.
 - **Gates.** The gate at the end of implementation passes only when the checks are green and all the work is committed; the merge queue's gate runs the checks again on the merged code. A hook brings the gate's answer to the implementation station at once and keeps it at work while the gate holds; the tool's own check is the one that counts.
 - **A guard on the state.** A second hook refuses an agent's edit of the state's files and tells it to call the tool. It is a courtesy: the tool's check finds a log edited by hand.
 
@@ -64,6 +66,7 @@ The role map assigns each area to one owner role and lists the accounts that hol
 ## <a id="next" />Where to go next
 
 - [The quality cycle](/filierai-docs/concepts/quality-cycle/): where each decision enters the loop.
+- [Move a task along the line](/filierai-docs/manual/line/): what the line asks a person, and how to answer.
 - [Close a change](/filierai-docs/manual/close/): the deviations a person rules on.
 - [Set up a project](/filierai-docs/manual/setup/): the interview and the role map.
 - [The `filierai` command](/filierai-docs/reference/cli/): the tool and its groups of commands.

@@ -17,19 +17,19 @@ filierai/
   roles.md                             mappa dei ruoli: quali account hanno ogni ruolo
   decisions/dh-0001.md                 le decisioni di FilierAI
   patterns/<pattern>.md                riferimenti canonici, uno per pattern
-  interviews/<data>-<slug>/<nodo>.md   una risposta per tema della tassonomia
+  interviews/<data>-<slug>/<nodo>.md   una risposta per tema della tassonomia e per passo del setup
   checks.md                            quali controlli girano per quali percorsi
   line.md                              la configurazione della linea
 ```
 
-Il setup scrive `line.md` alla fine della sua prima fase, e `filierai project check` lo valida con le regole della linea. Le sue chiavi sono della linea, e questa pagina non le elenca.
+Il setup scrive `line.md` nella sua prima fase, e `filierai project check` lo valida con le regole della linea. Le sue chiavi sono in [La configurazione della linea](/filierai-docs/it/reference/line-configuration/).
 
 Fuori dalla cartella il setup scrive una sezione di `AGENTS.md`, la chiave `pattern_refs` nel front matter dei file di tailoring dei plugin di dominio, e `HARNESS_TRACE_DIR` nel file `.claude/settings.local.json` del progetto, con il percorso assoluto di `.filierai/traces`; quel file e quella cartella restano fuori da Git, con `.git/info/exclude` se serve.
 
 ## <a id="rules" />Regole per ogni file
 
 - Markdown con un'intestazione YAML. Gli script leggono l'intestazione; persone e agenti leggono il corpo.
-- Nomi dei campi e valori in inglese; il corpo nella lingua del progetto.
+- Nomi dei campi e valori in inglese; il corpo nella lingua della documentazione, che l'indice nomina in `languages`.
 - Identificativi in minuscolo con trattini, stabili, mai riusati. Il nome di un file è il suo identificativo.
 - Chi legge ignora un campo che non conosce, e chi scrive lo conserva.
 - Ogni tipo di voce ha un budget di righe per il corpo. Superarlo è un segnale per la revisione, non un errore.
@@ -37,7 +37,23 @@ Fuori dalla cartella il setup scrive una sezione di `AGENTS.md`, la chiave `patt
 
 ## <a id="index" />Indice
 
-`README.md` è l'indice della cartella. La sua intestazione contiene la versione del formato (`format`), la versione della tassonomia (`taxonomy`), i plugin di dominio come li ha riportati `filierai project plugins` (`plugins`) e le fasi del setup con il loro stato e la loro approvazione (`phases`). Il corpo dice che cosa FilierAI copre nel progetto ed elenca ogni artefatto con le decisioni o le risposte che realizza, in al più 80 righe.
+`README.md` è l'indice della cartella. La sua intestazione contiene la versione del formato (`format`), la versione della tassonomia (`taxonomy`), le due lingue definite dal primo passo del setup (`languages`), i plugin di dominio come li ha riportati `filierai project plugins` (`plugins`) e le fasi del setup con il loro stato e la loro approvazione (`phases`). Il corpo dice che cosa FilierAI copre nel progetto ed elenca ogni artefatto con le decisioni o le risposte che realizza, in al più 80 righe. L'indice elenca artefatti: non realizza lui stesso nessuna decisione.
+
+```yaml
+---
+format: "0.1"
+taxonomy: "0.7"
+languages: {dialogue: it, documentation: en}
+plugins:
+  - {name: eng-skills, version: 0.15.0, contract: "0.5", status: ok}
+  - {name: sec-skills, version: null, contract: null, status: not-installed}
+phases:
+  - {id: start, status: approved, approved_by: tech-lead, date: 2026-12-08}
+  - {id: backend-reference, status: in-review, approved_by: null, date: null}
+---
+```
+
+`languages.dialogue` è la lingua in cui la persona parla con FilierAI, `languages.documentation` quella dei documenti che il setup scrive. Quando il campo c'è servono entrambe; una cartella scritta prima che il setup le chiedesse non lo ha.
 
 ## <a id="references" />Rimandi
 
@@ -50,7 +66,7 @@ Fuori dalla cartella il setup scrive una sezione di `AGENTS.md`, la chiave `patt
 
 ## <a id="decisions" />Decisioni
 
-`decisions/dh-NNNN.md` contiene le decisioni proprie di FilierAI: controlli, marcature, responsabili, strumenti, il modello minimo per l'implementazione. Le decisioni sul prodotto sono architecture decision record, tenuti dal plugin che tiene il registro del progetto.
+`decisions/dh-NNNN.md` contiene le decisioni proprie di FilierAI: controlli, marcature, responsabili, strumenti, il modello più debole su cui una stazione della linea può girare. Le decisioni sul prodotto sono architecture decision record, tenuti dal plugin che tiene il registro del progetto.
 
 | Campo | Valori |
 |---|---|
@@ -59,40 +75,49 @@ Fuori dalla cartella il setup scrive una sezione di `AGENTS.md`, la chiave `patt
 | `area`, `decided_by`, `date` | l'area, il ruolo che ha deciso, la data |
 | `status` | `proposed` (da chi non è responsabile dell'area), `confirmed`, `open`, `retired` |
 | `structural`, `structural_category` | se la decisione cade in una categoria strutturale, e quale: `transaction-boundaries`, `consistency-ordering`, `public-contracts`, `data-schema`, `security-authorization` |
-| `sources`, `realized_by` | rimandi; da che cosa viene la decisione, e che cosa la realizza una volta confermata |
-| `model` | per una decisione `minimum-model`, il modello meno capace ammesso a scrivere codice |
+| `sources` | le risposte dell'intervista da cui viene la decisione, come `interviews/<sessione>/<nodo>`; obbligatorio |
+| `realized_by` | i file che applicano la decisione; obbligatorio una volta confermata |
+| `model`, `role` | per una decisione `minimum-model`: il modello più debole ammesso (`haiku`, `sonnet`, `opus`, `fable`), e la stazione a cui si riferisce (`intake`, `analysis`, `specification`, `implementation`, `reviewer`), `implementation` quando manca |
+
+Tre regole, che `filierai project check` fa rispettare:
+
+- **Una decisione viene da una risposta.** `sources` non nomina mai un altro file, nemmeno uno generato dal setup, come `roles.md`. L'unica eccezione è una decisione ancora `open`: la candidata che scrive la [chiusura di una modifica](/filierai-docs/it/manual/close/) cita i percorsi cambiati finché il suo responsabile non risponde.
+- **L'indice non applica niente.** `realized_by` non nomina mai `filierai/README.md`. Una decisione `tool` confermata che nessun file del progetto applica ancora non ha `realized_by`.
+- **Un minimo è un limite inferiore.** Una stazione il cui modello in `line.md` è più debole di quello che una decisione `minimum-model` confermata nomina per lei fa fallire il controllo.
 
 Corpo: la decisione e la sua ragione, in al più 15 righe.
 
 ## <a id="patterns" />Pattern
 
-`patterns/<pattern>.md` indica il codice canonico da imitare per un costrutto. I primi cinque campi sono il formato dei rimandi al codice della suite, così il plugin di dominio a cui appartiene il pattern legge lo stesso file: il setup imposta la chiave `pattern_refs`, nel front matter del file di tailoring del plugin, a `filierai/patterns`. `variant` si omette quando la regola non ne ha.
+`patterns/<pattern>.md` indica il codice canonico da imitare per un costrutto. I primi cinque campi sono il formato dei riferimenti al codice della suite, così il plugin di dominio a cui appartiene il pattern legge lo stesso file: il setup imposta la chiave `pattern_refs`, nel front matter del file di tailoring del plugin, a `filierai/patterns`. `variant` si omette quando la regola non ne ha.
 
 | Campo | Valori |
 |---|---|
 | `pattern`, `rules`, `variant` | l'identificativo del pattern, le regole del plugin di dominio che applica, la variante scelta |
 | `reference`, `commit` | il codice canonico come `percorso:riga`, e il commit a cui è stato letto |
 | `area`, `owner`, `status` | l'area, il ruolo responsabile, `proposed`, `confirmed` o `retired` |
-| `adr`, `verification` | i registri delle decisioni dietro il pattern; i test che lo verificano, obbligatori una volta confermato |
+| `adr`, `verification` | gli architecture decision record dietro il pattern; i test che lo verificano, obbligatori una volta confermato |
 | `applies_to`, `not_applies_to`, `last_reviewed` | dove si applica e dove no; la data dell'ultima revisione |
 
 Corpo: tre sezioni, `When`, `When not` e `Notes`, in al più 20 righe. Un pattern proposto il cui codice non esiste ancora non ha `reference` né `commit`. `filierai project check` segnala un pattern il cui file canonico è cambiato dopo il suo commit.
 
 ## <a id="interviews" />Risposte dell'intervista
 
-`interviews/<data>-<slug>/<nodo>.md`, un file per tema della tassonomia.
+`interviews/<data>-<slug>/<nodo>.md`, un file per tema della tassonomia, e uno per ogni passo proprio del setup.
 
 | Campo | Valori |
 |---|---|
-| `node` | l'identificativo del tema nella tassonomia |
+| `node` | l'identificativo del tema nella tassonomia, o il passo del setup: `setup.languages`, `setup.roles`, `setup.models`, `setup.line` |
 | `outcome` | `decided`, `delegated`, `open`, `skipped` |
 | `answer` | una delle opzioni del tema, o una risposta propria; obbligatoria se deciso |
 | `reason` | obbligatoria se aperto o saltato |
 | `author`, `area`, `date` | chi ha risposto, per quale area, quando |
 | `method` | il plugin e lo skill il cui metodo sostiene il tema, o `none` |
-| `delegated_to`, `decision`, `adr` | il ruolo a cui il tema è delegato; la decisione o il registro della decisione prodotti dalla risposta |
+| `delegated_to`, `decision`, `adr` | il ruolo a cui il tema è delegato; la decisione o l'architecture decision record prodotti dalla risposta |
 
-Un tema di primo livello saltato salta tutto il suo ramo, e vale come risposta `none` per i temi la cui condizione lo legge. Un tema di primo livello che si applica non ha bisogno di una risposta propria. Una sessione successiva sostituisce la risposta precedente allo stesso tema.
+Un tema di primo livello saltato salta tutto il suo ramo, e vale come risposta `none` per i temi la cui condizione lo legge. Un tema di primo livello che si applica non ha bisogno di una risposta propria. Una sessione successiva sostituisce la risposta precedente allo stesso tema. La copertura non elenca i passi propri del setup.
+
+Una risposta su un tema che la tassonomia ha ritirato vale per il tema che lo sostituisce, a meno che quel tema abbia una risposta sua o che la vecchia risposta fosse un salto. `filierai project check` la segnala, e rifare il setup sposta il file.
 
 ## <a id="checks" />Mappa dei controlli
 
@@ -121,4 +146,4 @@ Un controllo computazionale è un comando, eseguito dalla radice del progetto, i
 
 ## <a id="roles" />Mappa dei ruoli
 
-`roles.md` elenca ogni ruolo con gli account della piattaforma che lo hanno e le aree di cui è responsabile. È l'unico file che contiene nomi di account: ogni altro file nomina le persone per ruolo.
+`roles.md` elenca ogni ruolo con gli account della piattaforma di hosting che lo hanno e le aree di cui è responsabile. È l'unico file che contiene nomi di account: ogni altro file nomina le persone per ruolo.

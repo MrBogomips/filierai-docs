@@ -20,7 +20,7 @@ Each step has a skill that runs it and a place in the project where its result s
 
 | Step | What happens | What it records | Who runs it |
 |---|---|---|---|
-| **Decide** | An interview over the suite's taxonomy collects the project's choices from the people who own them. Each answer has its author; a skipped or open topic has its reason. Product decisions become architecture decision records, kept by the domain plugin that holds the project's register | Interview answers and FilierAI's own decisions in `filierai/`, approved phase by phase | The setup skill, with the person |
+| **Decide** | A wizard over the suite's taxonomy, one step at a time, collects the project's choices from the people who own them. Each answer has its author; a skipped or open topic has its reason. Product decisions become architecture decision records, kept by the domain plugin that holds the project's register | Interview answers and FilierAI's own decisions in `filierai/`, approved phase by phase | The setup skill, with the person |
 | **Point** | Each pattern the project adopts names the canonical code to imitate and the test that verifies it | One pattern file per construct | The setup skill |
 | **Check** | The checks map says which checks run when a change touches which paths: a command with a clear-cut outcome, or a reviewer agent | The checks map | The close skill, and the line's gates |
 | **Close** | A finished change is run against the checks the map selects and the selected reviewers, before it is merged | The closure report, in the pull request; candidate decisions | The close skill |
@@ -52,7 +52,7 @@ The plugin's acceptance run of the line, on the reference project of the [V1 cas
 2. **Learn.** The implementation station followed the request, then went back to the fixture and recorded the friction on the correcting commit, with the cause that names a person's request no entry backs. The squash commit on the integration branch carries it, and the frictions command lists it.
 3. **Decide again.** Nothing changed the pattern by itself. Whether `endpoint-test` needs a clearer rule is the maintainer's call, at the next turn of the cycle.
 
-The run shows a person's review catching the departure; it does not show a person deciding, nor an independent reviewer finding a departure that was not announced. The [acceptance report](https://github.com/MrBogomips/filierai/blob/filierai--v0.2.0/docs/acceptance/line-reference-project.md) says what the run shows and what it does not.
+The run shows a person's review catching the departure; it does not show a person deciding, nor an independent reviewer finding a departure that was not announced. The [acceptance report](https://github.com/MrBogomips/filierai/blob/main/docs/acceptance/line-reference-project.md) says what the run shows and what it does not.
 
 ## <a id="small" />Small project
 
@@ -66,6 +66,7 @@ Each step goes to the owner of the area it concerns. The interview records who a
 
 - [Set up a project](/filierai-docs/manual/setup/): the Decide and Point steps.
 - [Close a change](/filierai-docs/manual/close/): the Check and Close steps.
+- [Move a task along the line](/filierai-docs/manual/line/): the same checks, inside the line.
 - [Record frictions](/filierai-docs/manual/frictions/): the Learn step.
 - [Who decides](/filierai-docs/concepts/who-decides/): what stays with people at each step.
 - [The `filierai/` folder](/filierai-docs/reference/project-folder/): the files each step writes.

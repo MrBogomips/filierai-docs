@@ -1,0 +1,147 @@
+---
+title: "La configurazione della linea: line.md"
+description: "Riferimento di filierai/line.md, la configurazione della linea di FilierAI: chiavi, soglie, regole di soglia minima, trattamenti e modello di ogni stazione."
+---
+
+import Version from '../../../../components/Version.astro';
+
+`filierai/line.md` dice quale soglia un task riceve come minimo, e che cosa fa la linea con un task di ciascuna soglia. Lo scrive il setup, lo valida `filierai project check`, e la linea lo legge dal ramo di integrazione. Questa pagina descrive FilierAI <Version />.
+
+## <a id="example" />I valori predefiniti
+
+Il setup propone questo file, con il ramo, i percorsi e la decisione del progetto:
+
+```yaml
+---
+max_parallel: 1
+state_branch: filierai-line
+integration:
+  branch: main
+  method: squash
+conflict_strategy:
+  mode: decision-locks
+  decision: dh-0012
+reassessment: false
+models:
+  intake: haiku
+  analysis: sonnet
+  specification: sonnet
+  implementation: sonnet
+  reviewer: sonnet
+
+thresholds: [low, medium, high, structural]
+
+floor_rules:
+  - {id: fr-structural, when: structural-category, floor: structural}
+  - {id: fr-canonical, when: canonical-file, floor: high}
+  - {id: fr-line-folder, when: line-folder, floor: high}
+  - {id: fr-migration, when: migration, paths: ["**/Migrations/**"], floor: high}
+  - {id: fr-dependencies, when: dependency-manifest, paths: ["**/package.json"], floor: medium}
+  - {id: fr-size, when: size, over_lines: 400, floor: medium}
+
+gates:
+  implementation-exit:
+    max_holds: 3
+
+treatments:
+  low:
+    confirm: auto
+    chain: [specification, implementation, review, merge]
+    max_reworks: 2
+    reviewers: [checks, independent]
+    approvals: []
+    merge: pull-request
+  medium:
+    confirm: person
+    chain: [analysis, specification, implementation, review, merge]
+    max_reworks: 2
+    reviewers: [checks, independent, domain]
+    approvals: []
+    merge: pull-request
+  high:
+    confirm: person
+    chain: [analysis, specification, implementation, review, human-review, merge]
+    max_reworks: 3
+    reviewers: [checks, independent, domain]
+    approvals: [specification]
+    merge: pull-request
+  structural:
+    confirm: person
+    chain: [analysis, specification, implementation, review, human-review, merge]
+    max_reworks: 3
+    reviewers: [checks, independent, domain, area-owner]
+    approvals: [specification]
+    requires_decision: true
+    merge: pull-request-codeowners
+---
+```
+
+## <a id="keys" />Chiavi di primo livello
+
+| Chiave | Valori |
+|---|---|
+| `max_parallel` | quanti task possono essere insieme in implementazione o in revisione. Questa versione accetta solo `1` |
+| `state_branch` | il ramo che contiene lo stato della linea, mai il ramo di integrazione; per default `filierai-line` |
+| `integration.branch` | il ramo da cui un task parte e in cui si unisce; obbligatorio |
+| `integration.method` | `squash` (predefinito), `merge` o `rebase` |
+| `conflict_strategy.mode` | `decision-locks` o `optimistic`. Con un task alla volta differiscono in una cosa: quando un diff tocca più di quanto il piano dichiarava, entro la stessa soglia, il primo aspetta l'approvazione di una persona, il secondo lo registra e va avanti |
+| `conflict_strategy.decision` | la decisione che registra perché il progetto ha scelto quella modalità |
+| `reassessment` | se un agente può proporre una soglia più alta mentre un task è in corso. Questa versione accetta solo `false`, il valore predefinito. Un innalzamento chiesto da una regola non ne dipende |
+| `models` | il [modello di ogni stazione](#models) |
+| `thresholds` | i nomi delle soglie, dal rischio più basso al più alto |
+| `floor_rules` | le [regole](#floor-rules) che stabiliscono la soglia minima di un task |
+| `gates.implementation-exit.max_holds` | quante volte, in un giro, il gate alla fine dell'implementazione può trattenere la stazione; alla successiva il task si ferma (`escalated`) finché non interviene una persona |
+| `treatments` | un [trattamento](#treatments) per soglia; una soglia senza trattamento è un errore |
+
+Obbligatorie: `max_parallel`, `integration.branch`, entrambe le chiavi di `conflict_strategy`, `thresholds`, `floor_rules`, `gates.implementation-exit.max_holds` e `treatments`. `filierai project check` non segnala un `max_parallel` sopra 1 o `reassessment: true`; li rifiutano i comandi `line`.
+
+## <a id="models" />Modelli
+
+`models` nomina il modello su cui gira il subagent di ogni stazione: `haiku`, `sonnet`, `opus` o `fable`, dal più debole. Una stazione omessa gira su `sonnet`. I gate e gli altri comandi dello strumento non usano modelli.
+
+| Stazione | Il più debole ammesso | Perché |
+|---|---|---|
+| `intake` | `haiku` | smista un task, dietro regole di soglia minima che applica lo strumento |
+| `analysis`, `specification` | `sonnet` | pianificano la modifica e scrivono i criteri che la revisione giudica |
+| `implementation` | `sonnet` | scrive il codice di prodotto |
+| `reviewer` | `sonnet` | giudica il codice: il revisore indipendente e i revisori di dominio |
+
+Un modello più debole di quello ammesso in tabella è un errore. Lo è anche uno più debole di quello che una [decisione `minimum-model`](/filierai-docs/it/reference/project-folder/#decisions) confermata del progetto nomina per quella stazione:
+
+```text
+ERROR   filierai/line.md: models.implementation must be sonnet or stronger (haiku < sonnet < opus < fable)
+ERROR   filierai/line.md: models.implementation is sonnet, below opus, the minimum dh-0007 decided for it
+```
+
+Un file senza `models` è valido: ogni stazione gira allora su `sonnet`, quindi fallisce solo quando una di queste decisioni chiede di più.
+
+## <a id="floor-rules" />Regole di soglia minima
+
+Ogni regola ha un `id` che comincia con `fr-`, una condizione (`when`) e la soglia più bassa che un task corrispondente può ricevere (`floor`). Il minimo del task è il più alto fra i minimi delle regole che corrispondono; quando non ne corrisponde nessuna, è la soglia più bassa.
+
+| `when` | Corrisponde quando il task tocca |
+|---|---|
+| `structural-category` | un percorso di una categoria strutturale nella mappa dei controlli, o una decisione segnata come strutturale |
+| `canonical-file` | un file canonico di un pattern: il suo riferimento o una delle sue verifiche |
+| `line-folder` | la cartella `filierai/`, `AGENTS.md`, `CLAUDE.md` o la cartella `.claude/` |
+| `migration` | un file dei `paths` della regola, che sono obbligatori |
+| `dependency-manifest` | un file dei `paths` della regola, che sono obbligatori |
+| `size` | più righe cambiate di `over_lines` della regola |
+
+Lo strumento applica le regole due volte: a ciò che il piano dichiara, e al diff reale alla fine di ogni implementazione. Un diff il cui minimo supera la soglia confermata non va in revisione finché una persona non ha risposto all'innalzamento proposto.
+
+## <a id="treatments" />Trattamenti
+
+| Chiave | Valori |
+|---|---|
+| `confirm` | chi conferma la soglia: `person` (predefinito), o `auto`, lo strumento, senza aspettare |
+| `chain` | le fasi, in quest'ordine e ciascuna al più una volta: `analysis`, `specification`, `implementation`, `review`, `human-review`, `merge`. `implementation` e `merge` ci sono sempre |
+| `max_reworks` | quante rilavorazioni può avere un task; il fallimento dopo l'ultima lo ferma (`escalated`) finché non interviene una persona |
+| `reviewers` | `checks`, `independent`, `domain`, `area-owner`. I primi tre sono automatici e rispondono per primi; [il responsabile dell'area arriva per ultimo](/filierai-docs/it/manual/line/#review) |
+| `approvals` | le fasi che una persona deve approvare prima che il task le lasci |
+| `requires_decision` | se ogni decisione che il task dichiara deve essere confermata prima che l'implementazione cominci; per default `false` |
+| `merge` | `pull-request`: una persona approva la pull request, su GitHub o con `answer`. `pull-request-codeowners`: devono esserci le revisioni che GitHub richiede ai code owner, e serve un ramo di integrazione protetto. `auto`: lo strumento unisce senza una persona |
+
+Obbligatorie: `chain`, `max_reworks`, `reviewers` e `merge`; `approvals` per default è vuota.
+
+Un trattamento con `confirm: auto` e `merge: auto` insieme è un errore. Il setup propone `confirm: auto` solo per la soglia più bassa, e `merge: auto` per nessuna.

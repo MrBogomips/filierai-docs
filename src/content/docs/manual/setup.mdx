@@ -1,6 +1,6 @@
 ---
 title: "Set up a project with FilierAI"
-description: "How the setup skill interviews the people who own a project, records each choice with its author or the reason it was skipped, and writes the filierai/ folder."
+description: "How the setup wizard asks one step at a time, records each choice with its author or the reason it was skipped, and writes the filierai/ folder."
 ---
 
 import Version from '../../../components/Version.astro';
@@ -13,39 +13,114 @@ FilierAI <Version /> is released, with the skills this page describes. It instal
 
 ## <a id="start" />Start the setup
 
-Open Claude Code in the project, on a branch, and ask for it in your words, for example "set up FilierAI on this project". The skill then:
+Open Claude Code in the project and ask for it in your words, for example "set up FilierAI on this project". The skill leads you through a wizard: you see one step, answer it in the chat, and the next one appears. Nothing is written before you have settled the first two steps.
 
-1. reads the declarations of the installed domain plugins and shows you their versions and any warning. When the project enables a plugin from its own marketplace that is not installed from there, it gives you the command that installs it, `claude plugin install <plugin>@<marketplace> --scope project`, and does not run it;
-2. asks for your role in the project and the areas you own, and writes the role map;
-3. reads what the repository already says (README, instruction files, decision records, build script, CI), so that it proposes those answers instead of asking for them.
+The same request continues a setup you stopped, or revises one that is finished: the wizard asks only the topics that have no answer yet.
+
+## <a id="step" />How a step looks
+
+Every step, from the first to the last approval, has the same form:
+
+```text
+# STEP 2 - GLOBAL APPLICATION ARCHITECTURE
+
+Goal of the step: settle the shape of the application before the layers
+and the data access build on it.
+
+<what the skill read in the project, what each proposal means, why the
+suggested one fits and when another would>
+
+# QUESTIONS / PROPOSALS
+
+A) [Suggested] Modular monolith: modules by subdomain, synchronous calls, ...
+   Fits one application with three business areas
+B) Plain monolith: a single module, strong consistency everywhere, ...
+   Right for a service that will stay one feature
+C) Microservices: event-driven between modules, a unit per module, ...
+   Right when several teams release on their own calendars
+```
+
+Answer with:
+
+- **a letter**, to take that proposal;
+- **a letter and a change**, such as `A, but event-driven`;
+- **a question or a doubt**: the skill answers it, then shows the same step again with the same number;
+- **your own words**: a choice outside the proposals is recorded as you said it;
+- **a request to go topic by topic**: the area is then asked one topic per step.
+
+The fixed words of the form, `STEP`, `Goal of the step:`, `QUESTIONS / PROPOSALS` and `[Suggested]`, stay in English in every language. The rest of the step is in the language you chose.
+
+## <a id="first-steps" />The first two steps
+
+**Step 0, languages.** It settles two languages: the one you talk with FilierAI in, and the one of the documents the setup writes in the project. The suggestion takes the first from your request and the second from the documents the project already has, or English when it has none. The names and values of the fields in the files stay in English.
+
+**Step 1, role, stack and worktree.** It opens with the version of FilierAI installed and whether it is the latest, and with the domain plugins and their warnings. Then it proposes, for you to confirm or correct:
+
+- your role in the project, the areas you own and your account, read from the local GitHub CLI login when there is one;
+- the stack, as the project's files show it;
+- where the setup works: a branch, never the integration branch, in a worktree or in the checkout.
+
+The skill reads the README, the instruction files, the decision records, the build script and the CI first, so that a later step proposes those answers for you to confirm instead of asking for them.
 
 ## <a id="interview" />The interview
 
-The questions follow the suite's taxonomy: eleven branches, such as architecture, domain, code, frontend and security, each with second-level topics. A full interview would be long, so it goes branch first:
+The steps that follow go over the suite's taxonomy: eleven branches, such as architecture, domain, code, frontend and security, each with second-level topics. **One step covers one branch**, and each proposal is a coherent set of answers for all its open topics.
 
-- **Branches.** For each branch you say once whether it applies. A branch that does not apply, such as the frontend of a project with no user interface, is recorded as skipped with your reason, and none of its topics is asked. The skill shows each branch's topics first: when only some of them do not apply, it skips only those. A CRUD backend, for example, skips the whole tactical branch of domain-driven design and still answers the persistence branch, which every project that stores data answers.
-- **Topics, by the cost of a wrong answer.** Topics that fall in a structural category, such as transactional boundaries or data schema, come first. Each question gives the topic's options, a recommendation with its pros and cons, and the domain plugin whose method backs it. Where no plugin covers the topic yet, the question says so.
-- **Your answer.** You decide, delegate the topic to someone else, leave it open, or skip it. Every answer is recorded with its author; open and skipped topics carry their reason. An answer from someone who does not own the area stays proposed until the owner confirms it.
+- **Structural topics first.** Topics that fall in a structural category, such as transactional boundaries or the data schema, open the step's explanation, because a wrong answer there costs the most.
+- **Skipping.** When a branch may not apply, such as the frontend of a project with no user interface, one of the proposals skips it, with your reason. When only some topics do not apply, only those are skipped. An answer can also retire topics of other branches, and the wizard does not ask them.
+- **Your answer.** You decide, delegate a topic to someone else, leave it open or skip it. Each of the last three needs its reason. Every answer is recorded with its author, one file per topic. An answer from someone who does not own the area stays proposed until the owner confirms it. A topic you gave no answer to stays unanswered: the skill never fills it with a guess.
+- **Conflicts.** When a new decision contradicts a recorded one, both stay open on the part they share, and the skill names their two owners.
 
-Product decisions, such as the architecture style or the layering, are recorded as architecture decision records by eng-skills when you agree. FilierAI keeps its own decisions apart: which checks run, which reviewers, who owns what, the least capable model allowed to write code.
+Product decisions, such as the architecture style or the layering, are recorded as architecture decision records by eng-skills, in a step of their own, when you agree.
 
 `filierai project coverage` shows, at any moment, which topics are decided, delegated, open, skipped or not reached yet.
 
+## <a id="missing-plugin" />When a plugin is missing
+
+Each topic's method comes from a skill of a [domain plugin](/filierai-docs/reference/plugins/). With the four plugins of the suite installed, every topic has one. Without the plugin, the step still asks the topic's guiding question and records your answer with `method: none`. It names the plugin and the skill that carry the method, and says why the method is not available: the plugin is not installed, for example, or its release does not cover the topic.
+
+A missing plugin never stops the setup. When the project enables a plugin from its own marketplace and it is not installed from there, step 1 shows the command that installs it, `claude plugin install <plugin>@<marketplace> --scope project`, and leaves it to you.
+
+## <a id="models" />A model for each station
+
+Before the files are written, one step settles the model each station of [the line](/filierai-docs/manual/line/) runs on:
+
+| Station | Its work | Suggested | Weakest allowed |
+|---|---|---|---|
+| `intake` | sorts a task: drafts its plan and proposes a threshold | `haiku` | `haiku` |
+| `analysis`, `specification` | plan the change and write the criteria the review judges | `sonnet` | `sonnet` |
+| `implementation` | writes the product code | `sonnet` | `sonnet` |
+| `reviewer` | judges the code: the independent reviewer and the domain reviewers | `sonnet` | `sonnet` |
+
+The alternatives raise `implementation`, `reviewer` or both to `opus`, or keep `intake` on `sonnet`. The answer goes into the [`models` key of `line.md`](/filierai-docs/reference/line-configuration/#models). For each station you set above the default, the setup also records a decision, and `filierai project check` then fails a weaker model for that station. The line's checks and gates are commands and use no model.
+
 ## <a id="phases" />Phases and approval
 
-The setup works in two phases. Each leaves something usable and ends with your approval, recorded with your role and the date.
+The setup works in two phases. Each leaves something usable and ends with a step that asks for your approval, recorded with your role and the date.
 
 | Phase | What it writes |
 |---|---|
-| Repository start | the decisions, the checks map, the folder's index, a short section of `AGENTS.md`, the trace folder's path and, at the end, the line's configuration, `line.md` |
+| Repository start | the decisions, the checks map, the folder's index, a short section of `AGENTS.md`, the trace folder's path and the line's configuration, `line.md` |
 | Backend reference | one pattern per construct of the backend's reference feature, pointing at the canonical code and the test that verifies it |
 
-The skill proposes `line.md` from the defaults of its format, with the project's integration branch. The conflict strategy and the treatments are yours to decide (this release runs one task at a time), and the conflict strategy is recorded as a decision. The line starts once the setup is merged: you run `filierai line init <integration branch>`.
+The line's configuration has a step of its own. The suggestion is the defaults of its format, with the project's integration branch. The conflict strategy and the treatments are yours to decide (this release runs one task at a time), and the conflict strategy is recorded as a decision. The line starts once the setup is merged: you run `filierai line init <integration branch>`.
 
-Before asking for an approval, the skill runs `filierai project check` and shows you each artifact with the decision it realizes. You can stop after a phase, or start the next one early.
+Before asking for an approval, the skill runs `filierai project check` and shows you each artifact with the decision it realizes. You approve, name what to revise, or stop there and resume later. You can also start the next phase early.
+
+## <a id="decisions" />What goes into `filierai/decisions/`
+
+The decisions in this folder are about the harness, not about the product: which checks run, which reviewers, who owns what, which tools, the weakest model a station may run on. They are not architecture decision records.
+
+- **Where they come from.** Each one names, in `sources`, the interview answers it comes from. The setup's own steps are recorded as answers too: `setup.languages`, `setup.roles`, `setup.models` and `setup.line`.
+- **What applies them.** Each one names, in `realized_by`, the files that put it into effect, such as `filierai/checks.md`.
+- **Who reads them.** Agents read the ones that concern their change before writing code. The line's intake reads them to declare what a task touches. The close skill uses them to tell which structural changes are covered. `filierai project check` verifies that they hold together.
+
+The fields are in [Decisions](/filierai-docs/reference/project-folder/#decisions).
 
 ## <a id="next" />Next
 
 - [The filierai/ folder](/filierai-docs/reference/project-folder/): the format of each file.
+- [Move a task along the line](/filierai-docs/manual/line/), once the setup is merged.
 - [Close a change](/filierai-docs/manual/close/): how the checks map is used.
+- [Update a project already set up](/filierai-docs/manual/install/#update), when its folder was written by an earlier release.
 - [V1, the laboratory equipment register](/filierai-docs/cases/v1/): a setup that skips the branches it does not need.

@@ -338,7 +338,7 @@ Every reference page shows the documented version. Every item on a page has the 
 
 ### `reference/cli/` · The `filierai` command
 
-- **Content:** the three groups; the options common to all (`--json`, `--root`, `--help`); exit codes; which
+- **Content:** the four groups (`version` is a section of this page); the options each group accepts; exit codes; which
   commands only a person may run; requirements.
 - **To update in the move:** `filierai --version`, which the current page does not list.
 
@@ -370,6 +370,13 @@ Every reference page shows the documented version. Every item on a page has the 
 - **Content:** the state branch; a task's folder and each of its files (plan, specification, status, events,
   evidence, reviews, closure); the archive; task branches and worktrees; what a person may edit by hand (nothing)
   and how to rebuild.
+
+### `reference/plugins/` · The suite's domain plugins
+
+- **Content:** the four domain plugins with the releases the documented release was checked with; how to install an
+  optional one; the contract and taxonomy versions FilierAI reads; for each plugin, its skills with one line, a link
+  to the skill's page on the eng-skills site, and the topics it covers.
+- **Source rule:** the topics come from each plugin's declaration at its release.
 
 ### `reference/commit-trailers/` · Commit trailers
 

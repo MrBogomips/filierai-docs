@@ -1,0 +1,65 @@
+---
+title: "Riferimento di filierai line"
+description: "Riferimento dei comandi filierai line: chi lancia ciascuno, i suoi argomenti, che cosa fa, e i codici di uscita del gruppo."
+---
+
+import Version from '../../../../../components/Version.astro';
+
+Il gruppo `line` del [comando `filierai`](/filierai-docs/it/reference/cli/) fa avanzare i task sulla linea ed è l'unico che ne scrive lo stato. Questa pagina descrive FilierAI <Version />. Per il lavoro di ogni giorno, vedi [Portare un task lungo la linea](/filierai-docs/it/manual/line/).
+
+## <a id="rules" />Regole di ogni comando
+
+- Lancialo dalla cartella del progetto: il gruppo non ha l'opzione `--root`. Ogni comando tranne `init` vuole un checkout che `init` ha preparato.
+- `--json` stampa lo stesso risultato in JSON. `filierai line <comando> --help` stampa gli argomenti del comando e non esegue niente.
+- Tutto ciò che segue un `--` isolato è un argomento, qualunque aspetto abbia.
+- Il codice di uscita è 0 quando il comando ha fatto il suo lavoro, 1 quando ha rifiutato o il task non va avanti, come con un gate che lo trattiene, e 2 quando il gruppo o il comando non esiste.
+- I comandi con `--role` sono di una persona. Lo strumento verifica che l'account collegato alla CLI di GitHub [abbia il ruolo](/filierai-docs/it/manual/line/#role).
+- L'identificativo di un task è `t-` e quattro cifre.
+
+## <a id="person" />Comandi di una persona
+
+| Comando | Argomenti | Che cosa fa |
+|---|---|---|
+| `init` | `<ramo di integrazione>` | Prepara questo checkout per la linea: il ramo di stato e il suo worktree. Una volta per checkout |
+| `enter` | `--title <titolo> --source <fonte> --category <area> --role <ruolo> [--depends-on <task>]...` | Inserisce un task |
+| `confirm` | `<task> [<soglia>] --role <ruolo> [--reason <testo>]` | Conferma la soglia di un task. Una soglia diversa da quella proposta vuole `--reason` |
+| `answer` | `<task> phase\|raise\|declarations\|checks\|pull-request --approve\|--reject --role <ruolo> [--reason <testo>]` | Registra la risposta a ciò che un task chiede |
+| `verdict` | `<task> <file del verdetto> --role <ruolo>` | Registra il [verdetto del responsabile dell'area](/filierai-docs/it/manual/line/#owner-verdict), quando ogni revisore automatico è passato. Il ruolo deve essere responsabile dell'area del task |
+| `restart` | `<task> <fase> --role <ruolo> --reason <testo> [--new-round]` | Riavvia un task fermo a un limite (`escalated`) |
+| `abandon` | `<task> --role <ruolo> --reason <testo>` | Toglie un task dalla linea |
+| `rebuild` | `<task>` | Riscrive l'intestazione di un task dal suo registro |
+
+## <a id="supervisor" />Comandi del supervisore
+
+| Comando | Argomenti | Che cosa fa |
+|---|---|---|
+| `declare` | `<task> <file del piano>` | Conserva il piano di un task e registra che cosa dichiara |
+| `propose` | `<task> <soglia> [--reason <testo>]` | Propone la soglia di un task, con il minimo che lo strumento calcola. Ne rifiuta una sotto il minimo |
+| `start` | `<task> [<fase>]` | Avvia la fase successiva di un task, o registra che cosa lo trattiene |
+| `store` | `<task> spec <file>` | Conserva la specifica di un task dopo averne validato i criteri |
+| `request` | `<task> phase` | Chiede a una persona di approvare la fase in corso di un task |
+| `gate` | `<task> implementation-exit [--hook]` | Esegue il gate alla fine dell'implementazione di un task |
+| `end` | `<task> <fase> [--spec-change --reason <testo>]` | Chiude la fase in corso di un task; un'implementazione passa per il suo gate. `--spec-change` rimanda il task alla specifica |
+| `checks` | `<task>` | Esegue i controlli che la mappa sceglie per il diff di un task, e dà i verdetti dello strumento in una revisione |
+| `verdict` | `<task> <file del verdetto>` | Registra il verdetto di un agente revisore, con la sua evidenza |
+| `merge` | `<task>` | Porta avanti di un passo un task nella fase di merge. Si lancia di nuovo finché il task non lascia la fase |
+
+## <a id="anyone" />Comandi che leggono soltanto
+
+| Comando | Argomenti | Che cosa fa |
+|---|---|---|
+| `next` | `<task>` | Dice che cosa serve adesso a un task: chi muove, il comando, e la stazione con il suo modello |
+| `board` | nessuno | Stampa i task sulla linea, raggruppati per dove si trovano |
+| `show` | `<task> [--path]` | Stampa un task: i passi, la soglia, i giri e che cosa gli serve adesso. `--path` stampa la sua cartella |
+| `check` | nessuno | Valida la configurazione, la mappa dei ruoli e il registro e l'intestazione di ogni task |
+
+```text
+t-0002 is queued
+next: the intake station drafts the plan
+command: filierai line declare t-0002 <plan file>
+station: intake, on haiku
+```
+
+## <a id="hook" />Comando degli hook
+
+`filierai line hook subagent-stop|state-guard` risponde a un hook di Claude Code dal suo input sullo standard input. Lo chiamano gli hook del plugin: il primo esegue il gate quando la stazione di implementazione sta per fermarsi, il secondo rifiuta la modifica dei file dello stato da parte di un agente. In un progetto senza linea non stampa niente.

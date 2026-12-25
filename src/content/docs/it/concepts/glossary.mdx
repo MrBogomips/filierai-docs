@@ -15,7 +15,7 @@ L'harness di ingegneria di un progetto: le decisioni, le regole, i riferimenti c
 
 ### <a id="decision" />Decisione (decision)
 
-In queste pagine, una delle decisioni proprie di FilierAI sull'harness: quali controlli girano, quali percorsi sono marcati, chi è responsabile di che cosa, quali strumenti e quale modello meno capace può scrivere codice. Ognuna ha uno stato, il ruolo che ha deciso e le sue fonti; le decisioni sul prodotto, come lo stile architetturale, sono invece architecture decision record tenuti da un plugin di dominio. Vedi [Decisioni](/filierai-docs/it/reference/project-folder/#decisions).
+In queste pagine, una delle decisioni proprie di FilierAI sull'harness: quali controlli girano, quali percorsi sono marcati, chi è responsabile di che cosa, quali strumenti, e il modello più debole su cui una stazione della linea può girare. Ognuna ha uno stato, il ruolo che ha deciso e le sue fonti; le decisioni sul prodotto, come lo stile architetturale, sono invece architecture decision record tenuti da un plugin di dominio. Vedi [Decisioni](/filierai-docs/it/reference/project-folder/#decisions).
 
 ### <a id="structural-decision" />Decisione strutturale (structural decision)
 
@@ -49,7 +49,11 @@ Una parte del progetto con un solo ruolo responsabile, come `orders`. Decisioni 
 
 ### <a id="interview" />Intervista (interview)
 
-Le domande che il setup pone sulla tassonomia della suite. Ogni risposta si registra con il suo autore e il suo esito: deciso, delegato, lasciato aperto o saltato, con la ragione per gli ultimi due. Vedi [Configurare un progetto](/filierai-docs/it/manual/setup/#interview).
+La parte del setup che percorre la tassonomia della suite, un passo per ogni ramo. Ogni risposta si registra con il suo autore e il suo esito: deciso, delegato, lasciato aperto o saltato, con la ragione per gli ultimi tre. Vedi [Configurare un progetto](/filierai-docs/it/manual/setup/#interview).
+
+### <a id="step" />Passo (step)
+
+Un messaggio del wizard di setup: il suo scopo, il contesto per rispondere, e le proposte con una lettera, quella suggerita per prima. La persona risponde nella chat prima che compaia il successivo. Vedi [Com'è fatto un passo](/filierai-docs/it/manual/setup/#step).
 
 ### <a id="taxonomy" />Tassonomia (taxonomy)
 
@@ -89,7 +93,7 @@ Le frizioni di un periodo, raccolte per voce e per causa e mostrate a una person
 
 ### <a id="line" />Linea (line)
 
-La parte di FilierAI che porta i task da una richiesta al merge: la presa in carico, poi la catena di fasi che il trattamento del task stabilisce, tra analisi, specifica, implementazione, revisione, revisione di una persona e merge. In questa versione un solo task alla volta è in implementazione o in revisione. Vedi [Chi decide](/filierai-docs/it/concepts/who-decides/#agents).
+La parte di FilierAI che porta i task da una richiesta al merge: la presa in carico, poi la catena di fasi che il trattamento del task stabilisce, tra analisi, specifica, implementazione, revisione, revisione di una persona e merge. In questa versione un solo task alla volta è in implementazione o in revisione. Vedi [Portare un task lungo la linea](/filierai-docs/it/manual/line/).
 
 ### <a id="supervisor" />Supervisore (supervisor)
 
@@ -97,15 +101,15 @@ L'agente che muove i task lungo la linea: chiede allo strumento che cosa viene d
 
 ### <a id="station" />Stazione (station)
 
-Un posto della linea dove si fa una fase di lavoro, con un subagent nel proprio contesto: presa in carico, analisi, specifica, implementazione, revisore. La avvia il supervisore; non si usa da sola. Vedi [Chi decide](/filierai-docs/it/concepts/who-decides/#agents).
+Un posto della linea dove si fa una fase di lavoro, con un subagent nel proprio contesto: presa in carico, analisi, specifica, implementazione, revisore. La avvia il supervisore, sul modello che la configurazione della linea le assegna; non si usa da sola. Vedi [Le stazioni e le fasi](/filierai-docs/it/manual/line/#phases).
 
 ### <a id="treatment" />Trattamento (treatment)
 
-Ciò che la linea fa con un task di una certa soglia: chi conferma la soglia, la catena di fasi, quante rilavorazioni sono ammesse, chi rivede, quali fasi chiedono l'approvazione di una persona e come si fa il merge del task. Il progetto ne stabilisce uno per soglia nella configurazione della linea.
+Ciò che la linea fa con un task di una certa soglia: chi conferma la soglia, la catena di fasi, quante rilavorazioni sono ammesse, chi rivede, quali fasi chiedono l'approvazione di una persona e come si fa il merge del task. Il progetto ne stabilisce uno per soglia nella configurazione della linea. Vedi [Trattamenti](/filierai-docs/it/reference/line-configuration/#treatments).
 
 ### <a id="threshold" />Soglia (threshold)
 
-Il livello di rischio che un task riceve alla presa in carico, tra i nomi che la configurazione del progetto elenca, come low, medium e high. La stazione di presa in carico la propone, una persona o lo strumento la conferma come dice il trattamento, e non è mai sotto il minimo che le regole calcolano da ciò che il task tocca.
+Il livello di rischio che un task riceve alla presa in carico, tra i nomi che la configurazione del progetto elenca, come low, medium e high. La stazione di presa in carico la propone, una persona o lo strumento la conferma come dice il trattamento, e non è mai sotto il minimo che le regole calcolano da ciò che il task tocca. Vedi [Confermare la soglia](/filierai-docs/it/manual/line/#threshold).
 
 ### <a id="gate" />Gate (gate)
 
@@ -114,6 +118,10 @@ Un controllo dello strumento che un task deve passare per andare avanti: alla fi
 ### <a id="proof" />Prova (proof)
 
 Il modo in cui si mostra un criterio di accettazione della specifica di un task: un test automatico, un test della struttura del codice, una story di un componente, o una schermata dell'applicazione in esecuzione. Il revisore indipendente esegue o raccoglie da sé ogni prova. Vedi [Revisori indipendenti](/filierai-docs/it/concepts/who-decides/#reviewers).
+
+### <a id="automatic-reviewer" />Revisore automatico (automatic reviewer)
+
+Un revisore che non è una persona: i controlli del progetto, il revisore indipendente e i revisori di dominio. Rispondono tutti prima che si chieda al responsabile dell'area. Vedi [L'ordine della revisione](/filierai-docs/it/manual/line/#review).
 
 ### <a id="verdict" />Verdetto (verdict)
 
@@ -127,7 +135,7 @@ Il ramo che contiene solo lo stato della linea: il piano, la specifica, gli even
 
 ### <a id="domain-plugin" />Plugin di dominio (domain plugin)
 
-Un plugin della suite esperto di un dominio tecnico, che ne porta il metodo, come eng-skills per architettura e progettazione. Funziona da solo e dichiara quali temi della tassonomia coprono i suoi skill. Vedi [La suite](/filierai-docs/it/concepts/suite/#plugins).
+Un plugin della suite esperto di un dominio tecnico, che ne porta il metodo, come eng-skills per architettura e progettazione. La suite ne ha quattro. Funziona da solo e dichiara quali temi della tassonomia coprono i suoi skill. Vedi [La suite](/filierai-docs/it/concepts/suite/#plugins).
 
 ### <a id="hub" />Hub (hub)
 

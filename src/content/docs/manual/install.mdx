@@ -16,6 +16,7 @@ FilierAI <Version /> is released, with the skills this page describes. It instal
 - Claude Code in a terminal, with plugin dependency support. FilierAI installs only there: the Claude web app refuses a plugin that ships executables in a `bin/` folder, and FilierAI's `filierai` command is one.
 - Node.js 24 or later: FilierAI's `filierai` command runs on it.
 - Git, and a project in a Git repository.
+- The GitHub CLI, `gh`, signed in, for [the line](/filierai-docs/manual/line/) and for reading pull requests. The rest works without it, with a warning.
 - eng-skills 0.9.0 or a later 0.x release. Claude Code installs it with FilierAI.
 
 ## <a id="steps" />Install the plugin
@@ -32,7 +33,7 @@ FilierAI <Version /> is released, with the skills this page describes. It instal
 2. Restart the session, then ask Claude to run `filierai project plugins`. It lists the domain plugins of the suite with their versions:
 
    ```text
-   eng-skills 0.12.0   declared contract 0.4, principles 0.5, taxonomy 0.6
+   eng-skills 0.15.0   ok contract 0.5, principles 0.5, taxonomy 0.7
    ui-skills  -        not-installed
    sec-skills -        not-installed
    ops-skills -        not-installed
@@ -41,7 +42,7 @@ FilierAI <Version /> is released, with the skills this page describes. It instal
    WARNING ops-skills is not installed: its nodes keep only their guiding question
    ```
 
-   Warnings never stop FilierAI. A missing plugin, or one that does not declare what it covers, only means that its topics get the guiding question and no method.
+   Warnings never stop FilierAI. A missing plugin, or one that does not declare what it covers, only means that its topics get the guiding question and no method. To cover them, install [the plugins for user interfaces, security and operations](/filierai-docs/reference/plugins/) from the same marketplace.
 
 3. Ask Claude to run `/filierai:doctor`. It checks the whole installation, from Node to the hooks, and proposes the command that fixes each problem: see [Check the installation](/filierai-docs/manual/doctor/).
 
@@ -63,6 +64,34 @@ claude plugin update <plugin>@<marketplace> --scope project
 ```
 
 Running `install` again on a plugin that is already installed does not change its version. Restart the session to load the new one.
+
+## <a id="update" />Update FilierAI and a project already set up
+
+`filierai version` says whether a later release exists, and prints the command that installs it:
+
+```sh
+claude plugin marketplace update mrbogomips && claude plugin update filierai@mrbogomips
+```
+
+Restart the session, then run the [doctor](/filierai-docs/manual/doctor/). If you linked `filierai` into your own shell, it says when the link has to be made again.
+
+What a project already set up needs depends on the release that wrote its `filierai/` folder:
+
+| Written by | What to do |
+|---|---|
+| 0.5.1 | nothing: the answers recorded stay valid |
+| 0.5.0 | the folder still passes `filierai project check`, with one signal. Run the setup again to answer the four topics added since, then set `taxonomy` in `filierai/README.md` to `"0.7"` |
+| 0.4.0 or earlier | run the setup again: `filierai project check` fails on decisions in the earlier form. The setup also asks the four topics |
+
+The four topics are `architecture.evolution`, `platform.rollout`, `security.threat-model` and `operations.incidents`.
+
+For a folder of 0.4.0 or earlier, the setup does three things, each as a step you confirm:
+
+- it records the answers of its own steps, such as `setup.roles` and `setup.line`, and points at them the `sources` of the decisions that named a file, such as `roles.md`;
+- it moves `realized_by` from the index, `filierai/README.md`, to the file that applies the decision;
+- it moves the answers on topics the taxonomy has retired to the topics that replace them.
+
+A `line.md` without `models` is still valid, and every station then runs on `sonnet`. If the project has a confirmed `minimum-model` decision above `sonnet`, the check fails until you [name the model](/filierai-docs/reference/line-configuration/#models) of that station.
 
 ## <a id="local" />Install from a local folder
 

@@ -1,0 +1,94 @@
+---
+title: "The suite's domain plugins and their skills"
+description: "The four domain plugins of the FilierAI suite: versions, contract, how to install them, their skills and the topics of the taxonomy each skill covers."
+---
+
+import Version from '../../../components/Version.astro';
+
+Four domain plugins carry the engineering methods FilierAI uses. Each works on its own, without FilierAI. This page lists their skills and the topics of the setup each one covers. It describes FilierAI <Version />. Why the methods are outside FilierAI is in [The suite](/filierai-docs/concepts/suite/).
+
+## <a id="versions" />Plugins and versions
+
+| Plugin | Domain | With FilierAI | Checked with this release |
+|---|---|---|---|
+| [`eng-skills`](#eng-skills) | architecture, domain design, code, data, integration, testing | required, 0.9.0 or a later 0.x release; installed with it | 0.15.0 |
+| [`ui-skills`](#ui-skills) | user interfaces | optional | 0.3.0 |
+| [`sec-skills`](#sec-skills) | security | optional | 0.3.1 |
+| [`ops-skills`](#ops-skills) | delivery, environments and operations | optional | 0.4.0 |
+
+All four are in the mrbogomips marketplace. To install an optional one:
+
+```text
+/plugin install ui-skills@mrbogomips
+```
+
+With the four at these versions, every one of the taxonomy's 73 topics has a skill that carries its method. [Without a plugin](/filierai-docs/manual/setup/#missing-plugin), the setup asks its topics with their guiding question alone.
+
+## <a id="contracts" />Contract and taxonomy versions
+
+Each plugin declares the version of the suite's contract it follows, and `filierai project plugins` reads it.
+
+| Contract | How this release reads it |
+|---|---|
+| 0.4, 0.5 | current, also side by side: 0.5 only adds an optional part to 0.4 |
+| 0.2, 0.3 | read, with a warning: the topics the taxonomy has retired count for the ones that replace them, and the plugin writes no traces |
+| any other | not read, with a warning: which topics the plugin covers is not known |
+
+This release carries taxonomy 0.7 and principles 0.5. A plugin on taxonomy 0.6 is accepted too: it lacks the topics that 0.7 added.
+
+## <a id="eng-skills" />eng-skills
+
+| Skill | What it does | Topics it covers |
+|---|---|---|
+| [`ddd-architect`](https://mrbogomips.github.io/eng-skills/skills/ddd-architect/) | designs and reviews a domain model: bounded contexts, aggregates, events, read side | `architecture.style`, `architecture.boundaries`, `domain.approach`, `domain.subdomains`, `domain.contexts`, `domain.invariants`, `tactical.aggregates`, `tactical.entities-values`, `tactical.domain-events`, `tactical.domain-services`, `persistence.data-access`, `tactical.read-side`, `persistence.concurrency`, `testing.architecture` |
+| [`clean-architecture`](https://mrbogomips.github.io/eng-skills/skills/clean-architecture/) | reviews layers, dependency rule, ports and application layer, with or without DDD | `code.layering`, `code.dependency-rule`, `code.application-layer`, `code.solid`, `code.cross-cutting`, `integration.idempotency`, `integration.external-systems` |
+| [`api-design`](https://mrbogomips.github.io/eng-skills/skills/api-design/) | sets up, guards and reviews an HTTP API, its OpenAPI contract and message contracts | `integration.api-style`, `integration.contracts`, `frontend.api-contract` |
+| [`integration-design`](https://mrbogomips.github.io/eng-skills/skills/integration-design/) | decides how the parts of a system and external systems exchange data | `architecture.communication`, `architecture.consistency`, `integration.messaging`, `integration.scheduling` |
+| [`persistence-design`](https://mrbogomips.github.io/eng-skills/skills/persistence-design/) | decides how data is stored: database, migrations, ORM, tenancy, reports | `persistence.database`, `persistence.orm`, `architecture.tenancy`, `operations.reporting` |
+| [`safe-migration`](https://mrbogomips.github.io/eng-skills/skills/safe-migration/) | plans how something others use is changed or removed while the system runs | `architecture.evolution` |
+| [`codebase-conventions`](https://mrbogomips.github.io/eng-skills/skills/codebase-conventions/) | writes down names, folders and style, and what keeps each one | `code.conventions`, `architecture.repo-layout` |
+| [`test-strategy`](https://mrbogomips.github.io/eng-skills/skills/test-strategy/) | decides test levels, what stays real, isolation and test data | `testing.strategy`, `testing.unit`, `testing.integration`, `testing.end-to-end`, `testing.data`, `testing.tools` |
+| [`domain-kb-write`](https://mrbogomips.github.io/eng-skills/skills/domain-kb-write/) | writes and maintains the knowledge base of the business | `domain.language` |
+| [`domain-kb-read`](https://mrbogomips.github.io/eng-skills/skills/domain-kb-read/) | consults that knowledge base and reports where it and the code disagree | – |
+| [`cicd-pipelines`](https://mrbogomips.github.io/eng-skills/skills/cicd-pipelines/) | designs and speeds up CI/CD pipelines | `platform.pipeline` |
+| [`adr`](https://mrbogomips.github.io/eng-skills/skills/adr/) | writes and maintains architecture decision records | – |
+| [`design-simplifier`](https://mrbogomips.github.io/eng-skills/skills/design-simplifier/) | challenges a design for what no requirement needs | – |
+| [`legacy-modernization`](https://mrbogomips.github.io/eng-skills/skills/legacy-modernization/) | changes existing code without tests in steps that can be checked | – |
+| [`technical-writing`](https://mrbogomips.github.io/eng-skills/skills/technical-writing/) | writes and reviews technical text for its audience | – |
+| [`docs-impact`](https://mrbogomips.github.io/eng-skills/skills/docs-impact/) | checks whether a branch affects the public documentation | – |
+
+Its reviewer agents include `clean-architecture-reviewer`, `ddd-reviewer` and `api-reviewer`; the checks map can name them.
+
+## <a id="ui-skills" />ui-skills
+
+| Skill | What it does | Topics it covers |
+|---|---|---|
+| [`ui-setup`](https://mrbogomips.github.io/eng-skills/ui-skills/skills/ui-setup/) | sets up a React and TypeScript frontend with tokens, lint, Storybook and visual references | `frontend.stack` |
+| [`ui-tokens`](https://mrbogomips.github.io/eng-skills/ui-skills/skills/ui-tokens/) | changes the design tokens and keeps their outputs in step | `frontend.tokens` |
+| [`ui-kit`](https://mrbogomips.github.io/eng-skills/ui-skills/skills/ui-kit/) | adds or changes a component of the UI kit | `frontend.kit` |
+| [`ui-feature`](https://mrbogomips.github.io/eng-skills/ui-skills/skills/ui-feature/) | builds or changes a screen from the kit, with its state matrix | `frontend.composition`, `frontend.flows` |
+| [`ui-prototype`](https://mrbogomips.github.io/eng-skills/ui-skills/skills/ui-prototype/) | makes a throwaway prototype that settles a question about a flow | `frontend.flows` |
+| [`ui-check`](https://mrbogomips.github.io/eng-skills/ui-skills/skills/ui-check/) | runs the frontend's fast and slow checks and reads their reports | `frontend.accessibility` |
+
+## <a id="sec-skills" />sec-skills
+
+| Skill | What it does | Topics it covers |
+|---|---|---|
+| [`access-control`](https://mrbogomips.github.io/eng-skills/sec-skills/skills/access-control/) | decides and checks who may call each operation | `security.authentication`, `security.authorization`, `security.identity-provider` |
+| [`data-protection`](https://mrbogomips.github.io/eng-skills/sec-skills/skills/data-protection/) | keeps a census of the personal data, its purpose and its retention | `security.data-protection`, `security.audit` |
+| [`supply-chain`](https://mrbogomips.github.io/eng-skills/sec-skills/skills/supply-chain/) | checks where the project's dependencies come from, for NuGet, Maven and Gradle | `security.supply-chain` |
+| [`threat-modeling`](https://mrbogomips.github.io/eng-skills/sec-skills/skills/threat-modeling/) | writes the threat model of a product and keeps it current | `security.threat-model` |
+
+## <a id="ops-skills" />ops-skills
+
+| Skill | What it does | Topics it covers |
+|---|---|---|
+| [`delivery`](https://mrbogomips.github.io/eng-skills/ops-skills/skills/delivery/) | designs and reviews pipelines, gates, branching and approvals | `platform.branching`, `platform.pipeline`, `platform.ci-product` |
+| [`environments`](https://mrbogomips.github.io/eng-skills/ops-skills/skills/environments/) | decides where a system runs: environments, configuration, secrets, hosting | `platform.environments`, `platform.configuration`, `platform.hosting`, `platform.iac`, `architecture.deployment-units`, `integration.broker`, `integration.gateway` |
+| [`observability`](https://mrbogomips.github.io/eng-skills/ops-skills/skills/observability/) | sets up logs, traces, metrics and service objectives | `operations.logging`, `operations.metrics-tracing`, `operations.observability-stack` |
+| [`resilience`](https://mrbogomips.github.io/eng-skills/ops-skills/skills/resilience/) | decides what a system does when something fails, and how its data survives | `operations.resilience`, `operations.data-lifecycle` |
+| [`release-rollout`](https://mrbogomips.github.io/eng-skills/ops-skills/skills/release-rollout/) | decides how a version reaches its users and what stops it | `platform.rollout` |
+| [`incident-readiness`](https://mrbogomips.github.io/eng-skills/ops-skills/skills/incident-readiness/) | prepares runbooks and learns from incidents | `operations.incidents` |
+| [`performance-engineering`](https://mrbogomips.github.io/eng-skills/ops-skills/skills/performance-engineering/) | sets performance targets, measures and improves on evidence | `operations.performance` |
+
+Both `cicd-pipelines` of eng-skills and `delivery` of ops-skills cover `platform.pipeline`. The topics are defined in the [taxonomy](https://github.com/MrBogomips/filierai-hub/tree/main/spec/taxonomy) of the hub.
